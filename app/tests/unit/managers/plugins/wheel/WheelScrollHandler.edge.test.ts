@@ -11,7 +11,7 @@ describe('WheelScrollHandler edge cases', () => {
 
   beforeEach(() => {
     ctx = setupWheelTestContext('12h');
-    renderer = new WheelRenderer(ctx.core, ctx.emitter);
+    renderer = new WheelRenderer(ctx.core);
     dragHandler = new WheelDragHandler(renderer);
     scrollHandler = new WheelScrollHandler(renderer, ctx.core);
     scrollHandler.setDragHandler(dragHandler);
@@ -108,7 +108,7 @@ describe('WheelScrollHandler edge cases', () => {
   describe('updateVisualClasses() with empty column', () => {
     it('should not throw when column has no items', () => {
       const emptyCtx = setupWheelTestContext('24h', 'empty-col-test');
-      const emptyRenderer = new WheelRenderer(emptyCtx.core, emptyCtx.emitter);
+      const emptyRenderer = new WheelRenderer(emptyCtx.core);
       const emptyDrag = new WheelDragHandler(emptyRenderer);
       const emptyScroll = new WheelScrollHandler(emptyRenderer, emptyCtx.core);
       emptyScroll.setDragHandler(emptyDrag);

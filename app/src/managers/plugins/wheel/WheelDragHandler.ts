@@ -13,6 +13,26 @@ import { isDocument } from '../../../utils/node';
 type SnapCallback = (columnType: WheelColumnType) => void;
 type VisualUpdateCallback = (columnType: WheelColumnType) => void;
 
+const capturePointer = (element: HTMLElement, pointerId: number): void => {
+  if (typeof element.setPointerCapture !== 'function') return;
+  try {
+    element.setPointerCapture(pointerId);
+  } catch {
+    return;
+  }
+};
+
+const releasePointer = (element: HTMLElement, pointerId: number): void => {
+  if (typeof element.hasPointerCapture !== 'function') return;
+  try {
+    if (element.hasPointerCapture(pointerId)) {
+      element.releasePointerCapture(pointerId);
+    }
+  } catch {
+    return;
+  }
+};
+
 export class WheelDragHandler {
   private readonly renderer: WheelRenderer;
   private readonly columnStates: Map<WheelColumnType, ColumnDragState> = new Map();
@@ -24,14 +44,9 @@ export class WheelDragHandler {
   private visualUpdateRaf: number | null = null;
   private pendingVisualColumns: Set<WheelColumnType> = new Set();
   private wheelAccumulator: Map<WheelColumnType, number> = new Map();
-  private readonly pointerMoveHandler: (e: PointerEvent) => void;
-  private readonly pointerUpHandler: (e: PointerEvent) => void;
-  private documentListenerController: AbortController | null = null;
 
   constructor(renderer: WheelRenderer) {
     this.renderer = renderer;
-    this.pointerMoveHandler = (e: PointerEvent): void => this.handlePointerMove(e);
-    this.pointerUpHandler = (e: PointerEvent): void => this.handlePointerUp(e);
   }
 
   setSnapCallback(callback: SnapCallback): void {
@@ -58,13 +73,40 @@ export class WheelDragHandler {
       const state = new ColumnDragState(col, type);
       this.columnStates.set(type, state);
 
+      const pointerOptions = { signal: state.signal };
+      const handleCancel = (e: PointerEvent): void => {
+        this.handlePointerCancel(type, e);
+      };
+      const handleLostCapture = (e: PointerEvent): void => {
+        if (e.target === col) this.handlePointerCancel(type, e);
+      };
+
       col.addEventListener(
         'pointerdown',
         (e: PointerEvent): void => {
           this.handlePointerDown(type, e);
         },
-        { signal: state.signal },
+        pointerOptions,
       );
+
+      col.addEventListener(
+        'pointermove',
+        (e: PointerEvent): void => {
+          this.handlePointerMove(type, e);
+        },
+        pointerOptions,
+      );
+
+      col.addEventListener(
+        'pointerup',
+        (e: PointerEvent): void => {
+          this.handlePointerUp(type, e);
+        },
+        pointerOptions,
+      );
+
+      col.addEventListener('pointercancel', handleCancel, pointerOptions);
+      col.addEventListener('lostpointercapture', handleLostCapture, pointerOptions);
 
       col.addEventListener(
         'wheel',
@@ -73,14 +115,6 @@ export class WheelDragHandler {
         },
         { passive: false, signal: state.signal },
       );
-    });
-
-    this.documentListenerController = new AbortController();
-    document.addEventListener('pointermove', this.pointerMoveHandler, {
-      signal: this.documentListenerController.signal,
-    });
-    document.addEventListener('pointerup', this.pointerUpHandler, {
-      signal: this.documentListenerController.signal,
     });
   }
 
@@ -125,16 +159,13 @@ export class WheelDragHandler {
     this.wheelAccumulator.clear();
     this.activeDragColumn = null;
 
-    if (this.documentListenerController) {
-      this.documentListenerController.abort();
-      this.documentListenerController = null;
-    }
-
     this.columnStates.forEach((state) => state.destroy());
     this.columnStates.clear();
   }
 
   private handlePointerDown(columnType: WheelColumnType, e: PointerEvent): void {
+    if (e.isPrimary === false || e.button !== 0) return;
+
     const state = this.columnStates.get(columnType);
     if (!state) return;
 
@@ -142,18 +173,32 @@ export class WheelDragHandler {
     this.activeDragColumn = columnType;
     state.startDrag(e.clientY, e.pointerId);
     state.element.classList.add('is-dragging');
-    state.element.setPointerCapture(e.pointerId);
+    capturePointer(state.element, e.pointerId);
 
     if (this.onScrollStart) {
       this.onScrollStart(columnType);
     }
   }
 
-  private handlePointerMove(e: PointerEvent): void {
-    if (this.activeDragColumn === null) return;
+  private getDraggingState(columnType: WheelColumnType, e: PointerEvent): ColumnDragState | null {
+    if (this.activeDragColumn !== columnType) return null;
 
-    const state = this.columnStates.get(this.activeDragColumn);
-    if (!state || !state.isDragging || state.pointerId !== e.pointerId) return;
+    const state = this.columnStates.get(columnType);
+    if (!state || !state.isDragging || state.pointerId !== e.pointerId) return null;
+
+    return state;
+  }
+
+  private finishDrag(state: ColumnDragState, pointerId: number): void {
+    state.element.classList.remove('is-dragging');
+    this.activeDragColumn = null;
+    state.endDrag();
+    releasePointer(state.element, pointerId);
+  }
+
+  private handlePointerMove(columnType: WheelColumnType, e: PointerEvent): void {
+    const state = this.getDraggingState(columnType, e);
+    if (!state) return;
 
     const delta = state.lastY - e.clientY;
     state.addVelocitySample(e.clientY);
@@ -167,24 +212,26 @@ export class WheelDragHandler {
     this.scheduleVisualUpdate(state.columnType);
   }
 
-  private handlePointerUp(e: PointerEvent): void {
-    if (this.activeDragColumn === null) return;
-
-    const state = this.columnStates.get(this.activeDragColumn);
-    if (!state || !state.isDragging || state.pointerId !== e.pointerId) return;
-
-    state.element.classList.remove('is-dragging');
-    state.element.releasePointerCapture(e.pointerId);
-    this.activeDragColumn = null;
+  private handlePointerUp(columnType: WheelColumnType, e: PointerEvent): void {
+    const state = this.getDraggingState(columnType, e);
+    if (!state) return;
 
     const velocity = state.computeReleaseVelocity();
-    state.endDrag();
+    this.finishDrag(state, e.pointerId);
 
     if (Math.abs(velocity) > MOMENTUM_MIN_VELOCITY) {
       this.startMomentum(state, velocity);
     } else {
       this.snapColumn(state.columnType);
     }
+  }
+
+  private handlePointerCancel(columnType: WheelColumnType, e: PointerEvent): void {
+    const state = this.getDraggingState(columnType, e);
+    if (!state) return;
+
+    this.finishDrag(state, e.pointerId);
+    this.snapColumn(state.columnType);
   }
 
   private handleWheel(columnType: WheelColumnType, e: WheelEvent): void {

@@ -1,4 +1,4 @@
-import { ClockTimeHandler } from '../../../../../src/managers/clock/handlers/ClockTimeHandler';
+import { ClockTimeHandler, type ClockInputValues } from '../../../../../src/managers/clock/handlers/ClockTimeHandler';
 import type { ClockSystem } from '../../../../../src/managers/clock/ClockSystem';
 
 type ClockType = '12h' | '24h';
@@ -145,6 +145,90 @@ describe('ClockTimeHandler', () => {
 
     it('should not throw when clockSystem is null', () => {
       expect(() => createDetachedHandler().updateAmPm()).not.toThrow();
+    });
+  });
+
+  describe('updateAmPm with input values', () => {
+    const createValueHandler = (
+      getInputValues: () => ClockInputValues | null,
+      getClockType: () => ClockType = () => '12h',
+    ): ClockTimeHandler =>
+      new ClockTimeHandler(() => mockClockSystem as ClockSystem, getAmPmValueMock, getClockType, getInputValues);
+
+    beforeEach(() => {
+      mockClockSystem.syncValue = jest.fn();
+    });
+
+    it('syncs hour, minute and period when the inputs are numeric', () => {
+      getAmPmValueMock.mockReturnValue('PM');
+
+      createValueHandler(() => ({ hour: '02', minute: '01' })).updateAmPm();
+
+      expect(mockClockSystem.syncValue).toHaveBeenCalledWith({
+        hour: '02',
+        minute: '01',
+        second: undefined,
+        amPm: 'PM',
+      });
+      expect(mockClockSystem.setAmPm).not.toHaveBeenCalled();
+    });
+
+    it('includes the second when it is numeric', () => {
+      createValueHandler(() => ({ hour: '02', minute: '01', second: '09' })).updateAmPm();
+
+      expect(mockClockSystem.syncValue).toHaveBeenCalledWith({
+        hour: '02',
+        minute: '01',
+        second: '09',
+        amPm: 'AM',
+      });
+    });
+
+    it('omits a non-numeric second but still syncs', () => {
+      createValueHandler(() => ({ hour: '02', minute: '01', second: '--' })).updateAmPm();
+
+      expect(mockClockSystem.syncValue).toHaveBeenCalledWith({
+        hour: '02',
+        minute: '01',
+        second: undefined,
+        amPm: 'AM',
+      });
+    });
+
+    it.each([
+      ['a placeholder hour', { hour: '--', minute: '01' }],
+      ['an empty hour', { hour: '', minute: '01' }],
+      ['a placeholder minute', { hour: '02', minute: '--' }],
+      ['an empty minute', { hour: '02', minute: '' }],
+      ['no values at all', null],
+    ])('falls back to setAmPm for %s', (_label, values) => {
+      createValueHandler(() => values).updateAmPm();
+
+      expect(mockClockSystem.syncValue).not.toHaveBeenCalled();
+      expect(mockClockSystem.setAmPm).toHaveBeenCalledWith('AM');
+    });
+
+    it('falls back to setAmPm when no getter is given', () => {
+      handler.updateAmPm();
+
+      expect(mockClockSystem.syncValue).not.toHaveBeenCalled();
+      expect(mockClockSystem.setAmPm).toHaveBeenCalledWith('AM');
+    });
+
+    it('does nothing in 24h', () => {
+      createValueHandler(() => ({ hour: '02', minute: '01' }), () => '24h').updateAmPm();
+
+      expect(mockClockSystem.syncValue).not.toHaveBeenCalled();
+      expect(mockClockSystem.setAmPm).not.toHaveBeenCalled();
+    });
+
+    it('does nothing when the period is empty', () => {
+      getAmPmValueMock.mockReturnValue('');
+
+      createValueHandler(() => ({ hour: '02', minute: '01' })).updateAmPm();
+
+      expect(mockClockSystem.syncValue).not.toHaveBeenCalled();
+      expect(mockClockSystem.setAmPm).not.toHaveBeenCalled();
     });
   });
 });

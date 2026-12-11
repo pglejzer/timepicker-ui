@@ -8,6 +8,7 @@ if (typeof window !== 'undefined') {
   });
 
   Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
     writable: true,
     value: jest.fn().mockImplementation((query: string) => ({
       matches: false,

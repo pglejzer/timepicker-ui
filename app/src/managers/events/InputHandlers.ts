@@ -1,17 +1,14 @@
 import { clampHourValue, clampMinuteValue, clampSecondValue } from '../../utils/input/clamp';
 import { runCleanups } from '../../utils/managerHelpers';
 import { setSpinbuttonValue } from '../../utils/accessibility';
-import { pad } from '../../utils/time/parse';
-import { findNearestEnabled } from '../../utils/time/rules';
 import type { CoreState } from '../../timepicker/CoreState';
 import type { EventEmitter, TimepickerEventMap } from '../../utils/EventEmitter';
 import {
   activateField,
   buildUpdatePayload,
-  disabledCheckFor,
   emitSelect,
-  fieldBounds,
   getTimeInput,
+  nearestEnabledValue,
   type TimeField,
 } from './timeFields';
 
@@ -59,7 +56,7 @@ export class InputHandlers {
       if (input.hasAttribute('readonly')) return;
 
       const clamped = CLAMPS[field](input.value, this.core.options.clock.type === '12h');
-      setSpinbuttonValue(input, clamped && this.nearestEnabled(field, Number(clamped)));
+      setSpinbuttonValue(input, clamped && nearestEnabledValue(this.core, field, Number(clamped)));
 
       if (input.value === previousValue) return;
 
@@ -87,11 +84,6 @@ export class InputHandlers {
       () => input.removeEventListener('blur', commitHandler),
       () => input.removeEventListener('keydown', enterHandler),
     );
-  }
-
-  private nearestEnabled(field: TimeField, value: number): string {
-    const [min, max] = fieldBounds(this.core, field);
-    return pad(findNearestEnabled(value, min, max, disabledCheckFor(this.core, field)));
   }
 
   detach(): void {

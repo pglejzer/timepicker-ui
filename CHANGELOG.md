@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.8.0] - 2026-12-11
+
+### Added
+
+- `--tp-color-scheme` CSS variable. Set it to `only dark` in your own dark theme, so the browser's auto dark mode leaves it alone
+
+### Fixed
+
+- Wheel columns no longer freeze or stop between two values on Android phones
+- Switching AM/PM on the clock skips disabled times and moves to the nearest time you can pick, except in range mode
+- An inline picker with `autoUpdate` no longer writes a disabled time to the input
+- Auto dark mode in Android browsers no longer recolors the picker, so each theme keeps its colors
+
 ## [4.7.0] - 2026-11-11
 
 ### Check before upgrading

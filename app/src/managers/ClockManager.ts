@@ -21,6 +21,16 @@ export default class ClockManager {
       () => this.systemInitializer.getClockSystem(),
       () => this.systemInitializer.getAmPmValue(),
       () => (core.options.clock.type || '12h') as '12h' | '24h',
+      () => {
+        const hour = core.getHour();
+        const minute = core.getMinutes();
+        if (!hour || !minute) return null;
+        return {
+          hour: hour.value,
+          minute: minute.value,
+          second: core.options.clock.showSeconds ? core.getSeconds()?.value : undefined,
+        };
+      },
     );
 
     this.eventHandler = new ClockEventHandler(

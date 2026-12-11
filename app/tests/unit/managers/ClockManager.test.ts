@@ -1,4 +1,5 @@
 import ClockManager from '../../../src/managers/ClockManager';
+import { ClockSystem } from '../../../src/managers/clock/ClockSystem';
 import { CoreState } from '../../../src/timepicker/CoreState';
 import { EventEmitter, type TimepickerEventMap } from '../../../src/utils/EventEmitter';
 import { DEFAULT_OPTIONS, mergeOptions } from '../../../src/utils/options/defaults';
@@ -57,6 +58,87 @@ describe('ClockManager', () => {
 
     it('should respond to select:pm event', () => {
       expect(() => emitter.emit('select:pm', {})).not.toThrow();
+    });
+
+    describe('select:am / select:pm with an initialized clock', () => {
+      const initializeWith = (
+        hourValue: string | null,
+        minuteValue: string | null,
+        secondValue?: string,
+        showSeconds = false,
+      ): void => {
+        const core = new CoreState(
+          mockElement,
+          mergeOptions({ clock: { type: '12h', showSeconds } }),
+          'test-period-sync-id',
+        );
+        const manager = new ClockManager(core, emitter);
+        const field = (value: string | null): HTMLInputElement | null => {
+          if (value === null) return null;
+          const input = document.createElement('input');
+          input.value = value;
+          return input;
+        };
+
+        jest.spyOn(core, 'getClockFace').mockReturnValue(document.createElement('div'));
+        jest.spyOn(core, 'getClockHand').mockReturnValue(document.createElement('div'));
+        jest.spyOn(core, 'getCircle').mockReturnValue(document.createElement('div'));
+        jest.spyOn(core, 'getTipsWrapper').mockReturnValue(document.createElement('div'));
+        jest.spyOn(core, 'getTipsWrapperFor24h').mockReturnValue(null);
+        jest.spyOn(core, 'getHour').mockReturnValue(field('09'));
+        jest.spyOn(core, 'getMinutes').mockReturnValue(field('30'));
+        jest.spyOn(core, 'getSeconds').mockReturnValue(field('00'));
+        jest.spyOn(core, 'getActiveType').mockReturnValue('PM');
+        jest.spyOn(core, 'getAM').mockReturnValue(null);
+        jest.spyOn(core, 'getModalElement').mockReturnValue(null);
+        manager.initializeClockSystem();
+
+        jest.spyOn(core, 'getHour').mockReturnValue(field(hourValue));
+        jest.spyOn(core, 'getMinutes').mockReturnValue(field(minuteValue));
+        jest.spyOn(core, 'getSeconds').mockReturnValue(field(secondValue ?? null));
+        managers.push(manager);
+      };
+
+      const managers: ClockManager[] = [];
+
+      afterEach(() => {
+        managers.splice(0).forEach((manager) => manager.destroy());
+        jest.restoreAllMocks();
+      });
+
+      it('syncs the clock with the current input values on select:pm', () => {
+        initializeWith('02', '01');
+        const syncValue = jest.spyOn(ClockSystem.prototype, 'syncValue');
+
+        emitter.emit('select:pm', {});
+
+        expect(syncValue).toHaveBeenCalledWith({
+          hour: '02',
+          minute: '01',
+          second: undefined,
+          amPm: 'PM',
+        });
+      });
+
+      it('passes the seconds only with showSeconds', () => {
+        initializeWith('02', '01', '07', true);
+        const syncValue = jest.spyOn(ClockSystem.prototype, 'syncValue');
+
+        emitter.emit('select:am', {});
+
+        expect(syncValue).toHaveBeenCalledWith(expect.objectContaining({ hour: '02', minute: '01', second: '07' }));
+      });
+
+      it('falls back to setAmPm when an input element is missing', () => {
+        initializeWith(null, '01');
+        const syncValue = jest.spyOn(ClockSystem.prototype, 'syncValue');
+        const setAmPm = jest.spyOn(ClockSystem.prototype, 'setAmPm');
+
+        emitter.emit('select:pm', {});
+
+        expect(syncValue).not.toHaveBeenCalled();
+        expect(setAmPm).toHaveBeenCalledWith('PM');
+      });
     });
 
     it('should respond to animation:start event', () => {

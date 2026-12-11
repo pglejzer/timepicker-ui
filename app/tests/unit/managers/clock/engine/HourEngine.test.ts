@@ -62,34 +62,34 @@ describe('HourEngine', () => {
   describe('indexToValue', () => {
     describe('12h mode', () => {
       it('should format single digit hours with padding', () => {
-        const value = HourEngine.indexToValue(3, '12h', 'AM');
+        const value = HourEngine.indexToValue(3, '12h');
         expect(value).toBe('03');
       });
 
       it('should format 12 correctly', () => {
-        const value = HourEngine.indexToValue(12, '12h', 'AM');
+        const value = HourEngine.indexToValue(12, '12h');
         expect(value).toBe('12');
       });
 
       it('should convert 0 to 12', () => {
-        const value = HourEngine.indexToValue(0, '12h', 'AM');
+        const value = HourEngine.indexToValue(0, '12h');
         expect(value).toBe('12');
       });
     });
 
     describe('24h mode', () => {
       it('should format 0 with padding', () => {
-        const value = HourEngine.indexToValue(0, '24h', '');
+        const value = HourEngine.indexToValue(0, '24h');
         expect(value).toBe('00');
       });
 
       it('should format 15 correctly', () => {
-        const value = HourEngine.indexToValue(15, '24h', '');
+        const value = HourEngine.indexToValue(15, '24h');
         expect(value).toBe('15');
       });
 
       it('should format 23 correctly', () => {
-        const value = HourEngine.indexToValue(23, '24h', '');
+        const value = HourEngine.indexToValue(23, '24h');
         expect(value).toBe('23');
       });
     });

@@ -15,7 +15,7 @@ describe('WheelEventHandler', () => {
 
   beforeEach(() => {
     ctx = setupWheelTestContext('12h');
-    renderer = new WheelRenderer(ctx.core, ctx.emitter);
+    renderer = new WheelRenderer(ctx.core);
     dragHandler = new WheelDragHandler(renderer);
     scrollHandler = new WheelScrollHandler(renderer, ctx.core);
     scrollHandler.setDragHandler(dragHandler);
@@ -198,6 +198,7 @@ describe('WheelEventHandler', () => {
       jest.spyOn(scrollHandler, 'getCurrentSelection').mockReturnValue({
         hour: '09',
         minute: '30',
+        second: null,
         ampm: 'AM',
       });
 
@@ -229,6 +230,7 @@ describe('WheelEventHandler', () => {
       jest.spyOn(scrollHandler, 'getCurrentSelection').mockReturnValue({
         hour: '12',
         minute: '45',
+        second: null,
         ampm: 'AM',
       });
 

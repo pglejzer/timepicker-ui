@@ -5,7 +5,7 @@ import { announceToScreenReader, setClass, syncClockSlider } from '../../utils/a
 import { getClockType } from '../../utils/options/predicates';
 import { pad, type TimeValue } from '../../utils/time/parse';
 import { buildDisabledRules } from '../../utils/time/disable';
-import { isUnitDisabled } from '../../utils/time/rules';
+import { findNearestEnabled, isUnitDisabled } from '../../utils/time/rules';
 
 export type TimeField = 'hour' | 'minutes' | 'seconds';
 
@@ -78,8 +78,15 @@ export const disabledCheckFor = (core: CoreState, field: TimeField): ((value: nu
   return (value) => isFieldDisabled(core, field, { ...time, [field]: pad(value) });
 };
 
-export const isSelectedTimeDisabled = (core: CoreState): boolean => {
-  const time = buildUpdatePayload(core);
+export const nearestEnabledValue = (core: CoreState, field: TimeField, value: number): string => {
+  const [min, max] = fieldBounds(core, field);
+  return pad(findNearestEnabled(value, min, max, disabledCheckFor(core, field)));
+};
+
+export const isTimeDisabled = (core: CoreState, time: UpdateEventData): boolean => {
   const field = core.options.clock.showSeconds ? 'seconds' : 'minutes';
   return !!time.hour && !!time.minutes && isFieldDisabled(core, field, time);
 };
+
+export const isSelectedTimeDisabled = (core: CoreState): boolean =>
+  isTimeDisabled(core, buildUpdatePayload(core));

@@ -32,6 +32,25 @@ function coreUpdate(from: string, to: string, coreReleaseDate: string): ChangeEn
 
 const RELEASES: ReleaseNotes[] = [
   {
+    title: "Version 1.8.0 - 2026-12-11",
+    changes: {
+      Added: [
+        {
+          title: "`--tp-color-scheme` CSS variable (from core)",
+          description:
+            "Set it to `only dark` in your own dark theme, so the browser's auto dark mode leaves it alone.",
+        },
+      ],
+      Changed: [coreUpdate("4.7.0", "4.8.0", "December 11, 2026")],
+      Fixed: [
+        "Wheel columns no longer freeze or stop between two values on Android phones (from core)",
+        "Switching AM/PM on the clock skips disabled times and moves to the nearest time you can pick, except in range mode (from core)",
+        "An inline picker with `autoUpdate` no longer writes a disabled time to the input (from core)",
+        "Auto dark mode in Android browsers no longer recolors the picker, so each theme keeps its colors (from core)",
+      ],
+    },
+  },
+  {
     title: "Version 1.7.0 - 2026-11-11",
     changes: {
       Added: [

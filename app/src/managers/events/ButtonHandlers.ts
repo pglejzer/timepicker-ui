@@ -3,12 +3,22 @@ import {
   setActivePeriod,
   bindActivate,
   setElementDisabled,
+  setSpinbuttonValue,
 } from '../../utils/accessibility';
+import { PluginRegistry } from '../../core/PluginRegistry';
+import { isWheelMode } from '../../utils/options/predicates';
 import { bindEmitter, requestOpen, runCleanups } from '../../utils/managerHelpers';
 import type { CoreState } from '../../timepicker/CoreState';
 import type { EventEmitter, TimepickerEventMap } from '../../utils/EventEmitter';
 import type { ConfirmEventData } from '../../types/types';
-import { buildUpdatePayload, isSelectedTimeDisabled } from './timeFields';
+import {
+  buildUpdatePayload,
+  disabledCheckFor,
+  getTimeInput,
+  isSelectedTimeDisabled,
+  nearestEnabledValue,
+  type TimeField,
+} from './timeFields';
 
 const PERIOD_ARROW_KEYS: ReadonlyArray<string> = ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'];
 
@@ -117,6 +127,7 @@ export class ButtonHandlers {
     const handler = (): void => {
       if (this.core.isDestroyed) return;
       setActivePeriod(AM, this.core.getPM(), 'AM');
+      this.snapToEnabledTime();
 
       const modal = this.core.getModalElement();
       announceToScreenReader(modal, this.core.options.labels.announceAmSelected!);
@@ -136,6 +147,7 @@ export class ButtonHandlers {
     const handler = (): void => {
       if (this.core.isDestroyed) return;
       setActivePeriod(this.core.getAM(), PM, 'PM');
+      this.snapToEnabledTime();
 
       const modal = this.core.getModalElement();
       announceToScreenReader(modal, this.core.options.labels.announcePmSelected!);
@@ -146,6 +158,24 @@ export class ButtonHandlers {
 
     this.cleanupHandlers.push(bindActivate(PM, handler));
     this.bindPeriodArrows(PM, () => this.core.getAM());
+  }
+
+  private snapToEnabledTime(): void {
+    const { options } = this.core;
+    if (options.range?.enabled) return;
+    if (isWheelMode(options) && PluginRegistry.has('wheel')) return;
+    if (!isSelectedTimeDisabled(this.core)) return;
+
+    const fields: ReadonlyArray<TimeField> = options.clock.showSeconds
+      ? ['hour', 'minutes', 'seconds']
+      : ['hour', 'minutes'];
+
+    fields.forEach((field) => {
+      const input = getTimeInput(this.core, field);
+      if (!input || !input.value) return;
+      if (!disabledCheckFor(this.core, field)(Number(input.value))) return;
+      setSpinbuttonValue(input, nearestEnabledValue(this.core, field, Number(input.value)));
+    });
   }
 
   private bindPeriodArrows(segment: HTMLElement, getOther: () => HTMLElement | null): void {

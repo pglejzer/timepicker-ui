@@ -26,7 +26,7 @@ const EXPORT_ROWS = [
   {
     entry: "@pglejzer/datepicker-ui/kit",
     exports:
-      "Named exports only: `PopoverHost`, `DialogHost`, `InlineHost`, `waitForExit`, `createTextButton`, `Pager`, `resolveSurfaceMode`, `isFullscreenRange`, `fitsViewport`, `detectColorScheme`, `watchColorScheme`, `applyTheme`, `resolvePattern`, `formatDate`, `formatHint`, `parseDate`, `maskDateText`, `leadingDateLength`, `normalizeDigits`, `RANGE_SEPARATOR`, `splitRangeText`, `resolveWeekStart`, `weekdayNames`, `formatMonthYear`, `formatFullDate` and the types `SurfaceHost`, `SurfaceMode`, `PagerOptions`, `Scheme`, `SurfaceTheme`, `FormatPattern`, `FormatOption`, `HintLetters`, `DatePart`, `WeekStartOption`, `PlainDate`, `YearMonth`, `Weekday` and `ThemeName`.",
+      "Named exports only: `PopoverHost`, `DialogHost`, `InlineHost`, `waitForExit`, `createTextButton`, `Pager`, `resolveSurfaceMode`, `isFullscreenRange`, `fitsViewport`, `detectColorScheme`, `watchColorScheme`, `applyTheme`, `resolvePattern`, `formatDate`, `formatHint`, `parseDate`, `maskDateText`, `isDateTextComplete`, `leadingDateLength`, `normalizeDigits`, `RANGE_SEPARATOR`, `splitRangeText`, `resolveWeekStart`, `weekdayNames`, `formatMonthYear`, `formatFullDate` and the types `SurfaceHost`, `SurfaceMode`, `PagerOptions`, `Scheme`, `SurfaceTheme`, `FormatPattern`, `FormatOption`, `HintLetters`, `DatePart`, `FullDateOptions`, `WeekStartOption`, `PlainDate`, `YearMonth`, `Weekday` and `ThemeName`.",
   },
 ];
 

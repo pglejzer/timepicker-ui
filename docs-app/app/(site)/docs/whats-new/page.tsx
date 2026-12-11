@@ -34,7 +34,36 @@ export default function WhatsNewPage() {
         description="Stay up to date with the latest features and improvements"
       />
 
-      <Callout title="Version 4.7.0 - November 11, 2026" tone="tip">
+      <Callout title="Version 4.8.0 - December 11, 2026" tone="tip">
+        <p>
+          Fixes for wheel columns and dark mode on Android phones, and AM/PM
+          that skips disabled times
+        </p>
+        <p>What&apos;s new:</p>
+        <ul>
+          <li>
+            <strong>Wheel columns on Android</strong> - Columns no longer freeze
+            or stop between two values
+          </li>
+          <li>
+            <strong>AM/PM and disabled times</strong> - Switching AM/PM skips
+            disabled times, and an inline picker with <code>autoUpdate</code> no
+            longer writes a disabled time to the input
+          </li>
+          <li>
+            <strong>Auto dark mode on Android</strong> - The browser no longer
+            recolors the picker. In your own dark theme, set{" "}
+            <code>--tp-color-scheme</code> to <code>only dark</code>
+          </li>
+        </ul>
+        <div className={styles.links}>
+          <Link href="/docs/features/themes">Themes</Link>
+          <Link href="/docs/features/disabled-time">Disabled time</Link>
+          <Link href="/docs/changelog">Full 4.8.0 changelog</Link>
+        </div>
+      </Callout>
+
+      <Callout title="Version 4.7.0 - November 11, 2026">
         <p>
           Time ranges in the wheel modes, view and clear methods, a range change
           event, public time helpers, and many accessibility changes

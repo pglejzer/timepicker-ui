@@ -1377,7 +1377,7 @@ describe('EventManager blocks OK on a disabled time', () => {
     expect(confirmSpy).toHaveBeenCalledWith({ hour: '11', minutes: '15', type: undefined });
   });
 
-  it('follows the AM/PM toggle when an interval disables only the PM time', () => {
+  it('snaps the header to an enabled time on the AM/PM toggle, so OK stays enabled', () => {
     mount(
       { clock: { type: '12h' } },
       { isInterval: true, clockType: '12h', intervals: ['10:00 PM - 11:00 PM'] },
@@ -1390,11 +1390,19 @@ describe('EventManager blocks OK on a disabled time', () => {
     expect(okState().ariaDisabled).not.toBe('true');
     expect(okState().disabledClass).toBe(false);
 
+    const minutesInput = core.getMinutes() as HTMLInputElement;
+
     (core.getPM() as HTMLElement).click();
-    expect(okState()).toEqual({ ariaDisabled: 'true', disabledClass: true });
+    expect(hourInput.value).toBe('11');
+    expect(minutesInput.value).toBe('01');
+    expect(okState().ariaDisabled).not.toBe('true');
+    expect(okState().disabledClass).toBe(false);
 
     (core.getAM() as HTMLElement).click();
-    expect(okState()).toEqual({ ariaDisabled: 'false', disabledClass: false });
+    expect(hourInput.value).toBe('11');
+    expect(minutesInput.value).toBe('01');
+    expect(okState().ariaDisabled).not.toBe('true');
+    expect(okState().disabledClass).toBe(false);
   });
 
   it('never touches OK when range is enabled', () => {

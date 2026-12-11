@@ -148,7 +148,7 @@ describe('Wheel header sync on disabled skip', () => {
     mockItemHeights(modal);
 
     emitter = new EventEmitter<TimepickerEventMap>();
-    renderer = new WheelRenderer(core, emitter);
+    renderer = new WheelRenderer(core);
     dragHandler = new WheelDragHandler(renderer);
     scrollHandler = new WheelScrollHandler(renderer, core);
     scrollHandler.setDragHandler(dragHandler);
@@ -287,7 +287,7 @@ describe('Wheel commitOnScroll after disabled skip', () => {
     mockItemHeights(modal);
 
     emitter = new EventEmitter<TimepickerEventMap>();
-    renderer = new WheelRenderer(core, emitter);
+    renderer = new WheelRenderer(core);
     dragHandler = new WheelDragHandler(renderer);
     scrollHandler = new WheelScrollHandler(renderer, core);
     scrollHandler.setDragHandler(dragHandler);

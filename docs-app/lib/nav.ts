@@ -17,8 +17,12 @@ export const docsNav: NavSection[] = [
     title: "Getting Started",
     links: [
       { title: "Installation", href: "/docs/installation", keywords: "npm yarn pnpm setup" },
-      { title: "Quick Start", href: "/docs/quick-start" },
-      { title: "Configuration", href: "/docs/configuration", keywords: "options config" },
+      { title: "Quick Start", href: "/docs/quick-start", keywords: "react vue angular svelte vanilla framework" },
+      {
+        title: "Configuration",
+        href: "/docs/configuration",
+        keywords: "options config compact-wheel compact wheel mode clock ui labels behavior callbacks",
+      },
       {
         title: "Migrate to v5",
         href: "/docs/migration-guide-v5",
@@ -32,7 +36,7 @@ export const docsNav: NavSection[] = [
   {
     title: "Guides",
     links: [
-      { title: "Server Rendering", href: "/docs/guides/server-rendering", keywords: "ssr next nuxt sveltekit" },
+      { title: "Server Rendering", href: "/docs/guides/server-rendering", keywords: "ssr next nextjs nuxt sveltekit vue svelte react" },
       { title: "Testing", href: "/docs/guides/testing", keywords: "jest playwright testing library" },
       { title: "Use with AI", href: "/docs/guides/ai", keywords: "mcp claude cursor llms" },
       { title: "Troubleshooting", href: "/docs/guides/troubleshooting", keywords: "errors faq problems" },
@@ -41,9 +45,36 @@ export const docsNav: NavSection[] = [
   {
     title: "API Reference",
     links: [
-      { title: "Options", href: "/docs/api/options", keywords: "renamed deprecated" },
-      { title: "Methods", href: "/docs/api/methods" },
-      { title: "Events", href: "/docs/api/events" },
+      {
+        title: "Options",
+        href: "/docs/api/options",
+        keywords:
+          "renamed deprecated clock ui labels behavior callbacks range timezone wheel clearBehavior " +
+          "type incrementHours incrementMinutes incrementSeconds showSeconds autoSwitchToMinutes autoSwitchToSeconds " +
+          "smoothHourSnap discreteHourJump disabledTime isTimeDisabled defaultTime currentTime " +
+          "mode compact-wheel compact theme animation backdrop initialView viewSwitch editable " +
+          "allowPageScroll enableScrollbar cssClass clearButton appendTo inline " +
+          "returnFocus focusInputAfterClose focusTrap delayHandler id " +
+          "onOpen onShow onCancel onConfirm onUpdate onSelectHour onSelectMinute onSelectSecond onSelectPeriod " +
+          "onSwitchView onSwitchFace onError onClear onTimezoneChange onRangeConfirm onRangeChange " +
+          "hideFooter commitOnScroll hideDisabled ignoreOutsideClick minDuration maxDuration clearInput",
+      },
+      {
+        title: "Methods",
+        href: "/docs/api/methods",
+        keywords:
+          "create open close destroy update setOptions getValue setValue setRange getRange setActivePart " +
+          "getActivePart setRangeCaptions clear setView getView refreshDisabledTime getElement on once off " +
+          "getById getAllInstances isAvailable destroyAll parseTime formatTime createDisabledTimeCheck",
+      },
+      {
+        title: "Events",
+        href: "/docs/api/events",
+        keywords:
+          "open show hide cancel confirm clear update select:hour select:minute select:second select:period " +
+          "switch:view switch:face timezone:change range:confirm range:switch range:validation range:change " +
+          "wheel:scroll:start wheel:scroll:end error callbacks onConfirm onCancel onOpen onUpdate onSelectHour",
+      },
       { title: "TypeScript", href: "/docs/api/typescript", keywords: "types ts" },
       { title: "CSS Variables", href: "/docs/api/css-variables", keywords: "tokens custom properties --tp" },
       { title: "CSS Classes", href: "/docs/api/css-classes", keywords: "tp-ui selectors specificity" },
@@ -64,11 +95,19 @@ export const docsNav: NavSection[] = [
         keywords: "dark crane material cyberpunk",
       },
       { title: "Inline Mode", href: "/docs/features/inline-mode" },
-      { title: "Mobile Support", href: "/docs/features/mobile", keywords: "touch" },
-      { title: "Disabled Time", href: "/docs/features/disabled-time" },
+      { title: "Mobile Support", href: "/docs/features/mobile", keywords: "touch keyboard ionic angular" },
+      {
+        title: "Disabled Time",
+        href: "/docs/features/disabled-time",
+        keywords: "disabledTime isTimeDisabled refreshDisabledTime createDisabledTimeCheck",
+      },
       { title: "Clear Button", href: "/docs/features/clear-button" },
       { title: "Validation", href: "/docs/features/validation" },
-      { title: "Plugins", href: "/docs/features/plugins", keywords: "range timezone wheel" },
+      {
+        title: "Plugins",
+        href: "/docs/features/plugins",
+        keywords: "range timezone wheel compact-wheel compact mode setRange getRange",
+      },
     ],
   },
   {
@@ -76,7 +115,7 @@ export const docsNav: NavSection[] = [
     links: [
       { title: "Custom Styling", href: "/docs/advanced/styling", keywords: "css variables" },
       { title: "Localization", href: "/docs/advanced/localization", keywords: "i18n labels" },
-      { title: "Accessibility", href: "/docs/advanced/accessibility", keywords: "a11y aria" },
+      { title: "Accessibility", href: "/docs/advanced/accessibility", keywords: "a11y aria keyboard view focusTrap screen reader" },
     ],
   },
   {
@@ -147,7 +186,7 @@ export const examplesNav: NavSection[] = [
         keywords: "showSeconds hh:mm:ss",
       },
       { title: "Focus Trap", href: "/examples/features/focus-trap" },
-      { title: "Switch Icon", href: "/examples/features/switch-icon" },
+      { title: "Switch Icon", href: "/examples/features/switch-icon", keywords: "keyboard view setView initialView" },
       { title: "Smooth Hour Snap", href: "/examples/features/smooth-hour-snap" },
       { title: "Clear Button", href: "/examples/features/clear-button" },
     ],
@@ -155,14 +194,14 @@ export const examplesNav: NavSection[] = [
   {
     title: "Advanced",
     links: [
-      { title: "Event Callbacks", href: "/examples/advanced/events" },
+      { title: "Event Callbacks", href: "/examples/advanced/events", keywords: "onConfirm onCancel onOpen onUpdate confirm cancel" },
       { title: "Custom Styling", href: "/examples/advanced/custom-styling" },
       { title: "Multiple Pickers", href: "/examples/advanced/multiple" },
       { title: "Dynamic Updates", href: "/examples/advanced/dynamic-updates" },
       { title: "Validation", href: "/examples/advanced/validation" },
       { title: "Localization", href: "/examples/advanced/localization" },
       { title: "Custom Container", href: "/examples/advanced/custom-container" },
-      { title: "External API", href: "/examples/advanced/external-api" },
+      { title: "External API", href: "/examples/advanced/external-api", keywords: "getValue setValue open close methods" },
     ],
   },
   {
@@ -170,7 +209,7 @@ export const examplesNav: NavSection[] = [
     links: [
       { title: "Range Mode", href: "/examples/plugins/range", keywords: "plugin" },
       { title: "Timezone Selector", href: "/examples/plugins/timezone", keywords: "plugin" },
-      { title: "Wheel Mode", href: "/examples/plugins/wheel", keywords: "plugin" },
+      { title: "Wheel Mode", href: "/examples/plugins/wheel", keywords: "plugin compact-wheel compact mode" },
     ],
   },
 ];
@@ -443,7 +482,7 @@ export const navByArea: Record<SiteArea, NavSection[]> = {
 };
 
 const AREA_LABEL: Record<SiteArea, string> = {
-  docs: "Docs",
+  docs: "Timepicker",
   examples: "Examples",
   react: "React",
   datepicker: "Datepicker",
@@ -496,8 +535,7 @@ export function searchItems(): SearchItem[] {
       section.links.forEach((link) => {
         if (link.external || seen.has(link.href)) return;
         seen.add(link.href);
-        const group =
-          area === "docs" ? section.title : `${AREA_LABEL[area]} · ${section.title}`;
+        const group = `${AREA_LABEL[area]} · ${section.title}`;
         items.push({ ...link, group, area });
       });
     });

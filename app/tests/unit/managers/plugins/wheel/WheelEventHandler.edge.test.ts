@@ -20,7 +20,7 @@ describe('WheelEventHandler edge cases', () => {
 
   beforeEach(() => {
     ctx = setupWheelTestContext('12h');
-    renderer = new WheelRenderer(ctx.core, ctx.emitter);
+    renderer = new WheelRenderer(ctx.core);
     dragHandler = new WheelDragHandler(renderer);
     scrollHandler = new WheelScrollHandler(renderer, ctx.core);
     scrollHandler.setDragHandler(dragHandler);
@@ -129,7 +129,7 @@ describe('WheelEventHandler edge cases', () => {
       document.body.appendChild(modal);
 
       const emitter = new EventEmitter<TimepickerEventMap>();
-      const r = new WheelRenderer(core, emitter);
+      const r = new WheelRenderer(core);
       const d = new WheelDragHandler(r);
       const s = new WheelScrollHandler(r, core);
       s.setDragHandler(d);
@@ -152,6 +152,7 @@ describe('WheelEventHandler edge cases', () => {
       jest.spyOn(s, 'getCurrentSelection').mockReturnValue({
         hour: '09',
         minute: '00',
+        second: null,
         ampm: 'AM',
       });
 
@@ -216,6 +217,7 @@ describe('WheelEventHandler edge cases', () => {
       jest.spyOn(scrollHandler, 'getCurrentSelection').mockReturnValue({
         hour: '12',
         minute: '00',
+        second: null,
         ampm: 'AM',
       });
 
@@ -238,6 +240,7 @@ describe('WheelEventHandler edge cases', () => {
       jest.spyOn(scrollHandler, 'getCurrentSelection').mockReturnValue({
         hour: '12',
         minute: '00',
+        second: null,
         ampm: 'PM',
       });
 
@@ -271,6 +274,7 @@ describe('WheelEventHandler edge cases', () => {
       jest.spyOn(scrollHandler, 'getCurrentSelection').mockReturnValue({
         hour: '06',
         minute: '15',
+        second: null,
         ampm: 'PM',
       });
 

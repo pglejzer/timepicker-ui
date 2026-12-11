@@ -713,8 +713,8 @@ popoverPicker.create();`}
         </p>
         <CodeBlock
           language="html"
-          code={`<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.7.0/dist/index.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.7.0/dist/plugins/range.umd.js"></script>
+          code={`<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/plugins/range.umd.js"></script>
 <script>
   TimepickerUI.PluginRegistry.register(TimepickerUIRange.RangePlugin);
   const picker = new TimepickerUI('#timepicker', { range: { enabled: true } });

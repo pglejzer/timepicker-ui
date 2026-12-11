@@ -144,7 +144,7 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
     document.body.appendChild(modal);
 
     emitter = new EventEmitter<TimepickerEventMap>();
-    renderer = new WheelRenderer(core, emitter);
+    renderer = new WheelRenderer(core);
     dragHandler = new WheelDragHandler(renderer);
     scrollHandler = new WheelScrollHandler(renderer, core);
     scrollHandler.setDragHandler(dragHandler);
@@ -241,7 +241,7 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
 
       hoursCol?.dispatchEvent(new PointerEvent('pointerdown', { clientY: 200, pointerId: 1, bubbles: true }));
 
-      document.dispatchEvent(new PointerEvent('pointerup', { clientY: 200, pointerId: 1, bubbles: true }));
+      hoursCol?.dispatchEvent(new PointerEvent('pointerup', { clientY: 200, pointerId: 1, bubbles: true }));
 
       expect(hoursCol?.classList.contains('is-dragging')).toBe(false);
     });
@@ -268,9 +268,9 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
 
       hoursCol?.dispatchEvent(new PointerEvent('pointerdown', { clientY: 200, pointerId: 1, bubbles: true }));
 
-      document.dispatchEvent(new PointerEvent('pointermove', { clientY: 190, pointerId: 1, bubbles: true }));
+      hoursCol?.dispatchEvent(new PointerEvent('pointermove', { clientY: 190, pointerId: 1, bubbles: true }));
 
-      document.dispatchEvent(new PointerEvent('pointerup', { clientY: 190, pointerId: 1, bubbles: true }));
+      hoursCol?.dispatchEvent(new PointerEvent('pointerup', { clientY: 190, pointerId: 1, bubbles: true }));
 
       while (rafCallbacks.length > 0) {
         const batch = [...rafCallbacks];
@@ -302,7 +302,7 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
 
       hoursCol.dispatchEvent(new PointerEvent('pointerdown', { clientY: 200, pointerId: 1, bubbles: true }));
 
-      document.dispatchEvent(new PointerEvent('pointermove', { clientY: 160, pointerId: 1, bubbles: true }));
+      hoursCol.dispatchEvent(new PointerEvent('pointermove', { clientY: 160, pointerId: 1, bubbles: true }));
 
       expect(hoursCol.scrollTop).toBeGreaterThanOrEqual(0);
     });
@@ -318,9 +318,11 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
 
       expect(minutesCol?.classList.contains('is-dragging')).toBe(true);
 
-      document.dispatchEvent(new PointerEvent('pointermove', { clientY: 260, pointerId: 2, bubbles: true }));
+      minutesCol?.dispatchEvent(
+        new PointerEvent('pointermove', { clientY: 260, pointerId: 2, bubbles: true }),
+      );
 
-      document.dispatchEvent(new PointerEvent('pointerup', { clientY: 260, pointerId: 2, bubbles: true }));
+      minutesCol?.dispatchEvent(new PointerEvent('pointerup', { clientY: 260, pointerId: 2, bubbles: true }));
 
       expect(minutesCol?.classList.contains('is-dragging')).toBe(false);
     });
@@ -420,6 +422,7 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
       jest.spyOn(scrollHandler, 'getCurrentSelection').mockReturnValue({
         hour: '09',
         minute: '22',
+        second: null,
         ampm: 'AM',
       });
 
@@ -447,6 +450,7 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
       jest.spyOn(scrollHandler, 'getCurrentSelection').mockReturnValue({
         hour: '10',
         minute: '33',
+        second: null,
         ampm: 'PM',
       });
 
@@ -491,7 +495,7 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
       const minutesCol = renderer.getColumnElement('minutes');
 
       hoursCol?.dispatchEvent(new PointerEvent('pointerdown', { clientY: 200, pointerId: 1, bubbles: true }));
-      document.dispatchEvent(new PointerEvent('pointerup', { clientY: 180, pointerId: 1, bubbles: true }));
+      hoursCol?.dispatchEvent(new PointerEvent('pointerup', { clientY: 180, pointerId: 1, bubbles: true }));
 
       expect(hoursCol?.classList.contains('is-dragging')).toBe(false);
 
@@ -501,7 +505,7 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
 
       expect(minutesCol?.classList.contains('is-dragging')).toBe(true);
 
-      document.dispatchEvent(new PointerEvent('pointerup', { clientY: 270, pointerId: 2, bubbles: true }));
+      minutesCol?.dispatchEvent(new PointerEvent('pointerup', { clientY: 270, pointerId: 2, bubbles: true }));
 
       expect(minutesCol?.classList.contains('is-dragging')).toBe(false);
     });
@@ -519,10 +523,9 @@ describe('Wheel + hideDisabledOptions (pointer drag & touch)', () => {
 
       expect(ampmCol?.classList.contains('is-dragging')).toBe(true);
 
-      document.dispatchEvent(new PointerEvent('pointerup', { clientY: 80, pointerId: 3, bubbles: true }));
+      ampmCol?.dispatchEvent(new PointerEvent('pointerup', { clientY: 80, pointerId: 3, bubbles: true }));
 
       expect(ampmCol?.classList.contains('is-dragging')).toBe(false);
     });
   });
 });
-

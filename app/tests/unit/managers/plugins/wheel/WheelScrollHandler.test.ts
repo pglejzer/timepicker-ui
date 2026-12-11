@@ -2,7 +2,6 @@ import { WheelScrollHandler } from '../../../../../src/managers/plugins/wheel/Wh
 import { WheelRenderer } from '../../../../../src/managers/plugins/wheel/WheelRenderer';
 import { WheelDragHandler } from '../../../../../src/managers/plugins/wheel/WheelDragHandler';
 import { CoreState } from '../../../../../src/timepicker/CoreState';
-import { EventEmitter, type TimepickerEventMap } from '../../../../../src/utils/EventEmitter';
 import {
   setupWheelTestContext,
   createWheelOptions,
@@ -18,7 +17,7 @@ describe('WheelScrollHandler', () => {
 
   beforeEach(() => {
     ctx = setupWheelTestContext('12h');
-    renderer = new WheelRenderer(ctx.core, ctx.emitter);
+    renderer = new WheelRenderer(ctx.core);
     dragHandler = new WheelDragHandler(renderer);
     scrollHandler = new WheelScrollHandler(renderer, ctx.core);
     scrollHandler.setDragHandler(dragHandler);
@@ -82,7 +81,7 @@ describe('WheelScrollHandler', () => {
       document.body.innerHTML = '';
 
       const ctx24 = setupWheelTestContext('24h', 'test-24h-scroll');
-      const renderer24 = new WheelRenderer(ctx24.core, ctx24.emitter);
+      const renderer24 = new WheelRenderer(ctx24.core);
       const dragHandler24 = new WheelDragHandler(renderer24);
       const scrollHandler24 = new WheelScrollHandler(renderer24, ctx24.core);
       scrollHandler24.setDragHandler(dragHandler24);
@@ -139,8 +138,7 @@ describe('WheelScrollHandler', () => {
 
       document.body.appendChild(modal);
 
-      const emitter2 = new EventEmitter<TimepickerEventMap>();
-      const renderer2 = new WheelRenderer(core, emitter2);
+      const renderer2 = new WheelRenderer(core);
       const dragHandler2 = new WheelDragHandler(renderer2);
       const scrollHandler2 = new WheelScrollHandler(renderer2, core);
       scrollHandler2.setDragHandler(dragHandler2);
@@ -197,8 +195,7 @@ describe('WheelScrollHandler', () => {
 
       document.body.appendChild(modal);
 
-      const emitter2 = new EventEmitter<TimepickerEventMap>();
-      const renderer2 = new WheelRenderer(core, emitter2);
+      const renderer2 = new WheelRenderer(core);
       const dragHandler2 = new WheelDragHandler(renderer2);
       const scrollHandler2 = new WheelScrollHandler(renderer2, core);
       scrollHandler2.setDragHandler(dragHandler2);

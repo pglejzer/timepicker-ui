@@ -14,6 +14,38 @@ export const metadata = buildMetadata({
   path: "/docs/changelog",
 });
 
+const CHANGELOG_480 = {
+  added: [
+    {
+      title: "`--tp-color-scheme` CSS variable",
+      description:
+        "Set it to `only dark` in your own dark theme, so the browser's auto dark mode leaves it alone",
+    },
+  ],
+  fixed: [
+    {
+      title: "Wheel columns on Android",
+      description:
+        "Wheel columns no longer freeze or stop between two values on Android phones",
+    },
+    {
+      title: "AM/PM and disabled times",
+      description:
+        "Switching AM/PM on the clock skips disabled times and moves to the nearest time you can pick, except in range mode",
+    },
+    {
+      title: "Inline `autoUpdate`",
+      description:
+        "An inline picker with `autoUpdate` no longer writes a disabled time to the input",
+    },
+    {
+      title: "Auto dark mode on Android",
+      description:
+        "Auto dark mode in Android browsers no longer recolors the picker, so each theme keeps its colors",
+    },
+  ],
+};
+
 const CHANGELOG_470 = {
   added: [
     {
@@ -1384,8 +1416,14 @@ export default function ChangelogPage() {
       <ChangelogSwitcher current="library" />
 
       <Callout title="Current Version">
-        <strong>v4.7.0</strong> - Released November 11, 2026
+        <strong>v4.8.0</strong> - Released December 11, 2026
       </Callout>
+
+      <Release title="Version 4.8.0 - December 11, 2026">
+        <ChangeSection label="Added" items={CHANGELOG_480.added} />
+
+        <ChangeSection label="Fixed" items={CHANGELOG_480.fixed} />
+      </Release>
 
       <Release title="Version 4.7.0 - November 11, 2026">
         <Callout title="Check before upgrading" tone="danger">

@@ -76,7 +76,6 @@ describe('Wheel hideDisabled - compact-wheel popover 24h + 5min step', () => {
   let element: HTMLDivElement;
   let modal: HTMLDivElement;
   let core: CoreState;
-  let emitter: EventEmitter<TimepickerEventMap>;
   let renderer: WheelRenderer;
   let dragHandler: WheelDragHandler;
   let scrollHandler: WheelScrollHandler;
@@ -110,8 +109,7 @@ describe('Wheel hideDisabled - compact-wheel popover 24h + 5min step', () => {
     modal = buildCompactWheelModal(INSTANCE_ID);
     document.body.appendChild(modal);
 
-    emitter = new EventEmitter<TimepickerEventMap>();
-    renderer = new WheelRenderer(core, emitter);
+    renderer = new WheelRenderer(core);
     dragHandler = new WheelDragHandler(renderer);
     scrollHandler = new WheelScrollHandler(renderer, core);
     scrollHandler.setDragHandler(dragHandler);

@@ -1,5 +1,4 @@
 import { WheelRenderer } from '../../../../../src/managers/plugins/wheel/WheelRenderer';
-import { EventEmitter, type TimepickerEventMap } from '../../../../../src/utils/EventEmitter';
 import { setupWheelTestContext, createWheelOptions, type WheelTestContext } from './wheel-test-helpers';
 import { CoreState } from '../../../../../src/timepicker/CoreState';
 
@@ -9,7 +8,7 @@ describe('WheelRenderer edge cases', () => {
 
   beforeEach(() => {
     ctx = setupWheelTestContext('12h');
-    renderer = new WheelRenderer(ctx.core, ctx.emitter);
+    renderer = new WheelRenderer(ctx.core);
   });
 
   afterEach(() => {
@@ -25,7 +24,7 @@ describe('WheelRenderer edge cases', () => {
         wheel: { hideDisabled: true },
       });
       const hideCore = new CoreState(ctx.element, hideOpts, ctx.core.instanceId);
-      const hideRenderer = new WheelRenderer(hideCore, ctx.emitter);
+      const hideRenderer = new WheelRenderer(hideCore);
 
       hideCore.setDisabledTime({ value: { hours: ['3', '5', '7'] } });
       hideRenderer.init();
@@ -88,8 +87,7 @@ describe('WheelRenderer edge cases', () => {
       modal.appendChild(col);
       document.body.appendChild(modal);
 
-      const emitter = new EventEmitter<TimepickerEventMap>();
-      const emptyRenderer = new WheelRenderer(emptyCore, emitter);
+      const emptyRenderer = new WheelRenderer(emptyCore);
       emptyRenderer.init();
 
       expect(emptyRenderer.getItemHeight()).toBe(0);
@@ -124,7 +122,7 @@ describe('WheelRenderer edge cases', () => {
       document.body.innerHTML = '';
 
       const ctx24 = setupWheelTestContext('24h', 'count-24h');
-      const renderer24 = new WheelRenderer(ctx24.core, ctx24.emitter);
+      const renderer24 = new WheelRenderer(ctx24.core);
       renderer24.init();
 
       expect(renderer24.getItemCount('ampm')).toBe(0);

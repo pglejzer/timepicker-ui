@@ -7,7 +7,7 @@ A time picker for web forms. Attach it to an `<input>` and users pick a time on 
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](https://img.shields.io/npm/l/timepicker-ui)
 [![Coverage Status](https://coveralls.io/repos/github/pglejzer/timepicker-ui/badge.svg?branch=main)](https://coveralls.io/github/pglejzer/timepicker-ui?branch=main)
 [![Tests](https://github.com/pglejzer/timepicker-ui/actions/workflows/tests.yml/badge.svg)](https://github.com/pglejzer/timepicker-ui/actions/workflows/tests.yml)
-[![Socket Badge](https://badge.socket.dev/npm/package/timepicker-ui/4.7.0)](https://badge.socket.dev/npm/package/timepicker-ui/4.7.0)
+[![Socket Badge](https://badge.socket.dev/npm/package/timepicker-ui/4.8.0)](https://badge.socket.dev/npm/package/timepicker-ui/4.8.0)
 
 [Live demo](https://timepicker-ui.vercel.app/) · [Documentation](https://timepicker-ui.vercel.app/docs) · [Changelog](./CHANGELOG.md) · [React wrapper](https://github.com/pglejzer/timepicker-ui-react)
 
@@ -152,6 +152,8 @@ new TimepickerUI(input, { ui: { theme: "dark" } });
 
 Or import `timepicker-ui/index.css` to get all of them. Writing your own theme: [styling guide](https://timepicker-ui.vercel.app/docs/advanced/styling).
 
+The picker sets `--tp-color-scheme` to `only light` and the dark themes set `only dark`. A custom dark theme should set `only dark`.
+
 ## Plugins
 
 Range, timezone and wheel ship as separate imports. Register them once before creating pickers. You need `WheelPlugin` for the `wheel` and `compact-wheel` modes.
@@ -178,8 +180,8 @@ Registration is global. Call `PluginRegistry.register()` once, before you create
 Without a bundler, load the core UMD build and the plugin UMD builds you need. The core build exposes `TimepickerUI.PluginRegistry`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.7.0/dist/index.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.7.0/dist/plugins/range.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/plugins/range.umd.js"></script>
 <script>
   TimepickerUI.PluginRegistry.register(TimepickerUIRange.RangePlugin);
   new TimepickerUI('#timepicker', { range: { enabled: true } }).create();
@@ -189,6 +191,8 @@ Without a bundler, load the core UMD build and the plugin UMD builds you need. T
 The plugin globals are `TimepickerUIRange.RangePlugin`, `TimepickerUITimezone.TimezonePlugin` and `TimepickerUIWheel.WheelPlugin`.
 
 ## Upgrading
+
+From 4.7 nothing breaks. 4.8 fixes wheel columns that froze on Android phones, makes AM/PM skip disabled times, and stops auto dark mode on Android from recoloring the picker. If you made your own dark theme, set `--tp-color-scheme: only dark` in it. See the [CHANGELOG](./CHANGELOG.md).
 
 From 4.6, 4.7 adds the range plugin in `wheel` and `compact-wheel`, `setView()` / `getView()`, `clear()`, `getActivePart()`, `setRangeCaptions()` and the `range:change` event. Some defaults changed: AM/PM is a radiogroup, the timezone combobox moved to `.tp-ui-timezone-selected`, `aria-valuetext` reads "7 of 12", and `dark` follows Material Design 3 tokens. The [CHANGELOG](./CHANGELOG.md) lists them under "Check before upgrading".
 

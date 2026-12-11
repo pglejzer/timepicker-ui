@@ -12,7 +12,16 @@ describe('ClockController.handlePointerMove result (bug #1)', () => {
   it('returns false for a disabled hour and true for an allowed one', () => {
     const controller = new ClockController(
       renderer() as never,
-      { hour: '12', minute: '00', amPm: 'AM', hourAngle: 0, minuteAngle: 0, mode: 'hours' },
+      {
+        hour: '12',
+        minute: '00',
+        second: '00',
+        amPm: 'AM',
+        hourAngle: 0,
+        minuteAngle: 0,
+        secondAngle: 0,
+        mode: 'hours',
+      },
       '12h',
       { hours: ['3'] },
       1,

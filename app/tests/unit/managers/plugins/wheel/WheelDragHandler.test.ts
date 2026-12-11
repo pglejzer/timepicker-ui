@@ -3,6 +3,13 @@ import { WheelRenderer } from '../../../../../src/managers/plugins/wheel/WheelRe
 import { setupWheelTestContext, WHEEL_ITEM_HEIGHT_PX, type WheelTestContext } from './wheel-test-helpers';
 import { dispatchPointer, installPointerEvents } from '../../../utils/pointer-helpers';
 
+const POINTER_EVENTS = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'];
+
+const collectSignals = (calls: ReadonlyArray<ReadonlyArray<unknown>>): AbortSignal[] =>
+  calls
+    .map((call) => (call[2] as AddEventListenerOptions | undefined)?.signal)
+    .filter((signal): signal is AbortSignal => signal !== undefined);
+
 describe('WheelDragHandler', () => {
   let ctx: WheelTestContext;
   let renderer: WheelRenderer;
@@ -10,7 +17,7 @@ describe('WheelDragHandler', () => {
 
   beforeEach(() => {
     ctx = setupWheelTestContext('12h');
-    renderer = new WheelRenderer(ctx.core, ctx.emitter);
+    renderer = new WheelRenderer(ctx.core);
     renderer.init();
     dragHandler = new WheelDragHandler(renderer);
   });
@@ -40,16 +47,60 @@ describe('WheelDragHandler', () => {
       addSpy.mockRestore();
     });
 
-    it('should attach document-level pointermove and pointerup', () => {
+    it('should attach all pointer listeners to the column and none to the document', () => {
+      const hoursCol = renderer.getColumnElement('hours');
+      const columnSpy = jest.spyOn(hoursCol as HTMLDivElement, 'addEventListener');
       const docSpy = jest.spyOn(document, 'addEventListener');
 
       dragHandler.init();
 
-      const eventNames = docSpy.mock.calls.map((call) => call[0]);
-      expect(eventNames).toContain('pointermove');
-      expect(eventNames).toContain('pointerup');
+      const columnEvents = columnSpy.mock.calls.map((call) => call[0]);
+      const documentEvents = docSpy.mock.calls.map((call) => call[0]);
 
+      [...POINTER_EVENTS, 'wheel'].forEach((name) => {
+        expect(columnEvents).toContain(name);
+      });
+      POINTER_EVENTS.forEach((name) => {
+        expect(documentEvents).not.toContain(name);
+      });
+
+      columnSpy.mockRestore();
       docSpy.mockRestore();
+    });
+
+    it('should abort every column listener on destroy()', () => {
+      const hoursCol = renderer.getColumnElement('hours');
+      const columnSpy = jest.spyOn(hoursCol as HTMLDivElement, 'addEventListener');
+
+      dragHandler.init();
+
+      const signals = collectSignals(columnSpy.mock.calls);
+      expect(signals).toHaveLength(POINTER_EVENTS.length + 1);
+      expect(signals.every((signal) => !signal.aborted)).toBe(true);
+
+      dragHandler.destroy();
+
+      expect(signals.every((signal) => signal.aborted)).toBe(true);
+
+      columnSpy.mockRestore();
+    });
+
+    it('should abort the previous column listeners when init() runs again', () => {
+      const hoursCol = renderer.getColumnElement('hours');
+      const columnSpy = jest.spyOn(hoursCol as HTMLDivElement, 'addEventListener');
+
+      dragHandler.init();
+      const firstSignals = collectSignals(columnSpy.mock.calls);
+      columnSpy.mockClear();
+
+      dragHandler.init();
+      const secondSignals = collectSignals(columnSpy.mock.calls);
+
+      expect(firstSignals.every((signal) => signal.aborted)).toBe(true);
+      expect(secondSignals).toHaveLength(POINTER_EVENTS.length + 1);
+      expect(secondSignals.every((signal) => !signal.aborted)).toBe(true);
+
+      columnSpy.mockRestore();
     });
   });
 
@@ -133,7 +184,7 @@ describe('WheelDragHandler', () => {
       if (!hoursCol) throw new Error('hours column not found');
 
       dispatchPointer(hoursCol, 'pointerdown', { clientY: 100, pointerId: 1 });
-      dispatchPointer(document, 'pointerup', { clientY: 100, pointerId: 1 });
+      dispatchPointer(hoursCol, 'pointerup', { clientY: 100, pointerId: 1 });
 
       expect(hoursCol.classList.contains('is-dragging')).toBe(false);
     });

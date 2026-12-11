@@ -2,6 +2,7 @@
 
 .tp-ui {
   &-modal {
+    color-scheme: var(--tp-color-scheme);
     position: fixed;
     opacity: 0;
     top: 0;
