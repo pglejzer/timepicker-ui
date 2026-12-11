@@ -55,6 +55,21 @@
     const top = document.elementFromPoint(x, y);
     return !!top && (top === el || el.contains(top));
   };
+  const stopper = (e) => e.stopPropagation();
+  const STOP_TYPES = ['pointermove', 'pointerup', 'pointercancel'];
+  const still = async (el, timeout = 4000) => {
+    const start = Date.now();
+    let last = el.scrollTop;
+    let since = Date.now();
+    while (Date.now() - start < timeout) {
+      await sleep(50);
+      if (el.scrollTop !== last) {
+        last = el.scrollTop;
+        since = Date.now();
+      } else if (Date.now() - since >= 300) return true;
+    }
+    return false;
+  };
   const PROBE_EVENTS = ['show', 'open', 'confirm', 'cancel', 'update', 'select:am', 'select:pm', 'error'];
   const probes = {};
   const findTimepicker = async () => {
@@ -414,6 +429,60 @@
         scrollHeight: el.scrollHeight,
         clientHeight: el.clientHeight,
       };
+    },
+    async drag(selector, items, options = {}) {
+      const col = document.querySelector(resolve(selector));
+      if (!col) return { ok: false, error: 'not found: ' + selector };
+      const item = col.querySelector('.tp-ui-wheel-item');
+      if (!item) return { ok: false, error: 'no wheel items in ' + selector };
+      const h = item.getBoundingClientRect().height;
+      const p = center(col);
+      const target = document.elementFromPoint(p.x, p.y);
+      if (!target || !col.contains(target)) return { ok: false, error: 'column covered by ' + describe(target) };
+      const pointerType = options.pointerType || 'mouse';
+      const pointerId = pointerType === 'mouse' ? 1 : 2;
+      const steps = options.steps || 6;
+      const startIndex = Math.round(col.scrollTop / h);
+      let y = p.y;
+      const fire = (type, el, buttons) =>
+        el.dispatchEvent(
+          new PointerEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            view: window,
+            clientX: p.x,
+            clientY: y,
+            button: 0,
+            buttons,
+            pointerId,
+            pointerType,
+            isPrimary: true,
+          }),
+        );
+      fire('pointerdown', target, 1);
+      for (let i = 1; i <= steps; i++) {
+        if (options.flick) await new Promise((r) => requestAnimationFrame(r));
+        else await sleep(30);
+        y = p.y - (items * h * i) / steps;
+        fire('pointermove', col, 1);
+      }
+      if (!options.flick) await sleep(150);
+      fire(options.cancel ? 'pointercancel' : 'pointerup', col, 0);
+      await still(col);
+      await settle();
+      const ratio = col.scrollTop / h;
+      return {
+        ok: true,
+        moved: Math.round(ratio) - startIndex,
+        aligned: Math.abs(ratio - Math.round(ratio)) < 0.05,
+        dragging: col.classList.contains('is-dragging'),
+        ...readState(),
+      };
+    },
+    stopAtBody(on = true) {
+      const method = on ? 'addEventListener' : 'removeEventListener';
+      STOP_TYPES.forEach((type) => document.body[method](type, stopper));
+      return { ok: true, on };
     },
     fingerprint,
   };

@@ -111,6 +111,33 @@ rows (`--tp-wheel-visible-items`) left empty space. Desktop (portrait) only: lan
 5. CHECK `sameHeight('M .tp-ui-mobile-clock-wrapper', 'M .tp-ui-wheel-container')` → EXPECT `equal: true`
 6. DO `click('M .tp-ui-cancel-btn')`; DO `waitClosed()` → EXPECT `closed: true`
 
+### lib/wheel-drag
+Pointer drags on the wheel columns; every other wheel scenario uses the keyboard. `drag(sel, n, options)`
+(helpers.js) sends `pointerdown` to the element under the column centre, then `pointermove` and
+`pointerup` / `pointercancel` to the column (where pointer capture sends them in a real browser), and
+waits until the column stops. `n` = items to move, `n > 0` = later values. A plain drag pauses before
+release, so it snaps without momentum; `flick: true` moves one step per frame. `stopAtBody(true)` adds a
+page listener that stops `pointermove` / `pointerup` / `pointercancel` at `body` (issue #191).
+Known library issue up to 4.7.0, so steps 6, 9 and 12 fail on before: pointer capture was unguarded, and
+the synthetic touch pointer makes `setPointerCapture` / `releasePointerCapture` throw `NotFoundError`
+(step 6 then ends with no momentum and the header not committed); `pointercancel` was not handled (step 9
+leaves the column between items with `is-dragging`); the drag listeners sat on `document`, so the `body`
+listener froze the drag (step 12: `moved: 0`, `dragging: true`).
+1. DO `open('#wheel-dark')` → EXPECT `ok: true`, `wheelMinutes: '00'`
+2. DO `drag('M .tp-ui-wheel-minutes', 3)` → EXPECT `moved: 3`, `aligned: true`, `dragging: false`, `wheelMinutes: '03'`, `minutes: '03'`
+3. DO `click('M .tp-ui-ok-btn')`; DO `waitClosed()` → EXPECT `closed: true`
+4. CHECK `value('#wheel-dark')` → EXPECT `value: '08:03 AM'`
+5. DO `open('#wheel-m3')` → EXPECT `ok: true`, `wheelMinutes: '15'`
+6. DO `drag('M .tp-ui-wheel-minutes', 4, { pointerType: 'touch', flick: true })` → EXPECT `moved` > 4 (momentum), `aligned: true`, `dragging: false`, `minutes` equal to `wheelMinutes`
+7. DO `click('M .tp-ui-cancel-btn')`; DO `waitClosed()`; CHECK `value('#wheel-m3')` → EXPECT `value: '09:15 AM'`
+8. DO `open('#popover-24h')` → EXPECT `ok: true`, `popover: true`, `wheelHours: '14'`
+9. DO `drag('M .tp-ui-wheel-hours', 1.4, { pointerType: 'touch', cancel: true })` → EXPECT `aligned: true`, `dragging: false`, `wheelHours: '15'`
+10. DO `click('M .tp-ui-ok-btn')`; DO `waitClosed()`; CHECK `value('#popover-24h')` → EXPECT `value: '15:30'`
+11. DO `open('#wheel-cyberpunk')` → EXPECT `ok: true`, `wheelHours: '11'`
+12. DO `stopAtBody(true)`; DO `drag('M .tp-ui-wheel-hours', -2)` → EXPECT `moved: -2`, `aligned: true`, `dragging: false`, `wheelHours: '09'`, `hour: '09'`
+13. DO `stopAtBody(false)`; DO `click('M .tp-ui-ok-btn')`; DO `waitClosed()` → EXPECT `closed: true`
+14. CHECK `value('#wheel-cyberpunk')` → EXPECT `value: '09:00 PM'`
+
 ## @range
 
 ### lib/range-24h
@@ -356,7 +383,7 @@ Needs `state()` fields `seconds`, `secondsActive`, `wheelSeconds` (helpers.js).
 
 ### lib/seconds-disabled-keys
 1. DO `open('#seconds-disabled-24h')` → EXPECT `ok: true`, `seconds: '45'`
-2. DO `type('M .tp-ui-seconds', '29')`; KEY `ArrowUp` → CHECK `state()` → EXPECT `seconds: '31'` (:30 skipped)
+2. DO `type('M .tp-ui-seconds', '29')`; DO `focus('M .tp-ui-seconds')` (`type()` blurs the field); KEY `ArrowUp` → CHECK `state()` → EXPECT `seconds: '31'` (:30 skipped)
 3. DO `click('M .tp-ui-seconds')` → CHECK `state()` → EXPECT `disabledTips` contains `00`, `30`
 4. DO `click('M .tp-ui-cancel-btn')`; DO `waitClosed()`
 

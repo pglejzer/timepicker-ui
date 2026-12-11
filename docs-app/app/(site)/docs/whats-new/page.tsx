@@ -34,7 +34,38 @@ export default function WhatsNewPage() {
         description="Stay up to date with the latest features and improvements"
       />
 
-      <Callout title="Version 4.7.0 - November 11, 2026" tone="tip">
+      <Callout title="Version 4.8.0 - December 11, 2026" tone="tip">
+        <p>
+          Wheel columns that no longer freeze on mobile, AM/PM switching that
+          skips disabled times, and theme colors that Android auto dark mode
+          leaves alone
+        </p>
+        <p>What&apos;s new:</p>
+        <ul>
+          <li>
+            <strong>Wheel columns keep moving</strong> - <code>wheel</code> and{" "}
+            <code>compact-wheel</code> no longer freeze on Edge mobile and
+            Android Chromium, and a cancelled drag snaps to the nearest item
+          </li>
+          <li>
+            <strong>AM/PM and disabled times</strong> - Switching AM/PM moves to
+            the nearest enabled time, and inline <code>autoUpdate</code> no
+            longer writes a disabled time to the input
+          </li>
+          <li>
+            <strong>Android auto dark mode</strong> - Chromium on Android no
+            longer recolors the picker. The new <code>--tp-color-scheme</code>{" "}
+            property sets the scheme for your own themes
+          </li>
+        </ul>
+        <div className={styles.links}>
+          <Link href="/docs/features/themes">Themes</Link>
+          <Link href="/docs/features/disabled-time">Disabled time</Link>
+          <Link href="/docs/changelog">Full 4.8.0 changelog</Link>
+        </div>
+      </Callout>
+
+      <Callout title="Version 4.7.0 - November 11, 2026">
         <p>
           Time ranges in the wheel modes, view and clear methods, a range change
           event, public time helpers, and many accessibility changes

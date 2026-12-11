@@ -14,6 +14,43 @@ export const metadata = buildMetadata({
   path: "/docs/changelog",
 });
 
+const CHANGELOG_480 = {
+  added: [
+    {
+      title: "`--tp-color-scheme`",
+      description:
+        "Sets the picker's `color-scheme`: `only light`, or `only dark` in the dark themes. A custom dark theme should set `only dark`",
+    },
+  ],
+  fixed: [
+    {
+      title: "Frozen wheel columns",
+      description:
+        "`wheel` and `compact-wheel` columns no longer freeze on Edge mobile and Android Chromium. A cancelled drag snaps the column to the nearest item",
+    },
+    {
+      title: "Wheel pointer capture",
+      description:
+        "A failed pointer capture no longer stops momentum scrolling or leaves the header out of date in the wheel modes",
+    },
+    {
+      title: "AM/PM and disabled time",
+      description:
+        "Outside range and wheel modes, switching AM/PM moves to the nearest enabled time instead of a disabled one, and the clock hand follows",
+    },
+    {
+      title: "Inline autoUpdate",
+      description:
+        "Inline `ui.inline.autoUpdate` no longer writes a disabled time to the input",
+    },
+    {
+      title: "Android auto dark mode",
+      description:
+        "Chromium on Android no longer recolors the picker with its auto dark mode, so every theme keeps its own colors",
+    },
+  ],
+};
+
 const CHANGELOG_470 = {
   added: [
     {
@@ -1384,8 +1421,14 @@ export default function ChangelogPage() {
       <ChangelogSwitcher current="library" />
 
       <Callout title="Current Version">
-        <strong>v4.7.0</strong> - Released November 11, 2026
+        <strong>v4.8.0</strong> - Released December 11, 2026
       </Callout>
+
+      <Release title="Version 4.8.0 - December 11, 2026">
+        <ChangeSection label="Added" items={CHANGELOG_480.added} />
+
+        <ChangeSection label="Fixed" items={CHANGELOG_480.fixed} />
+      </Release>
 
       <Release title="Version 4.7.0 - November 11, 2026">
         <Callout title="Check before upgrading" tone="danger">

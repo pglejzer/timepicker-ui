@@ -290,7 +290,8 @@ picker.setOptions({ ui: { theme: 'cyberpunk' } });`}
           theme colors. The picker does not switch between light and dark by
           itself. For a dark picker, pick a dark theme: <code>dark</code>,{" "}
           <code>blueprint-dark</code>, <code>crane</code>,{" "}
-          <code>crane-straight</code> or <code>cyberpunk</code>.
+          <code>crane-straight</code>, <code>cyberpunk</code> or{" "}
+          <code>glassmorphic</code>.
         </p>
         <p>
           To keep the browser from darkening the rest of the page, declare a

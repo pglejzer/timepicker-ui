@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.8.0] - 2026-12-11
+
+### Added
+
+- `--tp-color-scheme` sets the picker's `color-scheme`: `only light`, or `only dark` in the dark themes. A custom dark theme should set `only dark`
+
+### Fixed
+
+- `wheel` and `compact-wheel` columns no longer freeze on Edge mobile and Android Chromium. A cancelled drag snaps the column to the nearest item
+- A failed pointer capture no longer stops momentum scrolling or leaves the header out of date in the wheel modes
+- Outside range and wheel modes, switching AM/PM moves to the nearest enabled time instead of a disabled one, and the clock hand follows
+- Inline `ui.inline.autoUpdate` no longer writes a disabled time to the input
+- Chromium on Android no longer recolors the picker with its auto dark mode, so every theme keeps its own colors
+
 ## [4.7.0] - 2026-11-11
 
 ### Check before upgrading
