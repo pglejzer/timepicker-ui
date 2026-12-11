@@ -17,36 +17,31 @@ export const metadata = buildMetadata({
 const CHANGELOG_480 = {
   added: [
     {
-      title: "`--tp-color-scheme`",
+      title: "`--tp-color-scheme` CSS variable",
       description:
-        "Sets the picker's `color-scheme`: `only light`, or `only dark` in the dark themes. A custom dark theme should set `only dark`",
+        "Set it to `only dark` in your own dark theme, so the browser's auto dark mode leaves it alone",
     },
   ],
   fixed: [
     {
-      title: "Frozen wheel columns",
+      title: "Wheel columns on Android",
       description:
-        "`wheel` and `compact-wheel` columns no longer freeze on Edge mobile and Android Chromium. A cancelled drag snaps the column to the nearest item",
+        "Wheel columns no longer freeze or stop between two values on Android phones",
     },
     {
-      title: "Wheel pointer capture",
+      title: "AM/PM and disabled times",
       description:
-        "A failed pointer capture no longer stops momentum scrolling or leaves the header out of date in the wheel modes",
+        "Switching AM/PM on the clock skips disabled times and moves to the nearest time you can pick, except in range mode",
     },
     {
-      title: "AM/PM and disabled time",
+      title: "Inline `autoUpdate`",
       description:
-        "Outside range and wheel modes, switching AM/PM moves to the nearest enabled time instead of a disabled one, and the clock hand follows",
+        "An inline picker with `autoUpdate` no longer writes a disabled time to the input",
     },
     {
-      title: "Inline autoUpdate",
+      title: "Auto dark mode on Android",
       description:
-        "Inline `ui.inline.autoUpdate` no longer writes a disabled time to the input",
-    },
-    {
-      title: "Android auto dark mode",
-      description:
-        "Chromium on Android no longer recolors the picker with its auto dark mode, so every theme keeps its own colors",
+        "Auto dark mode in Android browsers no longer recolors the picker, so each theme keeps its colors",
     },
   ],
 };

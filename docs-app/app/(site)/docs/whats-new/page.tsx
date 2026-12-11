@@ -36,26 +36,24 @@ export default function WhatsNewPage() {
 
       <Callout title="Version 4.8.0 - December 11, 2026" tone="tip">
         <p>
-          Wheel columns that no longer freeze on mobile, AM/PM switching that
-          skips disabled times, and theme colors that Android auto dark mode
-          leaves alone
+          Fixes for wheel columns and dark mode on Android phones, and AM/PM
+          that skips disabled times
         </p>
         <p>What&apos;s new:</p>
         <ul>
           <li>
-            <strong>Wheel columns keep moving</strong> - <code>wheel</code> and{" "}
-            <code>compact-wheel</code> no longer freeze on Edge mobile and
-            Android Chromium, and a cancelled drag snaps to the nearest item
+            <strong>Wheel columns on Android</strong> - Columns no longer freeze
+            or stop between two values
           </li>
           <li>
-            <strong>AM/PM and disabled times</strong> - Switching AM/PM moves to
-            the nearest enabled time, and inline <code>autoUpdate</code> no
+            <strong>AM/PM and disabled times</strong> - Switching AM/PM skips
+            disabled times, and an inline picker with <code>autoUpdate</code> no
             longer writes a disabled time to the input
           </li>
           <li>
-            <strong>Android auto dark mode</strong> - Chromium on Android no
-            longer recolors the picker. The new <code>--tp-color-scheme</code>{" "}
-            property sets the scheme for your own themes
+            <strong>Auto dark mode on Android</strong> - The browser no longer
+            recolors the picker. In your own dark theme, set{" "}
+            <code>--tp-color-scheme</code> to <code>only dark</code>
           </li>
         </ul>
         <div className={styles.links}>
