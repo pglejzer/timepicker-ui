@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `--tp-color-scheme` CSS variable. Set it to `only dark` in your own dark theme, so the browser's auto dark mode leaves it alone
+- `--tp-color-scheme` CSS variable. Set it to `only dark` in your own dark theme to get dark scrollbars and other browser-drawn parts
 
 ### Fixed
 

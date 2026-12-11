@@ -24,7 +24,7 @@ const GROUP_RULES = [
   ["Size", /^--tp-size-/],
   ["Spacing", /^--tp-((spacing|gap|position|scrollbar)-|time-colon-gap$)/],
   ["Shape", /^--tp-(border-radius|border-width|radius-|btn-radius|embedded-radius)/],
-  ["Color", /^--tp-(bg|surface|input-bg|embedded-bg|text|am-pm|primary|on-|outline$|outline-variant|tertiary|border$|hover-bg|error|btn-text)/],
+  ["Color", /^--tp-(bg|surface|input-bg|embedded-bg|text|am-pm|primary|on-|outline$|outline-variant|tertiary|border$|hover-bg|error|btn-text|color-scheme$)/],
 ];
 
 const GROUP_ORDER = [

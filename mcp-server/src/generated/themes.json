@@ -115,6 +115,10 @@
   ],
   "blueprint-dark": [
     {
+      "name": "--tp-color-scheme",
+      "value": "only dark"
+    },
+    {
       "name": "--tp-bg",
       "value": "#0a2747"
     },
@@ -367,6 +371,10 @@
   ],
   "crane-straight": [
     {
+      "name": "--tp-color-scheme",
+      "value": "only dark"
+    },
+    {
       "name": "--tp-bg",
       "value": "#5d1049"
     },
@@ -521,6 +529,10 @@
   ],
   "crane": [
     {
+      "name": "--tp-color-scheme",
+      "value": "only dark"
+    },
+    {
       "name": "--tp-bg",
       "value": "#5d1049"
     },
@@ -655,6 +667,10 @@
   ],
   "cyberpunk": [
     {
+      "name": "--tp-color-scheme",
+      "value": "only dark"
+    },
+    {
       "name": "--tp-bg",
       "value": "#0f0c29"
     },
@@ -780,6 +796,10 @@
     }
   ],
   "dark": [
+    {
+      "name": "--tp-color-scheme",
+      "value": "only dark"
+    },
     {
       "name": "--tp-bg",
       "value": "#2b2930"
@@ -922,6 +942,10 @@
     }
   ],
   "glassmorphic": [
+    {
+      "name": "--tp-color-scheme",
+      "value": "only dark"
+    },
     {
       "name": "--tp-bg",
       "value": "rgba(255, 255, 255, 0.12)"

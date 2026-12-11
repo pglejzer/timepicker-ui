@@ -38,7 +38,7 @@ const RELEASES: ReleaseNotes[] = [
         {
           title: "`--tp-color-scheme` CSS variable (from core)",
           description:
-            "Set it to `only dark` in your own dark theme, so the browser's auto dark mode leaves it alone.",
+            "Set it to `only dark` in your own dark theme to get dark scrollbars and other browser-drawn parts.",
         },
       ],
       Changed: [coreUpdate("4.7.0", "4.8.0", "December 11, 2026")],

@@ -152,7 +152,7 @@ new TimepickerUI(input, { ui: { theme: "dark" } });
 
 Or import `timepicker-ui/index.css` to get all of them. Writing your own theme: [styling guide](https://timepicker-ui.vercel.app/docs/advanced/styling).
 
-The picker sets `--tp-color-scheme` to `only light` and the dark themes set `only dark`. A custom dark theme should set `only dark`.
+The picker sets `--tp-color-scheme` to `only light` and the dark themes set `only dark`, so auto dark mode in Android browsers leaves the picker alone. Set `only dark` in your own dark theme to get dark scrollbars and other browser-drawn parts.
 
 ## Plugins
 
@@ -192,7 +192,7 @@ The plugin globals are `TimepickerUIRange.RangePlugin`, `TimepickerUITimezone.Ti
 
 ## Upgrading
 
-From 4.7 nothing breaks. 4.8 fixes wheel columns that froze on Android phones, makes AM/PM skip disabled times, and stops auto dark mode on Android from recoloring the picker. If you made your own dark theme, set `--tp-color-scheme: only dark` in it. See the [CHANGELOG](./CHANGELOG.md).
+From 4.7 nothing breaks. 4.8 fixes wheel columns that froze on Android phones, makes AM/PM skip disabled times, and stops auto dark mode on Android from recoloring the picker, your own themes included. See the [CHANGELOG](./CHANGELOG.md).
 
 From 4.6, 4.7 adds the range plugin in `wheel` and `compact-wheel`, `setView()` / `getView()`, `clear()`, `getActivePart()`, `setRangeCaptions()` and the `range:change` event. Some defaults changed: AM/PM is a radiogroup, the timezone combobox moved to `.tp-ui-timezone-selected`, `aria-valuetext` reads "7 of 12", and `dark` follows Material Design 3 tokens. The [CHANGELOG](./CHANGELOG.md) lists them under "Check before upgrading".
 

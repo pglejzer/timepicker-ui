@@ -1,5 +1,15 @@
 [
   {
+    "name": "--tp-color-scheme",
+    "group": "Color",
+    "default": "only light",
+    "read": true,
+    "commonlyThemed": true,
+    "readOutsideWrapper": [
+      "tp-ui-modal"
+    ]
+  },
+  {
     "name": "--tp-bg",
     "group": "Color",
     "default": "#ece6ee",

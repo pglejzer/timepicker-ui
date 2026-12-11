@@ -19,7 +19,7 @@ const CHANGELOG_480 = {
     {
       title: "`--tp-color-scheme` CSS variable",
       description:
-        "Set it to `only dark` in your own dark theme, so the browser's auto dark mode leaves it alone",
+        "Set it to `only dark` in your own dark theme to get dark scrollbars and other browser-drawn parts",
     },
   ],
   fixed: [

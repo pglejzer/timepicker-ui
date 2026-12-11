@@ -1,6 +1,6 @@
 {
   "package": "timepicker-ui",
-  "version": "4.7.0",
+  "version": "4.8.0",
   "groups": [
     "Color",
     "Typography",
@@ -19,6 +19,19 @@
     "Mobile"
   ],
   "variables": [
+    {
+      "name": "--tp-color-scheme",
+      "group": "Color",
+      "default": "only light",
+      "declared": true,
+      "usedBy": [
+        "tp-ui-modal"
+      ],
+      "usedByAttributes": [],
+      "referencedBy": [],
+      "setByScript": false,
+      "read": true
+    },
     {
       "name": "--tp-bg",
       "group": "Color",

@@ -16,8 +16,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "recharts": "^3.7.0",
-    "timepicker-ui": "4.7.0",
-    "timepicker-ui-react": "1.7.0"
+    "timepicker-ui": "4.8.0",
+    "timepicker-ui-react": "1.8.0"
   },
   "devDependencies": {
     "@types/node": "^20",

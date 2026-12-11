@@ -52,8 +52,9 @@ export default function WhatsNewPage() {
           </li>
           <li>
             <strong>Auto dark mode on Android</strong> - The browser no longer
-            recolors the picker. In your own dark theme, set{" "}
-            <code>--tp-color-scheme</code> to <code>only dark</code>
+            recolors the picker, your own themes included. Set{" "}
+            <code>--tp-color-scheme</code> to <code>only dark</code> in your own
+            dark theme to get dark scrollbars too
           </li>
         </ul>
         <div className={styles.links}>
