@@ -282,6 +282,28 @@ picker.setOptions({ ui: { theme: 'cyberpunk' } });`}
         />
       </Section>
 
+      <Section title="Dark mode on Android">
+        <p>
+          Chromium browsers on Android can darken pages that do not declare a
+          dark color scheme. Each theme declares its own color scheme with the{" "}
+          <code>only</code> keyword, so the browser leaves the picker in the
+          theme colors. The picker does not switch between light and dark by
+          itself. For a dark picker, pick a dark theme: <code>dark</code>,{" "}
+          <code>blueprint-dark</code>, <code>crane</code>,{" "}
+          <code>crane-straight</code> or <code>cyberpunk</code>.
+        </p>
+        <p>
+          To keep the browser from darkening the rest of the page, declare a
+          light color scheme on the root element:
+        </p>
+        <CodeBlock
+          code={`:root {
+  color-scheme: only light;
+}`}
+          language="css"
+        />
+      </Section>
+
       <Section title="Theme Examples">
         <h3>Material Design 3</h3>
         <CodeBlock
