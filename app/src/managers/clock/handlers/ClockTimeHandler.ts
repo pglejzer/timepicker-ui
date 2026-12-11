@@ -6,19 +6,26 @@ const SIXTY_FACES = {
   seconds: { set: 'setSecond', show: 'switchToSeconds' },
 } as const;
 
+export type ClockInputValues = { hour: string; minute: string; second?: string };
+
+const isNumeric = (value: string | undefined): value is string => !!value && /^\d+$/.test(value.trim());
+
 export class ClockTimeHandler {
   private getClockSystem: () => ClockSystem | null;
   private getAmPmValue: () => '' | 'AM' | 'PM';
   private getClockType: () => '12h' | '24h';
+  private getInputValues?: () => ClockInputValues | null;
 
   constructor(
     getClockSystem: () => ClockSystem | null,
     getAmPmValue: () => '' | 'AM' | 'PM',
     getClockType: () => '12h' | '24h',
+    getInputValues?: () => ClockInputValues | null,
   ) {
     this.getClockSystem = getClockSystem;
     this.getAmPmValue = getAmPmValue;
     this.getClockType = getClockType;
+    this.getInputValues = getInputValues;
   }
 
   setMinutesToClock(value: string | null): void {
@@ -44,9 +51,20 @@ export class ClockTimeHandler {
     const clockSystem = this.getClockSystem();
     if (!clockSystem || this.getClockType() === '24h') return;
     const amPm = this.getAmPmValue();
-    if (amPm !== '') {
-      clockSystem.setAmPm(amPm);
+    if (amPm === '') return;
+
+    const values = this.getInputValues?.() ?? null;
+    if (values && isNumeric(values.hour) && isNumeric(values.minute)) {
+      clockSystem.syncValue({
+        hour: values.hour.trim(),
+        minute: values.minute.trim(),
+        second: isNumeric(values.second) ? values.second.trim() : undefined,
+        amPm,
+      });
+      return;
     }
+
+    clockSystem.setAmPm(amPm);
   }
 
   private setSixtyToClock(unit: SixtyMode, value: string | null): void {

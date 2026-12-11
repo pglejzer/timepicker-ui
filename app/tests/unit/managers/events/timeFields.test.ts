@@ -7,6 +7,8 @@ import {
   fieldBounds,
   getActiveField,
   isSelectedTimeDisabled,
+  isTimeDisabled,
+  nearestEnabledValue,
   type TimeField,
 } from '@/managers/events/timeFields';
 import type { TimepickerOptions } from '@/types/options';
@@ -110,6 +112,82 @@ describe('isSelectedTimeDisabled', () => {
     mountHeader({ hour: '10', minutes: '30', seconds: '20' });
 
     expect(isSelectedTimeDisabled(core)).toBe(false);
+  });
+});
+
+describe('nearestEnabledValue', () => {
+  it('returns the value padded when it is already enabled', () => {
+    const core = createCore({ clock: { type: '24h' } }, { hours: ['10'] });
+    mountHeader({ hour: '09', minutes: '15' });
+
+    expect(nearestEnabledValue(core, 'hour', 9)).toBe('09');
+  });
+
+  it('tries the higher neighbour first, then the lower one', () => {
+    const core = createCore({ clock: { type: '24h' } }, { hours: ['10', '11'] });
+    mountHeader({ hour: '10', minutes: '15' });
+
+    expect(nearestEnabledValue(core, 'hour', 10)).toBe('09');
+    expect(nearestEnabledValue(core, 'hour', 11)).toBe('12');
+  });
+
+  it('wraps around the field bounds', () => {
+    const core = createCore({ clock: { type: '24h' } }, { minutes: ['58', '59', '00'] });
+    mountHeader({ hour: '10', minutes: '59' });
+
+    expect(nearestEnabledValue(core, 'minutes', 59)).toBe('01');
+  });
+
+  it('uses the 12h hour bounds 1-12', () => {
+    const core = createCore({ clock: { type: '12h' } }, { hours: ['12'] });
+    mountHeader({ hour: '12', minutes: '00' });
+
+    expect(nearestEnabledValue(core, 'hour', 12)).toBe('01');
+  });
+
+  it('checks seconds against the header time', () => {
+    const core = createCore({ clock: { type: '24h', showSeconds: true } }, { seconds: ['20'] });
+    mountHeader({ hour: '10', minutes: '30', seconds: '20' });
+
+    expect(nearestEnabledValue(core, 'seconds', 20)).toBe('21');
+  });
+});
+
+describe('isTimeDisabled', () => {
+  it('returns false when hour or minutes are missing', () => {
+    const core = createCore({ clock: { type: '24h' } }, { hours: ['10'] });
+
+    expect(isTimeDisabled(core, { hour: undefined, minutes: '15' })).toBe(false);
+    expect(isTimeDisabled(core, { hour: '10', minutes: undefined })).toBe(false);
+    expect(isTimeDisabled(core, { hour: '', minutes: '' })).toBe(false);
+  });
+
+  it('checks a given time without reading the header', () => {
+    const core = createCore({ clock: { type: '24h' } }, { hours: ['10'] });
+
+    expect(isTimeDisabled(core, { hour: '10', minutes: '15' })).toBe(true);
+    expect(isTimeDisabled(core, { hour: '11', minutes: '15' })).toBe(false);
+  });
+
+  it('with showSeconds, uses the seconds check', () => {
+    const core = createCore({ clock: { type: '24h', showSeconds: true } }, {
+      isInterval: true,
+      clockType: '24h',
+      intervals: ['10:30:15 - 10:30:45'],
+    });
+
+    expect(isTimeDisabled(core, { hour: '10', minutes: '30', seconds: '20' })).toBe(true);
+    expect(isTimeDisabled(core, { hour: '10', minutes: '30', seconds: '50' })).toBe(false);
+  });
+
+  it('without showSeconds, ignores the seconds', () => {
+    const core = createCore({ clock: { type: '24h' } }, {
+      isInterval: true,
+      clockType: '24h',
+      intervals: ['10:30:15 - 10:30:45'],
+    });
+
+    expect(isTimeDisabled(core, { hour: '10', minutes: '30', seconds: '20' })).toBe(false);
   });
 });
 

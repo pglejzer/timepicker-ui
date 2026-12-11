@@ -23,6 +23,7 @@ import type {
 } from '../types/options';
 import type { RangeApi, UpdateEventData } from '../types/types';
 import { PluginRegistry } from '../core/PluginRegistry';
+import { isTimeDisabled } from '../managers/events/timeFields';
 import { missingPluginError } from './LifecycleCallbacks';
 import { isDocument, isNode } from '../utils/node';
 import { getInlineContainer } from '../utils/dom';
@@ -126,6 +127,7 @@ export default class TimepickerUI {
       if (this.core.isDestroyed || this.core.options.range?.enabled) return;
       const { inline } = this.core.options.ui;
       if (!inline?.enabled || !inline.autoUpdate) return;
+      if (isTimeDisabled(this.core, data)) return;
       this.writeInputValue(data);
     });
 

@@ -134,10 +134,10 @@ describe('update() on an open picker re-renders it with the new options', () => 
     expect(part('.tp-ui-am')).toHaveAttribute('aria-checked', 'true');
     expect(picker.getValue().type).toBe('AM');
 
-    const setAmPm = jest.spyOn(ClockSystem.prototype, 'setAmPm');
+    const syncValue = jest.spyOn(ClockSystem.prototype, 'syncValue');
     part('.tp-ui-pm').click();
 
-    expect(setAmPm).toHaveBeenCalledWith('PM');
+    expect(syncValue).toHaveBeenCalledWith(expect.objectContaining({ hour: '10', minute: '30', amPm: 'PM' }));
 
     part('.tp-ui-ok-btn').click();
 
