@@ -134,7 +134,7 @@ describe('Wheel + interval disabled time (12h)', () => {
     document.body.appendChild(modal);
 
     emitter = new EventEmitter<TimepickerEventMap>();
-    renderer = new WheelRenderer(core, emitter);
+    renderer = new WheelRenderer(core);
     dragHandler = new WheelDragHandler(renderer);
     scrollHandler = new WheelScrollHandler(renderer, core);
     scrollHandler.setDragHandler(dragHandler);
@@ -258,7 +258,6 @@ describe('Wheel + interval disabled time (24h)', () => {
   let element: HTMLDivElement;
   let modal: HTMLDivElement;
   let core: CoreState;
-  let emitter: EventEmitter<TimepickerEventMap>;
   let renderer: WheelRenderer;
 
   beforeEach(() => {
@@ -286,8 +285,7 @@ describe('Wheel + interval disabled time (24h)', () => {
     modal = buildIntervalModal(INSTANCE_ID, '24h');
     document.body.appendChild(modal);
 
-    emitter = new EventEmitter<TimepickerEventMap>();
-    renderer = new WheelRenderer(core, emitter);
+    renderer = new WheelRenderer(core);
     renderer.init();
   });
 
@@ -330,7 +328,6 @@ describe('Wheel + multiple intervals', () => {
   let element: HTMLDivElement;
   let modal: HTMLDivElement;
   let core: CoreState;
-  let emitter: EventEmitter<TimepickerEventMap>;
   let renderer: WheelRenderer;
 
   beforeEach(() => {
@@ -358,8 +355,7 @@ describe('Wheel + multiple intervals', () => {
     modal = buildIntervalModal(INSTANCE_ID, '12h');
     document.body.appendChild(modal);
 
-    emitter = new EventEmitter<TimepickerEventMap>();
-    renderer = new WheelRenderer(core, emitter);
+    renderer = new WheelRenderer(core);
     renderer.init();
   });
 

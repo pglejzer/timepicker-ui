@@ -21,9 +21,11 @@ describe('ClockController', () => {
   const createInitialState = (): ClockState => ({
     hour: '12',
     minute: '00',
+    second: '00',
     amPm: 'AM',
     hourAngle: 0,
     minuteAngle: 0,
+    secondAngle: 0,
     mode: 'hours',
   });
 
@@ -42,9 +44,11 @@ describe('ClockController', () => {
       const state: ClockState = {
         hour: '14',
         minute: '30',
+        second: '00',
         amPm: '',
         hourAngle: 60,
         minuteAngle: 180,
+        secondAngle: 0,
         mode: 'hours',
       };
 
@@ -190,9 +194,11 @@ describe('ClockController', () => {
       const state: ClockState = {
         hour: '00',
         minute: '00',
+        second: '00',
         amPm: '',
         hourAngle: 0,
         minuteAngle: 0,
+        secondAngle: 0,
         mode: 'minutes',
       };
 

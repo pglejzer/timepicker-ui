@@ -50,7 +50,9 @@ root.walkRules((rule) => {
 const positionTry = new Map<string, Map<string, string>>();
 root.walkAtRules('position-try', (atRule) => {
   const declarations = new Map<string, string>();
-  atRule.walkDecls((decl) => declarations.set(decl.prop, decl.value.trim()));
+  atRule.walkDecls((decl) => {
+    declarations.set(decl.prop, decl.value.trim());
+  });
   positionTry.set(atRule.params.trim(), declarations);
 });
 

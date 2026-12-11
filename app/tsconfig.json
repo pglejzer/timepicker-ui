@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "allowSyntheticDefaultImports": true,
     "declaration": true,
     "declarationDir": "./dist/types",
@@ -9,8 +10,10 @@
     "lib": ["dom", "ESNext", "dom.iterable"],
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "noEmit": true,
     "noErrorTruncation": true,
     "noImplicitAny": true,
+    "paths": { "@/*": ["./src/*"] },
     "removeComments": false,
     "sourceMap": false,
     "strict": true,

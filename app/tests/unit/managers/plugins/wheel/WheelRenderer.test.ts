@@ -1,5 +1,4 @@
 import { WheelRenderer } from '../../../../../src/managers/plugins/wheel/WheelRenderer';
-import { EventEmitter, type TimepickerEventMap } from '../../../../../src/utils/EventEmitter';
 import { setupWheelTestContext, type WheelTestContext } from './wheel-test-helpers';
 
 describe('WheelRenderer', () => {
@@ -8,7 +7,7 @@ describe('WheelRenderer', () => {
 
   beforeEach(() => {
     ctx = setupWheelTestContext('12h');
-    renderer = new WheelRenderer(ctx.core, ctx.emitter);
+    renderer = new WheelRenderer(ctx.core);
   });
 
   afterEach(() => {
@@ -34,7 +33,7 @@ describe('WheelRenderer', () => {
     it('should not cache ampm column in 24h mode', () => {
       document.body.innerHTML = '';
       const ctx24 = setupWheelTestContext('24h', 'test-24h-renderer');
-      const renderer24 = new WheelRenderer(ctx24.core, ctx24.emitter);
+      const renderer24 = new WheelRenderer(ctx24.core);
 
       renderer24.init();
       expect(renderer24.getColumnElement('ampm')).toBeNull();
@@ -48,8 +47,7 @@ describe('WheelRenderer', () => {
       element.innerHTML = '<input type="text" />';
       document.body.appendChild(element);
 
-      const emitter = new EventEmitter<TimepickerEventMap>();
-      const orphanRenderer = new WheelRenderer(ctx.core, emitter);
+      const orphanRenderer = new WheelRenderer(ctx.core);
 
       expect(() => orphanRenderer.init()).not.toThrow();
       expect(orphanRenderer.getColumnElement('hours')).toBeNull();
