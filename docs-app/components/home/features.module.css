@@ -1,0 +1,66 @@
+/* The next section's top padding is the space under this one. */
+.features {
+  padding-bottom: 0;
+}
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: 40px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--hair);
+}
+
+.feature {
+  font-weight: 500;
+}
+
+.option,
+.how {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.option {
+  padding: 0;
+  background: none;
+  font-size: var(--text-body);
+}
+
+.how {
+  color: var(--ink-2);
+}
+
+/* level with the feature, so the option falls under it */
+.docs {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  padding-block: var(--space-1);
+}
+
+/* filled down each column, so the rows of both columns share their tracks */
+@media (min-width: 769px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+  }
+}

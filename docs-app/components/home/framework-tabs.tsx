@@ -1,7 +1,7 @@
 "use client";
 
-import { CodeBlock } from "@/components/code-block";
 import { Tabs } from "@/components/tabs";
+import { CodeWindow } from "./code-window";
 
 type Snippet = { id: string; label: string; filename: string; language: string; code: string };
 
@@ -121,7 +121,10 @@ export function FrameworkTabs() {
       items={SNIPPETS.map((snippet) => ({
         id: snippet.id,
         label: snippet.label,
-        content: <CodeBlock code={snippet.code} language={snippet.language} filename={snippet.filename} />,
+        content: (
+          // keyed so a new tab starts at the top of its code
+          <CodeWindow key={snippet.id} code={snippet.code} language={snippet.language} filename={snippet.filename} />
+        ),
       }))}
     />
   );

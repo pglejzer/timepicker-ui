@@ -1,0 +1,182 @@
+/* Under 48rem: heading, then one frame of picker, list, sentence and code. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.title {
+  margin-bottom: var(--space-5);
+}
+
+.class {
+  padding-inline: 6px;
+  border-radius: var(--radius-1);
+  background: var(--raised);
+  white-space: nowrap;
+}
+
+.stage {
+  display: flex;
+  justify-content: safe center;
+  padding: var(--space-4) var(--space-3);
+  overflow-x: auto;
+  border: 1px solid var(--hair);
+  border-bottom: 0;
+  border-radius: var(--radius-3) var(--radius-3) 0 0;
+  background: var(--scene);
+}
+
+.host {
+  position: relative;
+  flex: none;
+}
+
+/* The style rule that the code window shows for this part. */
+.host[data-part=".tp-ui-wrapper"] :global(.tp-ui-wrapper) {
+  border-radius: 8px;
+}
+
+.outline {
+  position: absolute;
+  border-radius: var(--radius-1);
+  outline: 2px solid var(--accent);
+  outline-offset: var(--space-1);
+  pointer-events: none;
+  transition-property: left, top, width, height;
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease);
+}
+
+/* Around the whole picker the line stands clear of its own rounded edge. */
+.outline[data-all] {
+  outline-offset: var(--space-2);
+}
+
+/* Side lines only on a phone: they carry the frame from the picker to the code. */
+.list,
+.sentence {
+  border-inline: 1px solid var(--hair);
+}
+
+.list {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--space-2);
+  border-block: 0;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: 44px;
+  padding: 10px var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-2);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: var(--rim);
+}
+
+.option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.name {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Hidden on a phone, it still describes its radio. */
+.hint {
+  display: none;
+  grid-column: 2;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.option:has(input:checked) .hint {
+  color: var(--ink);
+}
+
+/* Two lines of room, so the code does not move from one part to another. */
+.sentence {
+  min-height: calc(2lh + var(--space-4));
+  padding: var(--space-2) var(--space-4);
+  line-height: 1.4;
+}
+
+/* Five lines of room, whatever the part. */
+.grid .code {
+  border-radius: 0 0 var(--radius-3) var(--radius-3);
+}
+
+.grid .code pre {
+  min-height: calc(5lh + 2 * var(--space-4));
+}
+
+.caption {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .title {
+    grid-area: 1 / 1 / 2 / 6;
+  }
+
+  .stage {
+    grid-area: 1 / 6 / 3 / 13;
+    padding-block: var(--space-6);
+  }
+
+  .list {
+    grid-area: 2 / 1 / 6 / 6;
+    gap: var(--space-1);
+    padding: 0;
+    border: 0;
+  }
+
+  .option {
+    padding-block: 14px;
+  }
+
+  .hint {
+    display: block;
+  }
+
+  .sentence {
+    display: none;
+  }
+
+  .code {
+    grid-area: 3 / 6 / 4 / 13;
+  }
+
+  .caption {
+    grid-area: 4 / 6 / 5 / 13;
+  }
+}

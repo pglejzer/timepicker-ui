@@ -1,0 +1,117 @@
+.modes {
+  background: var(--canvas);
+}
+
+.head {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+}
+
+.switch {
+  display: inline-flex;
+  margin-top: var(--space-3);
+  padding: 2px;
+  border: 1px solid var(--rim);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.switch button {
+  min-height: var(--control-h);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switch button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* One row that scrolls in its own box until three live pickers fit side by side. */
+.list {
+  display: grid;
+  grid-auto-columns: min(85vw, 380px);
+  grid-auto-flow: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  justify-items: start;
+  gap: var(--space-2);
+  scroll-snap-align: start;
+}
+
+.name {
+  font-size: var(--text-h3);
+  font-weight: 500;
+}
+
+.code {
+  padding: 2px 6px;
+  border-radius: var(--radius-1);
+  background: var(--raised);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+/* One height for both views, so a switch moves nothing under the stages. */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 567px;
+  margin-top: var(--space-2);
+  padding-block: var(--space-4);
+  overflow-x: auto;
+  border-radius: var(--radius-3);
+  background: var(--paper);
+}
+
+.stage[data-view="modal"] {
+  justify-content: flex-start;
+}
+
+.field {
+  box-sizing: border-box;
+  width: 240px;
+  max-width: calc(100% - 2 * var(--space-4));
+  height: var(--control-h);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--rim);
+  border-radius: var(--radius-1);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.field:hover,
+.field:focus {
+  border-color: var(--ink);
+}
+
+@media (min-width: 70rem) {
+  .list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+}

@@ -1,0 +1,83 @@
+.frameworks {
+  background: var(--canvas);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.window {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-3);
+}
+
+/* The window is the frame: the tabs inside it draw none of their own. */
+.window > div {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* "Copy" stands at the end of the tabs' row. */
+.window [role="tablist"] {
+  margin-right: var(--space-8);
+  border-bottom: 0;
+}
+
+.window [role="tabpanel"] {
+  border-top: 1px solid var(--hair);
+}
+
+.window [role="tab"] {
+  padding-inline: var(--space-2);
+  font-size: var(--text-small);
+}
+
+.window [role="tabpanel"] > div {
+  position: static;
+}
+
+/* 17 or 13 lines, whatever the code, so a change of tab moves nothing. */
+.window [role="region"] {
+  height: calc(17 * 1.4 * var(--text-body) + var(--space-4));
+  overflow: auto;
+}
+
+.window [role="region"] pre {
+  padding-block: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .window [role="region"] {
+    height: calc(13 * 1.4 * var(--text-small) + var(--space-4));
+  }
+
+  .window [role="region"] pre {
+    font-size: var(--text-small);
+  }
+}
+
+@media (min-width: 64rem) {
+  .columns {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .head {
+    grid-column: span 5;
+  }
+
+  .window {
+    grid-column: span 7;
+  }
+}

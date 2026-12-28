@@ -1,0 +1,141 @@
+/* 100cqw is the window without its scrollbar, so the stage can bleed without a sideways scroll. */
+.hero {
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-7);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 640px;
+  padding-top: var(--space-7);
+}
+
+.title {
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.credit {
+  color: var(--ink-2);
+}
+
+.stage {
+  height: 400px;
+  margin-inline: calc(-1 * var(--gutter));
+  overflow: hidden;
+  border-bottom-left-radius: 40px;
+  background: var(--scene);
+}
+
+.wall {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: max-content;
+  padding-left: var(--space-4);
+}
+
+.column {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 128px;
+}
+
+.column:nth-child(1) {
+  margin-top: var(--space-5);
+}
+
+.column:nth-child(2) {
+  margin-top: calc(-1 * var(--space-5));
+}
+
+.column:nth-child(3) {
+  margin-top: var(--space-2);
+}
+
+.column:nth-child(4) {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-2);
+  outline: 1px solid var(--hair);
+}
+
+@media (min-width: 481px) {
+  .stage {
+    height: 680px;
+  }
+
+  .wall {
+    gap: var(--space-5);
+    padding-left: var(--space-6);
+  }
+
+  .column {
+    gap: var(--space-5);
+    width: 232px;
+  }
+
+  .column:nth-child(1) {
+    margin-top: 40px;
+  }
+
+  .column:nth-child(2) {
+    margin-top: calc(-1 * var(--space-8));
+  }
+
+  .column:nth-child(3) {
+    margin-top: calc(-1 * var(--space-5));
+  }
+
+  .column:nth-child(4) {
+    margin-top: -80px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    align-items: center;
+  }
+
+  .text {
+    grid-column: 1 / 6;
+    padding-top: 0;
+  }
+
+  .stage {
+    grid-column: 6 / 13;
+    margin-left: 0;
+    margin-right: calc(-1 * (max(0px, (100cqw - var(--content-max)) / 2) + var(--gutter)));
+  }
+}
+
+@media (min-width: 1440px) {
+  .column {
+    width: 264px;
+  }
+}
