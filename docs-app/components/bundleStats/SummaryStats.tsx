@@ -22,7 +22,7 @@ export function SummaryStats({
     {
       value: formatBytes(rollupFull),
       label: "Full bundle",
-      note: "With all plugins",
+      note: "With Range and Timezone plugins",
     },
     {
       value: formatBytes(pluginOverhead),

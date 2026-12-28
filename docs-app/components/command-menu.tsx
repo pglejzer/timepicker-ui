@@ -160,7 +160,7 @@ export function CommandMenu() {
           )}
         </div>
         <div className={styles.footer} aria-hidden="true">
-          <span>↑ ↓ to move</span>
+          <span>Arrow keys to move</span>
           <span>Enter to open</span>
           <span>Esc to close</span>
         </div>

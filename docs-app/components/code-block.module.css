@@ -1,6 +1,7 @@
 .block {
   margin: var(--space-4) 0 var(--space-5);
-  border: 1px solid var(--ink);
+  overflow: hidden;
+  border-radius: var(--radius-3);
 }
 
 .bare {
@@ -13,7 +14,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   min-height: 40px;
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
   border-bottom: 1px solid var(--hair);
 }
 
@@ -25,10 +26,6 @@
   font-size: var(--text-small);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.surface {
-  background: var(--code);
 }
 
 .scroller {
@@ -56,7 +53,7 @@
   display: inline-block;
   width: 2ch;
   margin-right: var(--space-4);
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-align: right;
   user-select: none;
 }
@@ -66,7 +63,6 @@
   justify-content: center;
   padding: var(--space-2);
   border-top: 1px solid var(--hair);
-  background: var(--paper);
 }
 
 .toggleButton {

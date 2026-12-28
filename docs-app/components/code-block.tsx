@@ -52,54 +52,52 @@ export function CodeBlock({ code, language, showLineNumbers, filename, bare = fa
   }, [trimmed, withLineNumbers]);
 
   return (
-    <div className={bare ? styles.bare : styles.block}>
+    <div className={`window ${bare ? styles.bare : styles.block}`}>
       {!bare && (
         <div className={styles.head}>
           <span className={styles.filename}>{name}</span>
           <CopyButton text={trimmed} />
         </div>
       )}
-      <div className={styles.surface}>
-        <div
-          ref={scrollerRef}
-          className={styles.scroller}
-          data-collapsed={collapsed ? "" : undefined}
-          tabIndex={scrollable ? 0 : undefined}
-          role={scrollable ? "region" : undefined}
-          aria-label={scrollable ? `${name} code` : undefined}
-        >
-          <Highlight theme={inkTheme} code={trimmed} language={language}>
-            {({ className, style, tokens, getLineProps, getTokenProps }) => (
-              <pre className={`${className} ${styles.pre}`} style={style}>
-                {tokens.map((line, i) => (
-                  <div key={i} {...getLineProps({ line })}>
-                    {withLineNumbers && (
-                      <span className={styles.number} aria-hidden="true">
-                        {i + 1}
-                      </span>
-                    )}
-                    {line.map((token, key) => (
-                      <span key={key} {...getTokenProps({ token })} />
-                    ))}
-                  </div>
-                ))}
-              </pre>
-            )}
-          </Highlight>
-        </div>
-        {collapsible && (
-          <div className={styles.toggle}>
-            <button
-              type="button"
-              className={styles.toggleButton}
-              aria-expanded={expanded}
-              onClick={() => setExpanded((value) => !value)}
-            >
-              {expanded ? "Show less" : `Show all ${lineCount} lines`}
-            </button>
-          </div>
-        )}
+      <div
+        ref={scrollerRef}
+        className={styles.scroller}
+        data-collapsed={collapsed ? "" : undefined}
+        tabIndex={scrollable ? 0 : undefined}
+        role={scrollable ? "region" : undefined}
+        aria-label={scrollable ? `${name} code` : undefined}
+      >
+        <Highlight theme={inkTheme} code={trimmed} language={language}>
+          {({ className, style, tokens, getLineProps, getTokenProps }) => (
+            <pre className={`${className} ${styles.pre}`} style={style}>
+              {tokens.map((line, i) => (
+                <div key={i} {...getLineProps({ line })}>
+                  {withLineNumbers && (
+                    <span className={styles.number} aria-hidden="true">
+                      {i + 1}
+                    </span>
+                  )}
+                  {line.map((token, key) => (
+                    <span key={key} {...getTokenProps({ token })} />
+                  ))}
+                </div>
+              ))}
+            </pre>
+          )}
+        </Highlight>
       </div>
+      {collapsible && (
+        <div className={styles.toggle}>
+          <button
+            type="button"
+            className={styles.toggleButton}
+            aria-expanded={expanded}
+            onClick={() => setExpanded((value) => !value)}
+          >
+            {expanded ? "Show less" : `Show all ${lineCount} lines`}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

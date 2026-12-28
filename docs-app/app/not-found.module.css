@@ -12,15 +12,18 @@
 }
 
 .clock {
-  width: 11rem;
-  height: 11rem;
+  width: 13rem;
+  height: 13rem;
   margin: 0 auto;
+  padding: var(--space-4);
+  border-radius: 50%;
+  background: var(--scene);
 }
 
 .readout {
   margin-top: var(--space-6);
   font-size: var(--text-display);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--leading-tight);
   font-variant-numeric: tabular-nums;
 }
@@ -51,20 +54,17 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 var(--space-5);
-  border: 1px solid var(--ink);
+  border: 1px solid transparent;
   border-radius: var(--radius-1);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 500;
   text-decoration: none;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease);
 }
 
 .primary:hover {
-  background: var(--paper);
-  color: var(--ink);
+  border-color: var(--on-accent);
 }
 
 .quick {
@@ -76,7 +76,6 @@
 .links {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--ink);
   list-style: none;
 }
 
@@ -85,7 +84,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  border-bottom: 1px solid var(--hair);
+}
+
+.item + .item {
+  border-top: 1px solid var(--hair);
 }
 
 .link {
@@ -93,17 +95,23 @@
   align-items: center;
   min-height: 44px;
   font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
 }
 
 .note {
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--text-small);
 }
 
 @media (min-width: 40rem) {
   .clock {
-    width: 14rem;
-    height: 14rem;
+    width: 16rem;
+    height: 16rem;
   }
 
   .actions {

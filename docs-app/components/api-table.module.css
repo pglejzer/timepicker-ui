@@ -5,7 +5,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-meta);
+  font-size: var(--text-body);
 }
 
 .table,
@@ -38,7 +38,7 @@
 }
 
 .table tbody tr:first-child {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--hair);
 }
 
 .table td + td {
@@ -47,19 +47,19 @@
 
 .table td + td::before {
   content: attr(data-label) ": ";
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--text-small);
 }
 
 .first {
   font-family: var(--font-mono);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .first code {
   padding: 0;
   background: none;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .mono {
@@ -102,7 +102,7 @@
   .table th,
   .table td {
     display: table-cell;
-    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    padding: var(--space-3) var(--space-2);
     border-bottom: 1px solid var(--hair);
     text-align: left;
     vertical-align: top;
@@ -110,14 +110,17 @@
 
   .table th {
     padding-block: var(--space-2);
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
+    color: var(--ink-2);
     font-size: var(--text-small);
-    font-weight: 700;
+    font-weight: 500;
   }
 
   .table tbody tr:first-child {
     border-top: 0;
+  }
+
+  .table tbody tr:hover {
+    background: var(--raised);
   }
 
   .table td + td {

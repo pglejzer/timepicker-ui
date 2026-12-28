@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { fontMono, fontText } from "./fonts";
+import { fontText } from "./fonts";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "timepicker-ui/index.css";
 import { CommandMenu } from "@/components/command-menu";
 import { ConsoleBanner } from "@/components/console-banner";
 import { Analytics } from "@vercel/analytics/next";
+import { OG_IMAGE } from "@/lib/metadata";
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d1f23" },
   ],
 };
 
@@ -55,14 +56,14 @@ export const metadata: Metadata = {
     siteName: "timepicker-ui",
     type: "website",
     locale: "en_US",
-    images: ["/opengraph-image"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "timepicker-ui - zero-dependency time picker for the web",
     description:
       "Zero-dependency, framework-agnostic, SSR-safe time picker. Analog clock, scroll wheel and compact-wheel modes, 12 themes and full TypeScript types.",
-    images: ["/opengraph-image"],
+    images: [OG_IMAGE],
   },
 };
 
@@ -75,7 +76,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontText.variable} ${fontMono.variable}`}
+      className={fontText.variable}
     >
       <head>
         <script

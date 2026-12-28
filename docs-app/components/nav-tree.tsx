@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronRightIcon, ExternalIcon } from "@/components/icons";
 import type { NavSection } from "@/lib/nav";
 import styles from "./nav-tree.module.css";
 
@@ -24,7 +25,10 @@ export function NavTree({ sections, onNavigate, collapseInactive = false }: NavT
             className={styles.group}
             open={!collapseInactive || containsCurrent}
           >
-            <summary className={styles.summary}>{section.title}</summary>
+            <summary className={styles.summary}>
+              {section.title}
+              <ChevronRightIcon size={16} />
+            </summary>
             <ul className={styles.list}>
               {section.links.map((link) => (
                 <li key={link.href}>
@@ -36,8 +40,8 @@ export function NavTree({ sections, onNavigate, collapseInactive = false }: NavT
                       className={styles.link}
                     >
                       {link.title}
-                      <span className={styles.badge} aria-hidden="true">
-                        ↗
+                      <span className={styles.badge}>
+                        <ExternalIcon size={14} />
                       </span>
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>

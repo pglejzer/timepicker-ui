@@ -18,22 +18,80 @@
   width: 100%;
   min-height: 44px;
   padding: 0 var(--space-3);
-  border: 1px solid var(--ink-3);
+  border: 1px solid var(--rim);
   border-radius: var(--radius-1);
   background: var(--paper);
   color: var(--ink);
+  font-size: var(--text-body);
 }
 
 .input::placeholder {
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
-.input:focus-visible {
+.input:hover,
+.input:focus {
   border-color: var(--ink);
 }
 
 .input[aria-invalid="true"] {
   border-color: var(--danger);
+}
+
+.select select {
+  min-height: var(--control-h);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--rim);
+  border-radius: var(--radius-1);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-body);
+}
+
+.select select:hover,
+.select select:focus {
+  border-color: var(--ink);
+}
+
+.switch {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: 2px;
+  border: 1px solid var(--rim);
+  border-radius: 8px;
+}
+
+.switch button {
+  min-height: calc(var(--control-h) - 6px);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.switch button:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.switch button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .switch button {
+    min-height: var(--control-h);
+  }
 }
 
 .row {
@@ -44,22 +102,21 @@
 }
 
 .button {
-  min-height: var(--control-h);
+  min-height: 44px;
   padding: 0 var(--space-4);
-  border: 1px solid var(--ink);
+  border: 1px solid transparent;
   border-radius: var(--radius-1);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 500;
   cursor: pointer;
   transition:
     background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
+    border-color var(--dur-fast) var(--ease);
 }
 
 .button:hover {
-  background: var(--paper);
-  color: var(--ink);
+  border-color: var(--on-accent);
 }
 
 .button:disabled {
@@ -69,12 +126,14 @@
 
 .buttonSecondary {
   composes: button;
+  border-color: var(--rim);
   background: var(--paper);
   color: var(--ink);
 }
 
 .buttonSecondary:hover {
-  background: var(--code);
+  border-color: var(--rim);
+  background: var(--raised);
 }
 
 .output {
@@ -89,6 +148,6 @@
 }
 
 .hint {
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--text-small);
 }

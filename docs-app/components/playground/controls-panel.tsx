@@ -1,7 +1,9 @@
 "use client";
 
-import { useId, useState, type CSSProperties, type ReactNode } from "react";
-import { cssReference, themeTokens } from "@/lib/css-reference";
+import Image from "next/image";
+import { useId, useState, type ReactNode } from "react";
+import { ChevronDownIcon } from "@/components/icons";
+import { cssReference } from "@/lib/css-reference";
 import {
   CONTROL_GROUPS,
   changedCount,
@@ -57,11 +59,6 @@ function toHex(value: string): string | null {
   return null;
 }
 
-function sampleStyle(theme: string): CSSProperties {
-  const tokens = themeTokens(theme);
-  return { "--sample-bg": tokens["--tp-bg"], "--sample-primary": tokens["--tp-primary"] } as CSSProperties;
-}
-
 function LabelText({ label, changed }: { label: ReactNode; changed: boolean }) {
   return (
     <>
@@ -80,7 +77,10 @@ function Description({ id, control }: { id: string; control: Control }) {
   return (
     <div id={id} className={styles.meta}>
       <p>
-        <code>{control.option}</code> · default <code>{defaultText(control)}</code>
+        <code>{control.option}</code>,{" "}
+        <span>
+          default <code>{defaultText(control)}</code>
+        </span>
       </p>
       {control.help && <p>{control.help}</p>}
     </div>
@@ -144,13 +144,17 @@ function Field({ control, state, onChange }: { control: Control; state: Playgrou
             const checked = String(value) === choice.value;
             return (
               <label key={choice.value} className={styles.theme} data-checked={checked ? "" : undefined}>
-                <span className={styles.sample} aria-hidden="true">
-                  <span className={styles.samplePanel} style={sampleStyle(choice.value)}>
-                    <span className={styles.sampleDot} />
-                  </span>
-                </span>
+                <Image
+                  src={`/pickers/thumb-${choice.value}.webp`}
+                  alt=""
+                  width={200}
+                  height={267}
+                  sizes="10rem"
+                  className={styles.thumb}
+                />
                 <input
                   type="radio"
+                  className="sr-only"
                   name={id}
                   value={choice.value}
                   checked={checked}
@@ -318,8 +322,11 @@ function Group({
       onToggle={(event) => onToggle(group.id, event.currentTarget.open)}
     >
       <summary className={styles.summary}>
-        {group.legend}
-        {count > 0 && <span className={styles.count}> · {count} changed</span>}
+        <span>
+          {group.legend}
+          {count > 0 && <span className={styles.count}> · {count} changed</span>}
+        </span>
+        <ChevronDownIcon size={18} />
       </summary>
       <fieldset className={styles.fields}>
         <legend className="sr-only">{group.legend}</legend>

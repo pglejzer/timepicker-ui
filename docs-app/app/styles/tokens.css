@@ -2,34 +2,48 @@
   color-scheme: light;
 
   --paper: #ffffff;
-  --ink: #0d0d0d;
-  --ink-2: #474747;
-  --ink-3: #6b6b6b;
-  --hair: #e2e2e2;
-  --scene: #f3f3f3;
-  --scene-dark: #1a1a1a;
-  --scene-dark-ink: #ececec;
-  --scene-light: #f3f3f3;
-  --scene-light-ink: #0d0d0d;
-  --code: #f6f6f6;
-  --danger: #b3261e;
+  --canvas: #f6f7f9;
+  --raised: #f1f2f5;
+  --pop: #ffffff;
+  --ink: #1d2025;
+  --ink-2: #5f6570;
+  --hair: #ced0d4;
+  --rim: #858a92;
+  --accent: #b4571a;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(180 87 26 / 0.1);
+  --danger: #b3331f;
+  --danger-soft: rgb(179 51 31 / 0.1);
+  --warn-soft: rgb(125 101 0 / 0.1);
+  --good-soft: rgb(31 107 58 / 0.1);
+  --veil: rgb(29 32 37 / 0.4);
+  --shadow-pop: 0 12px 32px rgb(29 32 37 / 0.16), 0 2px 6px rgb(29 32 37 / 0.1);
 
-  --font-text: var(--font-atkinson), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-atkinson-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --scene: #f8eee8;
+  --scene-light: #f8eee8;
+  --scene-light-ink: #1d2025;
+  --scene-dark: #1d2025;
+  --scene-dark-ink: #ffffff;
 
-  --text-display: clamp(2.375rem, 1.6rem + 3.3vw, 3.625rem);
-  --text-h1: clamp(2.125rem, 1.75rem + 1.25vw, 2.75rem);
-  --text-h2-home: clamp(1.75rem, 1.5rem + 0.9vw, 2.125rem);
-  --text-h2: clamp(1.5rem, 1.4rem + 0.3vw, 1.625rem);
-  --text-h3: 1.25rem;
-  --text-lede: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
-  --text-body: clamp(1.03125rem, 1rem + 0.1vw, 1.0625rem);
-  --text-meta: 0.9375rem;
-  --text-small: 0.875rem;
-  --text-code: 0.90625rem;
+  --window: #1d2025;
+  --syntax-keyword: #ff6a3d;
+  --syntax-string: #2fd0ae;
 
-  --leading-tight: 1.06;
-  --leading-heading: 1.15;
+  --font-text: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --text-display: clamp(2.5rem, 2.1rem + 1.8vw, 3rem);
+  --text-h1: clamp(2rem, 1.7rem + 1.3vw, 2.5rem);
+  --text-h2-home: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
+  --text-h2: 1.5rem;
+  --text-h3: 1.125rem;
+  --text-lede: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-code: 0.8125rem;
+
+  --leading-tight: 1.1;
+  --leading-heading: 1.2;
   --leading-body: 1.65;
 
   --space-1: 4px;
@@ -39,37 +53,67 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
-  --space-8: 72px;
-  --space-9: 112px;
+  --space-8: 64px;
+  --space-9: 96px;
 
-  --radius-0: 0;
-  --radius-1: 2px;
+  --radius-1: 6px; /* controls, inline code, list rows */
+  --radius-2: 10px; /* callouts, popovers */
+  --radius-3: 14px; /* figures, code windows, cards */
 
-  --dur-fast: 120ms;
-  --dur: 200ms;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --header-h: 56px;
-  --sidebar-w: 250px;
+  --sidebar-w: 248px;
   --toc-w: 230px;
-  --article-max: 1040px;
   --measure: 70ch;
-  --content-max: 1280px;
+  --content-max: 1440px;
   --gutter: 16px;
-  --control-h: 2.125rem;
+  --control-h: 2.25rem;
 }
 
 :root.dark {
   color-scheme: dark;
 
-  --paper: #111111;
-  --ink: #ececec;
-  --ink-2: #b8b8b8;
-  --ink-3: #969696;
-  --hair: #2b2b2b;
-  --scene: #2a2a2a;
-  --code: #181818;
-  --danger: #f2b8b5;
+  --paper: #1d1f23;
+  --canvas: #0f1013;
+  --raised: #282b31;
+  --pop: #26292f;
+  --ink: #eef0f3;
+  --ink-2: #a6abb6;
+  --hair: #2c2f36;
+  --rim: #a6abb6;
+  --accent: #f0a56b;
+  --on-accent: #241204;
+  --accent-soft: rgb(240 165 107 / 0.16);
+  --danger: #ea755c;
+  --danger-soft: rgb(234 117 92 / 0.16);
+  --warn-soft: rgb(227 192 75 / 0.16);
+  --good-soft: rgb(76 186 122 / 0.16);
+  --veil: rgb(0 0 0 / 0.55);
+  --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.35);
+  --scene: #3f342f;
+  --window: #0f1013;
+}
+
+/* Dark in both themes: whatever sits inside reads these values. */
+.window {
+  color-scheme: dark;
+
+  --paper: var(--window);
+  --raised: #36393d;
+  --ink: #ffffff;
+  --ink-2: #bbbcbe;
+  --hair: #414448;
+  --rim: #bbbcbe;
+  --accent: #f0a56b;
+  --on-accent: #241204;
+  --accent-soft: rgb(240 165 107 / 0.16);
+  --danger: #ea755c;
+
+  background-color: var(--window);
+  color: var(--ink);
 }
 
 @media (pointer: coarse) {
@@ -87,7 +131,6 @@
 @media (min-width: 60rem) {
   :root {
     --gutter: 32px;
-    --header-h: 64px;
   }
 }
 

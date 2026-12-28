@@ -4,13 +4,12 @@
 }
 
 .title {
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .status {
   margin-left: var(--space-1);
-  color: var(--ink-3);
-  font-family: var(--font-mono);
+  color: var(--ink-2);
   font-size: var(--text-small);
   font-style: normal;
   font-weight: 400;

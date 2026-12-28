@@ -16,11 +16,11 @@ export default function AppleIcon() {
           background: "#ffffff",
         }}
       >
-        <svg width="132" height="132" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" strokeLinecap="round">
+        <svg width="132" height="132" viewBox="0 0 24 24" fill="none" stroke="#1d2025" strokeLinecap="round">
           <circle cx="12" cy="12" r="8.75" strokeWidth="1.6" />
           <path d="M12 12 8.7 10.1" strokeWidth="1.7" />
-          <path d="M12 12 16.8 9.2" strokeWidth="2" />
-          <circle cx="12" cy="12" r="1.3" fill="#0d0d0d" stroke="none" />
+          <path d="M12 12 16.8 9.2" stroke="#b4571a" strokeWidth="2" />
+          <circle cx="12" cy="12" r="1.3" fill="#1d2025" stroke="none" />
         </svg>
       </div>
     ),

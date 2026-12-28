@@ -4,7 +4,7 @@
   justify-content: center;
   min-height: var(--control-h);
   padding: 0 var(--space-3);
-  border: 1px solid var(--ink-3);
+  border: 1px solid var(--rim);
   border-radius: var(--radius-1);
   background: var(--paper);
   color: var(--ink);
@@ -18,14 +18,25 @@
     color var(--dur-fast) var(--ease);
 }
 
-.button:hover {
-  background: var(--code);
+.button:hover,
+.button[aria-expanded="true"] {
+  background: var(--raised);
+}
+
+:global(.window) .button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+:global(.window) .button:hover {
+  background: var(--raised);
+  color: var(--ink);
 }
 
 .button[data-copied],
-.button[aria-pressed="true"],
-.button[aria-expanded="true"] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+.button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
 }

@@ -2,8 +2,9 @@
   display: flex;
   flex-direction: column;
   margin: var(--space-5) 0 var(--space-6);
-  border: 1px solid var(--ink);
-  counter-increment: figure;
+  overflow: clip;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-3);
 }
 
 .scene {
@@ -14,7 +15,6 @@
   padding: var(--space-5) 0;
   overflow-x: auto;
   background-color: var(--scene);
-  transition: background-color var(--dur) var(--ease);
 }
 
 .scene:has([data-theme="glassmorphic"]) {
@@ -45,7 +45,7 @@
   align-items: center;
   gap: var(--space-2) var(--space-3);
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--hair);
   color: var(--ink-2);
   font-size: var(--text-small);
 }
@@ -58,11 +58,7 @@
 .label {
   margin-right: var(--space-2);
   color: var(--ink);
-  font-weight: 700;
-}
-
-.label:empty::before {
-  content: "Fig. " counter(figure);
+  font-weight: 500;
 }
 
 .caption code {
@@ -87,5 +83,4 @@
 
 .code {
   order: 3;
-  border-top: 1px solid var(--hair);
 }

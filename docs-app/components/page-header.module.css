@@ -1,7 +1,6 @@
 .header {
   margin: 0 0 var(--space-7);
-  padding: var(--space-4) 0 var(--space-4);
-  border-bottom: 1px solid var(--ink);
+  padding: var(--space-4) 0;
 }
 
 .titleRow {
@@ -13,12 +12,14 @@
 
 .title {
   font-size: var(--text-h1);
-  line-height: 1.08;
+  line-height: var(--leading-tight);
 }
 
 .badge {
-  color: var(--ink-3);
-  font-family: var(--font-mono);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-1);
+  color: var(--ink-2);
   font-size: var(--text-small);
 }
 
@@ -34,6 +35,6 @@
   margin-top: var(--space-4);
   padding-top: var(--space-3);
   border-top: 1px solid var(--hair);
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--text-small);
 }

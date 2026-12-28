@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin-top: var(--space-8);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--hair);
 }
 
 .link {
@@ -19,16 +19,18 @@
 }
 
 .label {
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--text-small);
 }
 
 .title {
   font-size: var(--text-h3);
-  font-weight: 700;
+  font-weight: 500;
   line-height: var(--leading-heading);
 }
 
 .link:hover .title {
   text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
 }

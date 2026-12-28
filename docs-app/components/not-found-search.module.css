@@ -5,7 +5,7 @@
   gap: var(--space-2);
   min-height: 44px;
   padding: 0 var(--space-5);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--rim);
   border-radius: var(--radius-1);
   background: var(--paper);
   color: var(--ink);
@@ -15,15 +15,15 @@
 }
 
 .button:hover {
-  background: var(--code);
+  background: var(--raised);
 }
 
 .kbd {
   display: none;
   padding: 0 var(--space-1);
-  border: 1px solid var(--ink-3);
+  border: 1px solid var(--rim);
   border-radius: var(--radius-1);
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--text-small);
 }
 

@@ -5,7 +5,7 @@ export interface CompositionSegment {
   label: string;
   bytes: number;
   /** Segment fill, from the darkest to the lightest ink token. */
-  tone: "ink" | "ink2" | "ink3" | "hair";
+  tone: "ink" | "rim" | "hair";
 }
 
 const TICKS = Array.from({ length: 21 }, (_, index) => index);

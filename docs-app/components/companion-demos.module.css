@@ -1,14 +1,15 @@
 .dialog {
   width: min(24rem, calc(100% - var(--space-4)));
   padding: var(--space-4);
-  border: 1px solid var(--ink-3);
-  border-radius: var(--radius-1);
-  background: var(--paper);
+  border: 0;
+  border-radius: var(--radius-3);
+  background: var(--pop);
+  box-shadow: var(--shadow-pop);
   color: var(--ink);
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 0.4);
+  background: var(--veil);
 }
 
 .dialogTitle {

@@ -97,7 +97,7 @@ export function TimepickerExample({
     themeControl || phoneControl || showSwitch ? (
       <>
         {themeControl && (
-          <label className={styles.select}>
+          <label className={demo.select}>
             <span className="sr-only">Theme</span>
             <select
               value={theme ?? explicitTheme ?? "basic"}
@@ -122,12 +122,11 @@ export function TimepickerExample({
           </button>
         )}
         {showSwitch && (
-          <span role="group" aria-label="Preview" className={styles.switch}>
+          <span role="group" aria-label="Preview" className={demo.switch}>
             {PREVIEWS.map((item) => (
               <button
                 key={item.value}
                 type="button"
-                className={styles.toggle}
                 aria-pressed={preview === item.value}
                 onClick={() => choosePreview(item.value)}
               >

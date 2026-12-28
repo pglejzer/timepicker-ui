@@ -1,6 +1,7 @@
 .chart {
   width: 100%;
   height: 20rem;
+  font-family: var(--font-text);
 }
 
 @media (min-width: 40rem) {
