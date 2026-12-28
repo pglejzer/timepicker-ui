@@ -387,7 +387,7 @@ picker.on('animation:clock', () => console.log('Clock animation'));`,
 const callbacks: DocEntry[] = [
   {
     name: "onConfirm",
-    description: "Alternative: pass callback in options.",
+    description: "Triggered when user confirms time selection.",
     code: `new TimepickerUI(input, {
   callbacks: {
     onConfirm: (data) => {
@@ -663,8 +663,8 @@ export default function EventsPage() {
 
       <Section title="EventEmitter API (Recommended)">
         <p>
-          The new EventEmitter API provides a clean, type-safe way to handle
-          events:
+          Subscribe with <code>on()</code> or <code>once()</code>, and
+          unsubscribe with <code>off()</code>:
         </p>
         {eventEmitterMethods.map((method) => (
           <Fragment key={method.name}>
@@ -722,10 +722,6 @@ export default function EventsPage() {
             <code>timepicker:confirm</code>) have been
             removed in v4.0.0. If you&apos;re upgrading from v3.x, you must migrate
             to the EventEmitter API.
-          </p>
-          <p>
-            The EventEmitter API provides better type safety, error handling,
-            and performance.
           </p>
         </Callout>
         <CodeBlock

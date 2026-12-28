@@ -93,7 +93,7 @@ export default function BundleStatsPage() {
   // Composition for the measuring-tape bar: Core + each plugin = Full.
   const compositionSegments = [
     { label: "Core", bytes: rollupCore, tone: "ink" as const },
-    { label: "Range plugin", bytes: pluginRangeSize, tone: "ink3" as const },
+    { label: "Range plugin", bytes: pluginRangeSize, tone: "rim" as const },
     {
       label: "Timezone plugin",
       bytes: pluginTimezoneSize,
@@ -150,7 +150,7 @@ export default function BundleStatsPage() {
       <div className={styles.inner}>
         <PageHeader
           title="Bundle analysis"
-          description="A measurement report of the published bundles - core, full, and lazy-loaded - across four bundlers, with gzip and brotli sizes."
+          description="Sizes of the published core, full and lazy-loaded bundles in four bundlers, with gzip and brotli."
           meta={
             <>
               Generated <time dateTime={data.timestamp}>{data.timestamp.slice(0, 10)}</time>
@@ -185,7 +185,7 @@ export default function BundleStatsPage() {
 
         <Section
           title="What makes up the full bundle"
-          description="Core plus each lazy plugin, measured to scale."
+          description="Core plus each lazy plugin, drawn to scale."
         >
           <CompositionBar
             segments={compositionSegments}
@@ -205,25 +205,23 @@ export default function BundleStatsPage() {
           )}
         </Section>
 
-        <div className={styles.tabs}>
-          <div role="tablist" aria-label="Bundler results" className={styles.tablist}>
-            {tabs.map((t, i) => (
-              <TabButton
-                key={t.id}
-                id={`tab-${t.id}`}
-                controls={`panel-${t.id}`}
-                active={activeTab === t.id}
-                tabIndex={activeTab === t.id ? 0 : -1}
-                buttonRef={(node) => {
-                  tabRefs.current[t.id] = node;
-                }}
-                onClick={() => setActiveTab(t.id)}
-                onKeyDown={(e) => onTabKeyDown(e, i)}
-              >
-                {t.label}
-              </TabButton>
-            ))}
-          </div>
+        <div role="tablist" aria-label="Bundler results" className={styles.tablist}>
+          {tabs.map((t, i) => (
+            <TabButton
+              key={t.id}
+              id={`tab-${t.id}`}
+              controls={`panel-${t.id}`}
+              active={activeTab === t.id}
+              tabIndex={activeTab === t.id ? 0 : -1}
+              buttonRef={(node) => {
+                tabRefs.current[t.id] = node;
+              }}
+              onClick={() => setActiveTab(t.id)}
+              onKeyDown={(e) => onTabKeyDown(e, i)}
+            >
+              {t.label}
+            </TabButton>
+          ))}
         </div>
 
         {activeTab === "rollup" && (
@@ -298,7 +296,7 @@ export default function BundleStatsPage() {
           >
             <ComparisonSection
               title="Base bundle sizes"
-              description="Production-ready minified bundles with gzip compression."
+              description="Minified bundles with gzip compression."
             >
               <ComparisonMetric
                 label="Core bundle"
@@ -309,7 +307,7 @@ export default function BundleStatsPage() {
               <ComparisonMetric
                 label="Full bundle"
                 value={formatBytes(rollupFull)}
-                description="Core + all plugins (Range, Timezone)"
+                description="Core + Range and Timezone plugins"
                 badge={`+${((pluginOverhead / rollupCore) * 100).toFixed(0)}%`}
               />
             </ComparisonSection>
@@ -327,13 +325,13 @@ export default function BundleStatsPage() {
               <ComparisonMetric
                 label="Range plugin"
                 value={formatBytes(pluginRangeSize)}
-                description="Time range selection functionality (lazy-loaded)"
+                description="Time range selection (lazy-loaded)"
                 badge="Lazy"
               />
               <ComparisonMetric
                 label="Timezone plugin"
                 value={formatBytes(pluginTimezoneSize)}
-                description="Timezone selection support (lazy-loaded)"
+                description="Timezone selection (lazy-loaded)"
                 badge="Lazy"
               />
             </ComparisonSection>
@@ -369,7 +367,7 @@ export default function BundleStatsPage() {
               <OptimizationCard
                 passed={rollupFull > rollupCore}
                 title="Tree-shaking"
-                description="Unused code is properly removed"
+                description="Unused code is removed"
                 metric={`Full: ${formatBytes(rollupFull)} > Core: ${formatBytes(rollupCore)}`}
               />
               <OptimizationCard

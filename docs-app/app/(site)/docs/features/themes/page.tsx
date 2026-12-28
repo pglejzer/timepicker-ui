@@ -22,7 +22,7 @@ type Theme = {
 const themes: Theme[] = [
   {
     name: "basic",
-    description: "Default Material Design theme with clean aesthetics",
+    description: "Default Material Design theme",
   },
   {
     name: "crane",
@@ -46,11 +46,11 @@ const themes: Theme[] = [
   },
   {
     name: "glassmorphic",
-    description: "Modern glass effect with blur and transparency",
+    description: "Glass effect with blur and transparency",
   },
   {
     name: "pastel",
-    description: "Soft pastel colors for gentle aesthetics",
+    description: "Soft pastel colors",
   },
   {
     name: "ai",
@@ -63,13 +63,13 @@ const themes: Theme[] = [
   {
     name: "blueprint",
     description:
-      "Light precision-instrument look - vivid cobalt accent, pale blue surfaces and hairline borders",
+      "Light precision-instrument look: vivid cobalt accent, pale blue surfaces and hairline borders",
     isNew: true,
   },
   {
     name: "blueprint-dark",
     description:
-      "Dark sibling of Blueprint - brighter cobalt on navy surfaces with hairline borders",
+      "Dark sibling of Blueprint: brighter cobalt on navy surfaces with hairline borders",
     isNew: true,
   },
 ];
@@ -386,9 +386,7 @@ const picker = new TimepickerUI(input, {
         <div>
           <dt>Custom Themes</dt>
           <dd>
-            You can create custom themes by overriding CSS variables or
-            creating your own theme file. Check the documentation for detailed
-            instructions on custom styling.
+            Override CSS variables, or write your own theme file.
           </dd>
           <dd>
             <Link href="/docs/advanced/styling">Learn about custom styling</Link>

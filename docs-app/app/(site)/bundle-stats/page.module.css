@@ -1,32 +1,27 @@
 .inner {
+  box-sizing: border-box;
+  width: 100%;
   max-width: var(--content-max);
-  margin: 0 auto;
+  margin-inline: auto;
   padding: var(--space-5) var(--gutter) var(--space-8);
 }
 
 .note {
   margin-top: var(--space-4);
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--text-small);
 }
 
 .note code {
   padding: 0.1em 0.35em;
-  background: var(--code);
+  border-radius: var(--radius-1);
+  background: var(--raised);
   color: var(--ink);
   font-size: 0.88em;
 }
 
-.tabs {
-  border-bottom: 1px solid var(--hair);
-}
-
 .tablist {
-  display: flex;
-  gap: var(--space-5);
-  margin-bottom: -1px;
-  overflow-x: auto;
-  overflow-y: hidden;
+  composes: list from "../../../components/tabs.module.css";
 }
 
 .panel {

@@ -16,7 +16,7 @@ export default function ClockFormatPage() {
     <div>
       <PageHeader
         title="12h/24h Clock Format"
-        description="Support for both 12-hour and 24-hour clock formats with automatic AM/PM handling"
+        description="Show times as 12-hour with AM and PM, or as 24-hour"
       />
 
       <Section
@@ -141,10 +141,8 @@ console.log(value);
       </Section>
 
       <Callout title="Tip">
-        The clock format affects both the visual display and the returned time
-        format. Choose based on your application&apos;s locale and user
-        expectations, or use <code>&apos;auto&apos;</code> to follow the
-        browser.
+        The clock format changes what the picker shows and the time it returns.
+        Use <code>&apos;auto&apos;</code> to follow the browser.
       </Callout>
     </div>
   );

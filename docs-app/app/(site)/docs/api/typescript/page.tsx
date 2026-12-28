@@ -9,7 +9,7 @@ import { ApiTable } from "@/components/api-table";
 export const metadata = buildMetadata({
   title: "TypeScript",
   description:
-    "TypeScript reference for timepicker-ui - first-class types and interfaces for options, values and events in the zero-dependency, framework-agnostic time picker.",
+    "TypeScript reference for timepicker-ui - types and interfaces for options, values and events in the zero-dependency, framework-agnostic time picker.",
   path: "/docs/api/typescript",
 });
 
@@ -490,7 +490,7 @@ export default function TypeScriptPage() {
     <div>
       <PageHeader
         title="TypeScript"
-        description="Full TypeScript support with type definitions"
+        description="Type definitions for options, values and events"
       />
 
       <Section title="Installation">
@@ -759,9 +759,8 @@ class CustomTimepicker {
       </Section>
 
       <Callout title="IntelliSense Support">
-        All options and methods have full IntelliSense support in VS Code and
-        other TypeScript-aware editors. Hover over any property to see its
-        documentation.
+        VS Code and other TypeScript-aware editors complete option and method
+        names. Hover over any property to see its documentation.
       </Callout>
     </div>
   );

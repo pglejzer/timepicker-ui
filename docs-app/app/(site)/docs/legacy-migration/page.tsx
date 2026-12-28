@@ -38,7 +38,7 @@ const newInV3 = [
   },
   {
     title: "5 New Themes",
-    description: "Extended theme options for better customization",
+    description: "More themes to choose from",
   },
   {
     title: "getValue() / setValue()",
@@ -52,7 +52,7 @@ const newInV3 = [
     title: "EventEmitter API",
     description: (
       <>
-        Modern event handling with <code>on()</code>, <code>off()</code>,{" "}
+        Event handling with <code>on()</code>, <code>off()</code>,{" "}
         <code>once()</code>
       </>
     ),
@@ -174,8 +174,8 @@ input.addEventListener('timepicker:cancel', (e) => {
 
         <h3>3. Recommended: Use Callbacks Instead of Events</h3>
         <p>
-          v3 introduces a new callback-based API which is cleaner and more
-          modern than DOM events.
+          v3 adds a callback-based API that you can use instead of DOM
+          events.
         </p>
         <p>v2 (DOM Events)</p>
         <CodeBlock
