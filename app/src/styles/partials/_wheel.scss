@@ -29,7 +29,9 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
 
   &::-webkit-scrollbar {
     display: none;

@@ -75,7 +75,7 @@ describe('WheelDragHandler', () => {
       dragHandler.init();
 
       const signals = collectSignals(columnSpy.mock.calls);
-      expect(signals).toHaveLength(POINTER_EVENTS.length + 1);
+      expect(signals).toHaveLength(POINTER_EVENTS.length + 6);
       expect(signals.every((signal) => !signal.aborted)).toBe(true);
 
       dragHandler.destroy();
@@ -97,7 +97,7 @@ describe('WheelDragHandler', () => {
       const secondSignals = collectSignals(columnSpy.mock.calls);
 
       expect(firstSignals.every((signal) => signal.aborted)).toBe(true);
-      expect(secondSignals).toHaveLength(POINTER_EVENTS.length + 1);
+      expect(secondSignals).toHaveLength(POINTER_EVENTS.length + 6);
       expect(secondSignals.every((signal) => !signal.aborted)).toBe(true);
 
       columnSpy.mockRestore();

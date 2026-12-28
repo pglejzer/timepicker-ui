@@ -47,6 +47,10 @@ describe('TIMINGS constants', () => {
     expect(TIMINGS.COMMIT_ON_SCROLL_DELAY).toBe(400);
   });
 
+  it('should have WHEEL_SCROLL_SETTLE constant', () => {
+    expect(TIMINGS.WHEEL_SCROLL_SETTLE).toBe(150);
+  });
+
   it('should have TYPEAHEAD_RESET constant', () => {
     expect(TIMINGS.TYPEAHEAD_RESET).toBe(500);
   });
@@ -61,6 +65,7 @@ describe('TIMINGS constants', () => {
       'DROPDOWN_CLICK_DELAY',
       'ANNOUNCE_DELAY',
       'COMMIT_ON_SCROLL_DELAY',
+      'WHEEL_SCROLL_SETTLE',
       'TYPEAHEAD_RESET',
     ];
 
