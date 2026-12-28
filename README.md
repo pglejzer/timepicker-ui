@@ -7,7 +7,7 @@ A time picker for web forms. Attach it to an `<input>` and users pick a time on 
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](https://img.shields.io/npm/l/timepicker-ui)
 [![Coverage Status](https://coveralls.io/repos/github/pglejzer/timepicker-ui/badge.svg?branch=main)](https://coveralls.io/github/pglejzer/timepicker-ui?branch=main)
 [![Tests](https://github.com/pglejzer/timepicker-ui/actions/workflows/tests.yml/badge.svg)](https://github.com/pglejzer/timepicker-ui/actions/workflows/tests.yml)
-[![Socket Badge](https://badge.socket.dev/npm/package/timepicker-ui/4.8.0)](https://badge.socket.dev/npm/package/timepicker-ui/4.8.0)
+[![Socket Badge](https://badge.socket.dev/npm/package/timepicker-ui/4.8.1)](https://badge.socket.dev/npm/package/timepicker-ui/4.8.1)
 
 [Live demo](https://timepicker-ui.vercel.app/) · [Documentation](https://timepicker-ui.vercel.app/docs) · [Changelog](./CHANGELOG.md) · [React wrapper](https://github.com/pglejzer/timepicker-ui-react)
 
@@ -174,14 +174,14 @@ new TimepickerUI(input, { range: { enabled: true } });
 Registration is global. Call `PluginRegistry.register()` once, before you create pickers. Every picker created afterwards gets a small manager for each registered plugin.
 
 - A plugin does nothing unless the picker turns it on: `range.enabled`, `timezone.enabled`, or `ui.mode` set to `'wheel'` or `'compact-wheel'`.
-- A plugin registered after a picker was created is not available to that picker. Create the picker again.
+- A plugin registered after a picker was created takes effect the next time that picker opens. In versions before 4.8.1, create the picker again.
 - Turning a feature on without its plugin registered emits `error`.
 
 Without a bundler, load the core UMD build and the plugin UMD builds you need. The core build exposes `TimepickerUI.PluginRegistry`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/plugins/range.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.1/dist/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.1/dist/plugins/range.umd.js"></script>
 <script>
   TimepickerUI.PluginRegistry.register(TimepickerUIRange.RangePlugin);
   new TimepickerUI('#timepicker', { range: { enabled: true } }).create();

@@ -116,13 +116,8 @@ export function ChangelogSwitcher({ current }: { current: ChangelogPackage }) {
   return (
     <nav aria-label="Changelogs" className={styles.switcher}>
       <ul className={styles.packages}>
-        {PACKAGES.map((item, index) => (
+        {PACKAGES.map((item) => (
           <li key={item.id}>
-            {index > 0 && (
-              <span aria-hidden="true" className={styles.separator}>
-                ·
-              </span>
-            )}
             <Link
               href={item.href}
               className={styles.package}

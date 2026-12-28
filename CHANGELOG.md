@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.8.1] - 2026-12-28
+
+### Fixed
+
+- A plugin registered after you create a picker now works the next time that picker opens. Before, wheel columns ignored drag, touch and keys
+- A picker no longer gets stuck when your `open` or `error` handler throws. It opens, and the error is thrown afterwards
+- Wheel columns keep working when the browser stops sending pointer events to the page. Before, they ignored your finger while OK and Cancel still worked
+- Wheel columns follow your finger when another finger or your palm already rests on the screen. Before, they did not move
+
 ## [4.8.0] - 2026-12-11
 
 ### Added

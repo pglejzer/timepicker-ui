@@ -5,7 +5,6 @@ import Link from "next/link";
 import { CodeBlock } from "@/components/code-block";
 import { JsonLdBreadcrumb } from "@/components/json-ld";
 import { ChangeSection, ChangelogSwitcher, Release } from "@/components/changelog";
-import styles from "./page.module.css";
 
 export const metadata = buildMetadata({
   title: "Changelog",
@@ -13,6 +12,31 @@ export const metadata = buildMetadata({
     "Changelog for timepicker-ui - every notable release, feature and fix for the zero-dependency, framework-agnostic, SSR-safe time picker, listed by version.",
   path: "/docs/changelog",
 });
+
+const CHANGELOG_481 = {
+  fixed: [
+    {
+      title: "Plugins registered late",
+      description:
+        "A plugin registered after you create a picker now works the next time that picker opens. Before, wheel columns ignored drag, touch and keys",
+    },
+    {
+      title: "Throwing `open` and `error` handlers",
+      description:
+        "A picker no longer gets stuck when your `open` or `error` handler throws. It opens, and the error is thrown afterwards",
+    },
+    {
+      title: "Wheel columns without pointer events",
+      description:
+        "Wheel columns keep working when the browser stops sending pointer events to the page. Before, they ignored your finger while OK and Cancel still worked",
+    },
+    {
+      title: "Wheel columns with a resting finger or palm",
+      description:
+        "Wheel columns follow your finger when another finger or your palm already rests on the screen. Before, they did not move",
+    },
+  ],
+};
 
 const CHANGELOG_480 = {
   added: [
@@ -1416,8 +1440,12 @@ export default function ChangelogPage() {
       <ChangelogSwitcher current="library" />
 
       <Callout title="Current Version">
-        <strong>v4.8.0</strong> - Released December 11, 2026
+        <strong>v4.8.1</strong> - Released December 28, 2026
       </Callout>
+
+      <Release title="Version 4.8.1 - December 28, 2026">
+        <ChangeSection label="Fixed" items={CHANGELOG_481.fixed} />
+      </Release>
 
       <Release title="Version 4.8.0 - December 11, 2026">
         <ChangeSection label="Added" items={CHANGELOG_480.added} />
@@ -2016,7 +2044,7 @@ Examples:
 
         <Callout title="Migration Guide" tone="warning">
           <p>
-            <strong className={styles.breaking}>Breaking Changes:</strong>
+            <strong>Breaking Changes:</strong>
           </p>
 
           <CodeBlock
