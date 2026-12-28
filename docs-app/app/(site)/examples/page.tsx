@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
@@ -7,6 +8,14 @@ import { Callout } from "@/components/callout";
 import { TimepickerExample } from "@/components/examples/timepicker-example";
 import { examplesNav } from "@/lib/nav";
 import styles from "./page.module.css";
+
+// Page folders whose name differs from the theme name.
+const THEME_OF_SLUG: Record<string, string> = { "material-2": "m2", "material-3": "m3-green" };
+
+function thumbOf(href: string): string {
+  const slug = href.slice(href.lastIndexOf("/") + 1);
+  return `/pickers/thumb-${THEME_OF_SLUG[slug] ?? slug}.webp`;
+}
 
 export default function ExamplesPage() {
   return (
@@ -23,25 +32,35 @@ export default function ExamplesPage() {
       </p>
 
       <nav aria-label="All examples" className={styles.catalog}>
-        {examplesNav.map((group) => (
-          <section key={group.title} className={styles.group}>
-            <h2 className={styles.groupTitle}>
-              {group.title}{" "}
-              <span className={styles.count}>
-                {group.links.filter((link) => link.href !== "/examples").length}
-              </span>
-            </h2>
-            <ul className={styles.links}>
-              {group.links
-                .filter((link) => link.href !== "/examples")
-                .map((link) => (
+        {examplesNav.map((group) => {
+          const themes = group.title === "Themes";
+          const links = group.links.filter((link) => link.href !== "/examples");
+          return (
+            <section key={group.title} className={themes ? `${styles.group} ${styles.themes}` : styles.group}>
+              <h2 className={styles.groupTitle}>
+                {group.title} <span className={styles.count}>{links.length}</span>
+              </h2>
+              <ul className={themes ? styles.gallery : styles.links}>
+                {links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href}>{link.title}</Link>
+                    <Link href={link.href} className={themes ? styles.tile : undefined}>
+                      {themes && (
+                        <Image
+                          src={thumbOf(link.href)}
+                          alt=""
+                          width={200}
+                          height={267}
+                          sizes="(min-width: 40rem) 200px, 45vw"
+                        />
+                      )}
+                      {link.title}
+                    </Link>
                   </li>
                 ))}
-            </ul>
-          </section>
-        ))}
+              </ul>
+            </section>
+          );
+        })}
       </nav>
 
       <Callout title="React examples">
@@ -105,7 +124,7 @@ export default function Clock24Example() {
 
       <Section title="Theming">
         <h3>Dark Theme</h3>
-        <p>Apply dark theme for better visual hierarchy</p>
+        <p>Apply the built-in dark theme</p>
         <TimepickerExample
           code={`import { useEffect, useRef } from "react";
 import { TimepickerUI } from "timepicker-ui";

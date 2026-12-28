@@ -29,8 +29,7 @@ export default function WeekNumbersExamplePage() {
         title="Week Numbers"
         description={
           <>
-            Show ISO week numbers before each row. This page documents <code>@pglejzer/datepicker-ui</code>, the
-            companion of timepicker-ui.
+            Show ISO week numbers before each row with <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

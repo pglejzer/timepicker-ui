@@ -46,7 +46,7 @@ export default function DatepickerAccessibilityPage() {
     <div>
       <PageHeader
         title="Date Picker Accessibility"
-        description="@pglejzer/datepicker-ui, the companion of timepicker-ui, follows the WAI-ARIA date picker pattern and works with the keyboard and screen readers."
+        description="@pglejzer/datepicker-ui follows the WAI-ARIA date picker pattern and works with the keyboard and screen readers."
       />
 
       <Section title="Roles and states">

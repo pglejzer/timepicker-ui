@@ -442,8 +442,7 @@ export default function DatepickerTypeScriptPage() {
         title="TypeScript"
         description={
           <>
-            Types for options, values and events in <code>@pglejzer/datepicker-ui</code>, the companion of
-            timepicker-ui.
+            Types for options, values and events in <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

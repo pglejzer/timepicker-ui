@@ -30,8 +30,7 @@ export default function FooterButtonsExamplePage() {
         title="Today and Clear Buttons"
         description={
           <>
-            Add Today and Clear to the footer of the picker. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Add Today and Clear to the footer of a <code>@pglejzer/datepicker-ui</code> picker.
           </>
         }
       />

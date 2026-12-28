@@ -107,8 +107,8 @@ export default function CustomStylingExamplePage() {
         title="Custom Styling"
         description={
           <>
-            Five restyled date pickers, each with its CSS and JavaScript. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Five restyled date pickers, each with its CSS and JavaScript, built with{" "}
+            <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

@@ -20,8 +20,7 @@ export default function ToggleButtonExamplePage() {
         title="Toggle Button"
         description={
           <>
-            Open the picker from a calendar icon next to the field. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Open a <code>@pglejzer/datepicker-ui</code> picker from a calendar icon next to the field.
           </>
         }
       />

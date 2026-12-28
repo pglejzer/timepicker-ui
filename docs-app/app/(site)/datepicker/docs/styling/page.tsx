@@ -126,7 +126,7 @@ export default function DatepickerStylingPage() {
     <div>
       <PageHeader
         title="Date Picker Custom Styling"
-        description="Restyle @pglejzer/datepicker-ui, the companion of timepicker-ui, with --dp-ui-* CSS variables, dp-ui__* classes and ui.cssClass."
+        description="Restyle @pglejzer/datepicker-ui with --dp-ui-* CSS variables, dp-ui__* classes and ui.cssClass."
       />
 
       <Section title="How styling works">

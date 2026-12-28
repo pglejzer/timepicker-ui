@@ -9,12 +9,12 @@ export default function GlassmorphicPage() {
     <div>
       <PageHeader
         title="Glassmorphic Theme"
-        description="Modern glass effect with blur and transparency"
+        description="Frosted-glass effect with blur and transparency"
       />
 
       <Section title="Glassmorphic Theme">
         <p>
-          Trendy glassmorphism design with frosted glass effect:
+          Translucent white surfaces that blur whatever is behind them:
         </p>
         <TimepickerExample
           themeControl

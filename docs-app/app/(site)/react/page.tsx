@@ -15,7 +15,7 @@ export default function ReactPage() {
       <PageHeader
         badge="Official React Wrapper"
         title="timepicker-ui-react"
-        description="A lightweight, SSR-safe React component that provides a thin wrapper around timepicker-ui with full TypeScript support."
+        description="A thin, SSR-safe React wrapper around timepicker-ui with TypeScript types."
       />
 
       <dl>

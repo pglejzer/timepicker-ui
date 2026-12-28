@@ -74,7 +74,7 @@ export default function TypedInputPage() {
     <div>
       <PageHeader
         title="Typed Date Input, Format and Mask"
-        description="Users can type into the input of @pglejzer/datepicker-ui, the companion of timepicker-ui. ui.format sets the text pattern, ui.mask formats digits while typing."
+        description="Users can type into the input of @pglejzer/datepicker-ui. ui.format sets the text pattern, ui.mask formats digits while typing."
       />
 
       <Section title="Typed input">

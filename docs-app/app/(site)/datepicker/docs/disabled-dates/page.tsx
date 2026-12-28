@@ -77,7 +77,7 @@ export default function DisabledDatesPage() {
     <div>
       <PageHeader
         title="Disabled Dates and Date Limits"
-        description="Decide which days @pglejzer/datepicker-ui, the companion of timepicker-ui, lets the user select. Six calendar options cover limits, lists, weekdays and a function."
+        description="Decide which days @pglejzer/datepicker-ui lets the user select. Six calendar options cover limits, lists, weekdays and a function."
       />
 
       <Section title="Options">

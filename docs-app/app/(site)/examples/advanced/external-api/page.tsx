@@ -221,7 +221,7 @@ export default function ExternalAPIExample() {
     <div>
       <PageHeader
         title="External API Integration"
-        description="Integrate timepicker with external time APIs for real-world applications"
+        description="Set the picker&apos;s time from an external time API"
       />
 
       <Callout title="API Used">
@@ -239,8 +239,7 @@ export default function ExternalAPIExample() {
 
       <Section title="Basic - Fetch and Set Time">
         <p>
-          Simple example: Fetch current time from API and set it to the
-          timepicker on mount.
+          Fetch the current time from an API and set it on the picker on mount.
         </p>
 
         <Figure
@@ -290,8 +289,8 @@ fetchCurrentTime();`}
 
       <Section title="Advanced - Auto-Refresh with Events">
         <p>
-          Advanced example: Auto-refresh time every 60 seconds with timezone
-          selector, EventEmitter API, and error handling.
+          Refresh the time every 60 seconds, with a timezone selector,
+          EventEmitter handlers and error handling.
         </p>
 
         <Figure
@@ -401,8 +400,8 @@ return () => {
 
       <Section title="Multiple Timezones with Validation">
         <p>
-          Complex example: Random timezone selection, 12h format, disabled night
-          hours, and full EventEmitter integration.
+          A random timezone, 12h format, disabled night hours and EventEmitter
+          handlers.
         </p>
 
         <Figure
@@ -535,8 +534,8 @@ unsubscribe();`}
             disabledTime for restricted hours
           </li>
           <li>
-            <strong>Error handling</strong> - Proper
-            try/catch with user feedback
+            <strong>Error handling</strong> - try/catch
+            with user feedback
           </li>
           <li>
             <strong>Cleanup</strong> - Destroy
@@ -547,7 +546,7 @@ unsubscribe();`}
 
       <Callout title="Production Tips">
         <ul>
-          <li>Always handle API errors gracefully with try/catch</li>
+          <li>Handle API errors with try/catch</li>
           <li>
             Clean up intervals and destroy pickers in React useEffect cleanup
           </li>

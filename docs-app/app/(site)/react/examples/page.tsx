@@ -3,11 +3,12 @@
 import { Callout } from "@/components/callout";
 import { PageHeader } from "@/components/page-header";
 import Link from "next/link";
+import styles from "../../examples/page.module.css";
 
 const categories = [
   {
     title: "Basic Examples",
-    description: "Get started with simple usage patterns",
+    description: "Default setup, callbacks and 24h format",
     examples: [
       {
         title: "Getting Started",
@@ -71,7 +72,7 @@ const categories = [
   },
   {
     title: "Features",
-    description: "Advanced features and options",
+    description: "Keyboard view, labels, increments and disabled input",
     examples: [
       { title: "Mobile Mode", href: "/react/examples/features/mobile" },
       {
@@ -117,13 +118,13 @@ export default function ReactExamplesIndexPage() {
         </p>
       </Callout>
 
-      <dl>
+      <dl className={styles.catalog}>
         {categories.map((category) => (
-          <div key={category.title}>
-            <dt>{category.title}</dt>
+          <div key={category.title} className={styles.group}>
+            <dt className={styles.groupTitle}>{category.title}</dt>
             <dd>
               {category.description}
-              <ul>
+              <ul className={styles.links}>
                 {category.examples.map((example) => (
                   <li key={example.href}>
                     <Link href={example.href}>{example.title}</Link>

@@ -35,8 +35,7 @@ export default function DecorateDatesExamplePage() {
         title="Decorated Dates"
         description={
           <>
-            Mark days with a badge, a class or an accessible label. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Mark days with a badge, a class or an accessible label in <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

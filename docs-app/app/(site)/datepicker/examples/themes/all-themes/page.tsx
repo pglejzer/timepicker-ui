@@ -29,8 +29,7 @@ export default function AllThemesExamplePage() {
         title="All Themes"
         description={
           <>
-            Switch between the ten built-in themes. This page documents <code>@pglejzer/datepicker-ui</code>, the
-            companion of timepicker-ui.
+            Switch between the ten built-in themes of <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

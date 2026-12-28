@@ -185,8 +185,7 @@ export default function DatepickerEventsPage() {
         title="Events API Reference"
         description={
           <>
-            Every event of <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui, with its payload
-            and when it fires.
+            Every event of <code>@pglejzer/datepicker-ui</code>, with its payload and when it fires.
           </>
         }
       />

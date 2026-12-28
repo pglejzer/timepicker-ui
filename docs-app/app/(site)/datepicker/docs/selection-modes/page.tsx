@@ -92,7 +92,7 @@ export default function SelectionModesPage() {
     <div>
       <PageHeader
         title="Single, Range and Multiple Date Selection"
-        description="calendar.mode sets what @pglejzer/datepicker-ui, the companion of timepicker-ui, lets the user select. getValue() returns a different shape for each mode."
+        description="calendar.mode sets what @pglejzer/datepicker-ui lets the user select. getValue() returns a different shape for each mode."
       />
 
       <Section title="Selection modes">

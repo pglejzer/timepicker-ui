@@ -10,7 +10,7 @@ export default function TimezonePluginPage() {
     <div>
       <PageHeader
         title="Timezone Plugin"
-        description="Add a timezone selector dropdown to the timepicker. Display-only feature - does not convert times automatically."
+        description="Add a timezone selector dropdown to the timepicker. It is display-only and does not convert times."
       />
 
       <p>

@@ -14,7 +14,7 @@ export default function Material3Page() {
 
       <Section title="Material 3 Green Theme">
         <p>
-          Latest Material Design 3 inspired theme with green accents:
+          Material Design 3 with green accents:
         </p>
         <TimepickerExample
           themeControl

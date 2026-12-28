@@ -13,7 +13,7 @@ export default function DisabledPage() {
     <div>
       <PageHeader
         title="Disabled Input"
-        description="Disabled state styling and behavior"
+        description="Stop the picker from opening"
       />
 
       <Section title="Disabled Timepicker">

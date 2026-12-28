@@ -31,8 +31,7 @@ export default function TypedInputExamplePage() {
         title="Typed Input and Mask"
         description={
           <>
-            Let users type a date and format it as they go. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Let users type a date into <code>@pglejzer/datepicker-ui</code> and format it as they go.
           </>
         }
       />
@@ -50,8 +49,8 @@ export default function TypedInputExamplePage() {
           code={MASK_CODE}
         />
         <Callout>
-          The mask works in <code>single</code> mode and in the two range fields at day precision. A typed date that
-          is not a date or is not available shows a message from <code>labels.invalidDate</code> or{" "}
+          The mask works in <code>single</code> mode and in the two range fields at day precision. Typed text that
+          is not a date, or a date that is not available, shows a message from <code>labels.invalidDate</code> or{" "}
           <code>labels.unavailableDate</code>.
         </Callout>
       </Section>

@@ -193,7 +193,7 @@ picker.create();`}
       <Section title="Auto-Commit on Scroll">
         <p>
           Writes the time to the input and emits confirm when scrolling
-          stops - no OK button needed. The popover stays open.
+          stops, so no OK button is needed. The popover stays open.
         </p>
         <TimepickerExample
           display="field"
@@ -221,8 +221,8 @@ picker.create();`}
 
       <Section title="Ignore Outside Click">
         <p>
-          Prevents the popover from closing on outside click - user must press
-          OK or Cancel.
+          Prevents the popover from closing on outside click. The user must
+          press OK or Cancel.
         </p>
         <TimepickerExample
           display="field"

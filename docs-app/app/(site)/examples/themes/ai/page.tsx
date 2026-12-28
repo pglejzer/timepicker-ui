@@ -9,12 +9,12 @@ export default function AIThemePage() {
     <div>
       <PageHeader
         title="AI Theme"
-        description="Futuristic AI-inspired theme with modern aesthetics"
+        description="Light gray theme with a blue accent"
       />
 
       <Section title="AI Theme">
         <p>
-          Futuristic theme inspired by AI interfaces:
+          Gray surfaces, a blue accent and a faint shadow:
         </p>
         <TimepickerExample
           themeControl

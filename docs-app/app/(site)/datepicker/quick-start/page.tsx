@@ -176,7 +176,7 @@ export default function DatepickerQuickStartPage() {
     <div>
       <PageHeader
         title="Quick Start"
-        description="Turn a text input into a date picker with @pglejzer/datepicker-ui, the companion of timepicker-ui."
+        description="Turn a text input into a date picker with @pglejzer/datepicker-ui."
       />
 
       <Section title="Your first picker">

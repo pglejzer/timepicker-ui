@@ -20,8 +20,7 @@ export default function YearPickerExamplePage() {
         title="Year Picker"
         description={
           <>
-            Pick a year instead of a day. This page documents <code>@pglejzer/datepicker-ui</code>, the companion
-            of timepicker-ui.
+            Pick a year instead of a day with <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

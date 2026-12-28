@@ -139,7 +139,7 @@ export default function LayoutsPage() {
     <div>
       <PageHeader
         title="Date Picker Layouts and Fields"
-        description="Several months, range presets, two fields for a range and per-day content. All of these are opt-in in @pglejzer/datepicker-ui, the companion of timepicker-ui."
+        description="Several months, range presets, two fields for a range and per-day content. All of these are opt-in in @pglejzer/datepicker-ui."
       />
 
       <Section title="Several months">

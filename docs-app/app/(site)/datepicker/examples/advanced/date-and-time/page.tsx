@@ -45,8 +45,7 @@ export default function DateAndTimeExamplePage() {
         title="Date and Time Picker"
         description={
           <>
-            Pair a date field with a time field from timepicker-ui. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Pair a date field from <code>@pglejzer/datepicker-ui</code> with a time field from timepicker-ui.
           </>
         }
       />

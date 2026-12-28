@@ -42,7 +42,7 @@ export default function PrecisionPage() {
     <div>
       <PageHeader
         title="Month and Year Pickers"
-        description="calendar.precision makes @pglejzer/datepicker-ui, the companion of timepicker-ui, select a whole month or year instead of a day."
+        description="calendar.precision makes @pglejzer/datepicker-ui select a whole month or year instead of a day."
       />
 
       <Section title="Month precision">

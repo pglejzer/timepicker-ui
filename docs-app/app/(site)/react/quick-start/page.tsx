@@ -6,7 +6,7 @@ import { CodeBlock } from "@/components/code-block";
 export const metadata = buildMetadata({
   title: "React Quick Start",
   description:
-    "React time picker quick start - render your first timepicker-ui-react component in minutes. SSR-safe and fully typed, with copy-paste JSX.",
+    "React time picker quick start - render your first timepicker-ui-react component. SSR-safe and fully typed, with copy-paste JSX.",
   path: "/react/quick-start",
 });
 
@@ -15,7 +15,7 @@ export default function QuickStartPage() {
     <div>
       <PageHeader
         title="Quick Start"
-        description="Get started with your first timepicker component in minutes"
+        description="Render your first Timepicker component"
       />
 
       <h2>Basic Usage</h2>

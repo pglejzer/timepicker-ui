@@ -10,9 +10,9 @@
   --tp-bg: var(--paper);
   --tp-surface: var(--scene);
   --tp-surface-hover: var(--hair);
-  --tp-input-bg: var(--code);
+  --tp-input-bg: var(--raised);
   --tp-text: var(--ink);
-  --tp-text-secondary: var(--ink-3);
+  --tp-text-secondary: var(--ink-2);
   --tp-text-type-time: var(--ink-2);
   --tp-primary: var(--ink);
   --tp-on-primary: var(--paper);
@@ -21,7 +21,7 @@
   --tp-am-pm-active: var(--ink);
   --tp-am-pm-text-selected: var(--paper);
   --tp-am-pm-text-unselected: var(--ink-2);
-  --tp-border: var(--ink-3);
-  --tp-outline: var(--ink-3);
+  --tp-border: var(--rim);
+  --tp-outline: var(--rim);
   --tp-focus-ring: var(--ink);
 }

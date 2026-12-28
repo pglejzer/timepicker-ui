@@ -33,8 +33,7 @@ export default function MonthPickerExamplePage() {
         title="Month Picker"
         description={
           <>
-            Pick a month instead of a day. This page documents <code>@pglejzer/datepicker-ui</code>, the
-            companion of timepicker-ui.
+            Pick a month instead of a day with <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

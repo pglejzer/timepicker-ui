@@ -69,8 +69,7 @@ export default function PerDayContentExamplePage() {
         title="Per-day Content"
         description={
           <>
-            Show a price or any text under the day number. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Show a price or any text under the day number in <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

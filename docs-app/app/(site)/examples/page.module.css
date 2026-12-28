@@ -2,26 +2,72 @@
   display: grid;
   gap: var(--space-5);
   margin-bottom: var(--space-7);
+  border: 0;
 }
 
+/* The React index is a dl: its groups drop the two columns and the line that prose gives a row. */
 .group {
+  display: block;
   min-width: 0;
+  padding: 0;
+  border: 0;
 }
 
 .groupTitle {
   max-width: none;
   margin: 0 0 var(--space-2);
-  padding: 0 0 var(--space-2);
-  border-top: 0;
-  border-bottom: 1px solid var(--ink);
+  padding: 0;
+  border: 0;
   font-size: var(--text-h3);
+  font-weight: 600;
 }
 
 .count {
-  color: var(--ink-3);
-  font-family: var(--font-mono);
+  color: var(--ink-2);
   font-size: var(--text-small);
   font-weight: 400;
+}
+
+.themes {
+  grid-column: 1 / -1;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery li {
+  display: grid;
+  margin: 0;
+}
+
+.tile {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-3);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tile:hover {
+  background: var(--raised);
+}
+
+.tile img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
 }
 
 .links {
@@ -32,14 +78,28 @@
   list-style: none;
 }
 
+dd > .links {
+  margin-top: var(--space-2);
+}
+
 .links li {
   margin: 0 0 var(--space-1);
   break-inside: avoid;
 }
 
+@media (min-width: 40rem) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 60rem) {
   .catalog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

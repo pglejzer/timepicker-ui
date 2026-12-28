@@ -132,7 +132,7 @@ export default function DatepickerFrameworksPage() {
     <div>
       <PageHeader
         title="Date Picker with React, Vue, Svelte and Angular"
-        description="@pglejzer/datepicker-ui, the companion of timepicker-ui, has a plain JS API. Create the picker on mount and call destroy() on unmount in any framework."
+        description="@pglejzer/datepicker-ui has a plain JS API. Create the picker on mount and call destroy() on unmount in any framework."
       />
 
       <Section title="Server rendering">

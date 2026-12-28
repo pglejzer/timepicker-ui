@@ -30,8 +30,7 @@ export default function CustomThemeExamplePage() {
         title="Custom Theme"
         description={
           <>
-            Restyle the picker with a class and CSS variables. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Restyle <code>@pglejzer/datepicker-ui</code> with a class and CSS variables.
           </>
         }
       />

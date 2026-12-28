@@ -23,7 +23,7 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   padding: var(--space-1) 0;
-  border-bottom: 1px solid var(--ink-3);
+  border-bottom: 1px solid var(--hair);
   color: var(--ink-2);
 }
 
@@ -37,7 +37,7 @@
 }
 
 .empty {
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .group {
@@ -55,28 +55,24 @@
 
 .pressed[aria-pressed="true"],
 .pressed[aria-pressed="true"]:hover {
-  background: var(--ink);
-  color: var(--paper);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
 }
 
 .pressed[aria-pressed="false"],
 .pressed[aria-pressed="false"]:hover {
+  border-color: var(--rim);
   background: var(--paper);
   color: var(--ink);
 }
 
 .pressed[aria-pressed="false"]:hover {
-  background: var(--code);
+  background: var(--raised);
 }
 
-.select select {
-  min-height: var(--control-h);
-  padding: 0 var(--space-2);
-  border: 1px solid var(--ink-3);
-  border-radius: var(--radius-1);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: var(--text-small);
+.select {
+  composes: select from "../../../../../components/demo-controls.module.css";
 }
 
 .entries {

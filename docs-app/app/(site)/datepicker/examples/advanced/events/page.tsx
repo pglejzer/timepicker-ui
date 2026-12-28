@@ -104,8 +104,7 @@ export default function EventsExamplePage() {
         title="Events"
         description={
           <>
-            Subscribe to every event of a picker and watch the payloads. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Subscribe to every event of a <code>@pglejzer/datepicker-ui</code> picker and watch the payloads.
           </>
         }
       />

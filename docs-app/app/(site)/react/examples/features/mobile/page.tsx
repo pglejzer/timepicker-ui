@@ -27,7 +27,7 @@ export default function MobilePage() {
           minute fields:
         </p>
         <h3>Keyboard View</h3>
-        <p>Better for touch interactions</p>
+        <p>Starts on the input fields</p>
         <Figure
           code={`import { Timepicker } from "timepicker-ui-react";
 

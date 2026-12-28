@@ -68,7 +68,7 @@ export default function LocalizationPage() {
     <div>
       <PageHeader
         title="Date Picker Localization and RTL"
-        description="@pglejzer/datepicker-ui, the companion of timepicker-ui, takes month and weekday names from Intl and every other text from the labels group."
+        description="@pglejzer/datepicker-ui takes month and weekday names from Intl and every other text from the labels group."
       />
 
       <Section title="Locale">

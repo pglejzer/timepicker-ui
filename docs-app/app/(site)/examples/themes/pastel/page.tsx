@@ -9,12 +9,12 @@ export default function PastelPage() {
     <div>
       <PageHeader
         title="Pastel Theme"
-        description="Soft pastel colors for a gentle, calming interface"
+        description="Cream and peach surfaces with a pink accent"
       />
 
       <Section title="Pastel Theme">
         <p>
-          Soft and pleasant pastel color palette:
+          Soft pink on cream, with dark gray text:
         </p>
         <TimepickerExample
           themeControl

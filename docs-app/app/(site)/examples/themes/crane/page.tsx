@@ -14,8 +14,8 @@ export default function CranePage() {
 
       <Section title="Crane Theme">
         <p>
-          Modern theme inspired by Google Material Design Crane with smooth
-          rounded edges:
+          Deep purple surfaces, a red accent and rounded corners, after Google&apos;s
+          Material Design Crane study:
         </p>
         <TimepickerExample
           themeControl

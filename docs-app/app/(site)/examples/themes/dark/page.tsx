@@ -10,7 +10,7 @@ export default function DarkThemePage() {
     <div>
       <PageHeader
         title="Dark Theme"
-        description="Dark mode theme for reduced eye strain"
+        description="Dark surfaces with a purple accent"
       />
 
       <p>
@@ -22,7 +22,7 @@ export default function DarkThemePage() {
 
       <Section title="Dark Theme">
         <p>
-          Perfect for night-time use and dark interfaces:
+          For dark interfaces:
         </p>
         <TimepickerExample
           themeControl

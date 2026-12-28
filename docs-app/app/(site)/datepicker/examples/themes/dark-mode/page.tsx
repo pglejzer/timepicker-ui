@@ -26,8 +26,7 @@ export default function DarkModeExamplePage() {
         title="Dark Mode"
         description={
           <>
-            Force a light or dark picker, or let it follow the page. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Force a <code>@pglejzer/datepicker-ui</code> picker to light or dark, or let it follow the page.
           </>
         }
       />
