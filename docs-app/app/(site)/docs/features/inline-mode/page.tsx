@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/code-block";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
+import { Faq } from "@/components/faq";
 import Link from "next/link";
 
 export const metadata = buildMetadata({
@@ -10,6 +11,24 @@ export const metadata = buildMetadata({
     "Inline mode in timepicker-ui - render an always-visible time picker with no modal or backdrop. Zero-dependency, framework-agnostic, accessible and SSR-safe.",
   path: "/docs/features/inline-mode",
 });
+
+const faqQuestions = [
+  {
+    question: "What is inline mode?",
+    answer:
+      "Inline mode renders the picker straight into the page with no modal or backdrop, so it is always visible. It suits dashboards, settings panels and embedded forms.",
+  },
+  {
+    question: "How do I enable inline mode?",
+    answer:
+      "Set ui.inline to { enabled: true, container: '#your-container-id' }. container takes a selector or an element. The picker then renders inside that container instead of opening as a modal.",
+  },
+  {
+    question: "Can I combine inline mode with themes and 24-hour format?",
+    answer:
+      "Yes. Inline mode works with every theme, 12h/24h format and disabled-time rules. Set them alongside ui.inline in the same options object.",
+  },
+];
 
 export default function InlineModePage() {
   return (
@@ -21,16 +40,14 @@ export default function InlineModePage() {
 
       <Section title="What is Inline Mode?">
         <p>
-          Inline mode displays the timepicker clock directly in your page
-          layout, always visible without requiring a click to open. Perfect for
-          dashboards, settings pages, or when you want the time selection to be
-          immediately accessible.
+          Inline mode puts the timepicker clock directly in your page layout,
+          visible without a click. It suits dashboards, settings pages and
+          embedded forms.
         </p>
         <ul>
-          <li>No modal or backdrop - stays in document flow</li>
-          <li>Always visible - no click needed to open</li>
+          <li>No modal or backdrop, so it stays in the document flow</li>
+          <li>Always visible, with no click to open</li>
           <li>Works with all themes and customization options</li>
-          <li>Perfect for embedded forms and settings panels</li>
         </ul>
       </Section>
 
@@ -91,7 +108,7 @@ picker.create();`}
 
       <Section title="Configuration Options">
         <p>
-          Combine inline mode with other options for complete customization:
+          Other options work alongside <code>ui.inline</code>:
         </p>
         <h3>12-hour Inline Picker</h3>
         <CodeBlock
@@ -301,8 +318,8 @@ picker.on('switch:view', ({ view }) => {
 
       <Section title="React Example">
         <p>
-          Using inline mode in React components. <code>container</code> takes
-          the element from a ref, so the container needs no id:
+          In React, <code>container</code> can take the element from a ref, so
+          the container needs no id:
         </p>
         <CodeBlock
           code={`import { useEffect, useRef } from 'react';
@@ -347,17 +364,18 @@ function InlineTimepicker() {
 
       <dl>
         <div>
-          <dt>Best Practices</dt>
+          <dt>Layout space</dt>
           <dd>
-            When using inline mode, make sure to provide enough space in your
-            layout for the clock face (minimum 280x280px recommended). Consider
-            using CSS media queries to adjust the size on smaller screens.
+            Leave room in your layout for the clock face, at least 280x280px.
+            Use CSS media queries to adjust the size on smaller screens.
           </dd>
           <dd>
             <Link href="/docs/features/mobile">Mobile optimization tips</Link>
           </dd>
         </div>
       </dl>
+
+      <Faq questions={faqQuestions} />
     </div>
   );
 }

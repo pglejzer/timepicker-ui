@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/page-header";
 import { Callout } from "@/components/callout";
 import { Anatomy } from "@/components/anatomy";
 import { Section } from "@/components/section";
+import { Faq } from "@/components/faq";
 import Link from "next/link";
 
 export const metadata = buildMetadata({
@@ -13,12 +14,30 @@ export const metadata = buildMetadata({
   path: "/docs/advanced/styling",
 });
 
+const faqQuestions = [
+  {
+    question: "How do I customize timepicker-ui colors?",
+    answer:
+      "Set the --tp- CSS custom properties, such as --tp-primary, --tp-bg, --tp-text and --tp-border-radius, on .tp-ui-wrapper for every picker, or on .tp-ui-wrapper.my-theme with ui: { cssClass: 'my-theme' } for one picker. The built-in themes set the same variables on the modal, so values on the wrapper override them.",
+  },
+  {
+    question: "How do I change the font?",
+    answer:
+      "Set --tp-font-family. .tp-ui-wrapper reads it with font-family: var(--tp-font-family, 'Roboto', sans-serif), and the time fields and buttons in the modal inherit it. Set it on :root or .tp-ui-modal for every picker, or on the class you pass in ui.cssClass for one picker.",
+  },
+  {
+    question: "How do I create a custom theme?",
+    answer:
+      "Pass a class name in ui.cssClass, for example 'my-theme', and set the --tp- variables under the .tp-ui-wrapper.my-theme selector in your CSS. The picker adds the class to its wrapper when it opens. ui.theme accepts only the 12 built-in theme names.",
+  },
+];
+
 export default function StylingPage() {
   return (
     <div>
       <PageHeader
         title="Custom Styling"
-        description="Customize the timepicker appearance to match your brand"
+        description="Change colors, fonts and sizes with CSS variables, or make your own theme"
       />
 
       <Anatomy
@@ -38,8 +57,8 @@ export default function StylingPage() {
 
       <Section title="CSS Variables">
         <p>
-          Timepicker-UI uses CSS custom properties (variables) for easy
-          customization. Override these variables to change colors and styles:
+          Timepicker-UI styles come from CSS custom properties (variables).
+          Override them to change colors and shape:
         </p>
         <h3>Color and Shape Tokens</h3>
         <p>
@@ -300,7 +319,8 @@ export default function StylingPage() {
 
       <Section title="Creating Custom Themes">
         <p>
-          Timepicker-UI comes with several built-in themes:
+          Pick a built-in theme with <code>ui.theme</code>. Here are five of
+          the 12:
         </p>
         <h3>Available Themes</h3>
         <CodeBlock
@@ -440,7 +460,7 @@ picker.setOptions({ ui: { theme: 'dark' } });`}
 
       <Section id="complete-custom-theme" title="Complete Custom Theme Example">
         <p>
-          Here&apos;s a complete example of a custom purple theme:
+          A purple theme, from the CSS file to the picker options:
         </p>
         <CodeBlock
           filename="theme-purple.css"
@@ -483,14 +503,15 @@ picker.create();`}
           <dd>
             CSS custom properties are supported in all modern browsers. For
             older browsers, provide fallback values or use a PostCSS plugin to
-            generate static CSS. Test your custom themes across different
-            browsers to ensure consistent appearance.
+            generate static CSS.
           </dd>
           <dd>
             <Link href="/docs/features/themes">View built-in themes</Link>
           </dd>
         </div>
       </dl>
+
+      <Faq questions={faqQuestions} />
     </div>
   );
 }

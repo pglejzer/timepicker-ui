@@ -23,7 +23,7 @@ const INTRO = [
   "",
   `Version ${LIBRARY_VERSION}, MIT license. Install it with \`npm install timepicker-ui\`, import \`timepicker-ui/main.css\`, then call \`new TimepickerUI(input, options).create()\`. \`TimepickerUI\` is both the default and a named export of \`timepicker-ui\`.`,
   "",
-  "Options are grouped into `clock`, `ui`, `labels`, `behavior` and `callbacks`. `ui.mode` is `clock` (the default), `wheel` or `compact-wheel`. The two wheel modes need `WheelPlugin`, and the `range` and `timezone` options need `RangePlugin` and `TimezonePlugin`. Import each plugin from `timepicker-ui/plugins/<name>` and register it once with `PluginRegistry.register()`.",
+  "Options are grouped into `clock`, `ui`, `labels`, `behavior`, `callbacks`, `range`, `timezone`, `wheel` and `clearBehavior`. `ui.mode` is `clock` (the default), `wheel` or `compact-wheel`. The two wheel modes need `WheelPlugin`, and the `range` and `timezone` options need `RangePlugin` and `TimezonePlugin`. Import each plugin from `timepicker-ui/plugins/<name>` and register it once with `PluginRegistry.register()`.",
   "",
   `\`ui.theme\` takes ${THEME_LIST}. Every theme except \`basic\` has its own CSS file, for example \`timepicker-ui/theme-dark.css\`, and \`timepicker-ui/index.css\` contains all of them.`,
   "",

@@ -2,14 +2,33 @@ import { CodeBlock } from "@/components/code-block";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
+import { Faq } from "@/components/faq";
 import Link from "next/link";
 
 export const metadata = buildMetadata({
   title: "Mobile Support",
   description:
-    "Mobile support in timepicker-ui - a touch-optimized, native-style time picker view for phones and tablets. Zero-dependency, framework-agnostic and SSR-safe.",
+    "Mobile support in timepicker-ui - touch input and a keyboard input view for phones and tablets. Zero-dependency, framework-agnostic and SSR-safe.",
   path: "/docs/features/mobile",
 });
+
+const faqQuestions = [
+  {
+    question: "How does timepicker-ui handle mobile devices?",
+    answer:
+      "By default the picker opens as a 328px card centered in the viewport, 315px wide on portrait screens 330px wide or less. On landscape screens up to 480px tall the clock view switches to a 584 by 360px horizontal layout. Touch works on the clock face (tap a number or drag the hand) and on the wheel columns (drag).",
+  },
+  {
+    question: "What touch gestures does the mobile picker support?",
+    answer:
+      "Tap a number to select it, drag the clock hand to fine-tune, tap the hour or minute display to switch between them, and tap AM or PM in 12-hour mode.",
+  },
+  {
+    question: "How do I enable the mobile view?",
+    answer:
+      "Set ui.initialView to 'keyboard'. The picker then opens in the keyboard input view, with hour and minute fields you type into instead of the clock face. Add ui.viewSwitch: true to show a button that switches between this view and the clock face. The view is not chosen by screen size: without ui.initialView, phones get the same clock or wheel view as desktops.",
+  },
+];
 
 export default function MobilePage() {
   return (
@@ -30,7 +49,7 @@ export default function MobilePage() {
             the time fields and the clock face sit side by side.
           </li>
           <li>Each number on the clock face is a 32 by 32px tap target</li>
-          <li>Drag gestures for quick time selection</li>
+          <li>Drag the clock hand or a wheel column to pick a time</li>
           <li>
             The backdrop covers the whole viewport, but the picker card
             does not: it is 328px wide, 315px on portrait screens 330px
@@ -53,13 +72,13 @@ export default function MobilePage() {
           <div>
             <dt>Tap</dt>
             <dd>
-              Tap any number on the clock face to select that time instantly
+              Tap a number on the clock face to select it
             </dd>
           </div>
           <div>
             <dt>Drag</dt>
             <dd>
-              Drag the clock hand around to smoothly select the desired time
+              Drag the clock hand to the time you want
             </dd>
           </div>
           <div>
@@ -72,7 +91,7 @@ export default function MobilePage() {
           <div>
             <dt>AM/PM</dt>
             <dd>
-              In 12-hour mode, tap AM or PM buttons to toggle time of day
+              In 12-hour mode, tap AM or PM
             </dd>
           </div>
         </dl>
@@ -214,7 +233,7 @@ picker.on('switch:view', ({ view }) => {
 
       <Section title="React Native / Ionic">
         <p>
-          While primarily designed for web, you can use Timepicker-UI in hybrid
+          Timepicker-UI is built for the web, and you can also use it in hybrid
           apps:
         </p>
         <h3>React Native WebView</h3>
@@ -279,6 +298,8 @@ export class TimePickerComponent implements AfterViewInit, OnDestroy {
           </dd>
         </div>
       </dl>
+
+      <Faq questions={faqQuestions} />
     </div>
   );
 }

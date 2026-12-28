@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { CodeBlock } from "@/components/code-block";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
+import { Faq } from "@/components/faq";
 import styles from "./page.module.css";
 
 export const metadata = buildMetadata({
@@ -10,6 +12,24 @@ export const metadata = buildMetadata({
     "Accessibility in timepicker-ui - full keyboard navigation, ARIA roles, focus trap and screen-reader support. Zero-dependency, framework-agnostic and SSR-safe.",
   path: "/docs/advanced/accessibility",
 });
+
+const faqQuestions = [
+  {
+    question: "Is timepicker-ui accessible?",
+    answer:
+      "Yes. The modal uses a dialog role with aria-modal and controls expose ARIA roles and labels. Disabled wheel items get aria-disabled, and so do the OK and Clear buttons when they can't be used. On the clock face, disabled numbers are dimmed and skipped by the keyboard. Time changes are announced through an aria-live region.",
+  },
+  {
+    question: "How do I operate the time picker with a keyboard?",
+    answer:
+      "Open with Enter or Space and move with Tab. The arrow keys change the focused hour, minute or second field, or the clock face, one step at a time. Home and End jump to the first or last value, and PageUp and PageDown take bigger steps. AM and PM are a radio group: Tab reaches the checked one and the arrow keys switch between them. Esc closes the picker unless it is inline.",
+  },
+  {
+    question: "Does timepicker-ui work with screen readers?",
+    answer:
+      "Yes. It is built for screen readers such as NVDA, JAWS and VoiceOver, announces hour, minute and AM/PM changes through a polite live region, and lets you rename every control with the labels option.",
+  },
+];
 
 export default function AccessibilityPage() {
   return (
@@ -21,8 +41,8 @@ export default function AccessibilityPage() {
 
       <Section title="ARIA Support">
         <p>
-          Timepicker-UI includes ARIA roles, live-region announcements and focus
-          management for screen reader compatibility:
+          Timepicker-UI sets ARIA roles, announces changes through a live region
+          and manages focus:
         </p>
         <ul>
           <li>
@@ -149,8 +169,7 @@ export default function AccessibilityPage() {
 
       <Section title="Keyboard Navigation">
         <p>
-          Complete keyboard support for users who cannot or prefer not to use a
-          mouse:
+          You can use the whole picker without a mouse.
         </p>
         <h3>Keyboard Shortcuts</h3>
         <dl className={styles.keys}>
@@ -171,8 +190,8 @@ export default function AccessibilityPage() {
               <kbd>Tab</kbd>
             </dt>
             <dd>
-              Move between controls: hour, minute, second (when shown), AM,
-              PM, clock face, then the footer buttons
+              Move between controls: hour, minute, second (when shown), the
+              AM / PM group, clock face, then the footer buttons
             </dd>
           </div>
           <div>
@@ -241,7 +260,7 @@ export default function AccessibilityPage() {
             <dt>
               <kbd>Enter</kbd> <kbd>Space</kbd>
             </dt>
-            <dd>Select AM or PM (Tab to the button first)</dd>
+            <dd>Select the focused AM or PM option</dd>
           </div>
           <div>
             <dt>
@@ -291,8 +310,8 @@ export default function AccessibilityPage() {
         <ol>
           <li>
             Tab through: Hour input, then Minute input, then Second input
-            (when shown), then AM, then PM, then Clock face, then Cancel,
-            then OK
+            (when shown), then the AM / PM group, then Clock face, then
+            Cancel, then OK
           </li>
           <li>
             On the clock face, press Enter or Space to go to the next face
@@ -327,14 +346,14 @@ picker.create();
 // - Clock face: Up/Right and Down/Left step the active face the same way
 // - Disabled times are automatically skipped
 
-// AM and PM are buttons: Tab to one and press Enter or Space`}
+// AM and PM are a radio group: Tab to the checked one, then use the arrow keys`}
           language="typescript"
         />
       </Section>
 
       <Section title="Screen Reader Support">
         <p>
-          Optimized for screen readers like NVDA, JAWS, and VoiceOver:
+          Built for screen readers such as NVDA, JAWS and VoiceOver:
         </p>
         <h3>ARIA Labels</h3>
         <CodeBlock
@@ -459,7 +478,7 @@ picker.create();
 
       <Section title="Focus Management">
         <p>
-          Proper focus handling for keyboard and screen reader users:
+          Where focus goes when the picker opens and closes, and how it looks:
         </p>
         <h3>Focus Trapping</h3>
         <CodeBlock
@@ -578,7 +597,7 @@ const rangesPicker = new TimepickerUI(input, {
 
       <Section title="Color Contrast">
         <p>
-          Ensure WCAG AA compliance with proper color contrast:
+          Check your colors against the WCAG contrast ratios:
         </p>
         <h3>Contrast Requirements</h3>
         <dl>
@@ -595,6 +614,12 @@ const rangesPicker = new TimepickerUI(input, {
             <dd>18px or 14px bold requires 3:1 contrast</dd>
           </div>
         </dl>
+        <p>
+          One known exception in the built-in themes: in <code>crane</code> and{" "}
+          <code>crane-straight</code>, the selected clock tip and the selected
+          AM/PM fill are below the 3:1 non-text contrast of WCAG 1.4.11.{" "}
+          <Link href="/docs/features/themes">Themes</Link> has the details.
+        </p>
 
         <h3>High Contrast Theme</h3>
         <CodeBlock
@@ -670,7 +695,8 @@ picker.create();`}
 
       <Section title="Testing Accessibility">
         <p>
-          Tools and techniques for testing accessibility:
+          Automated checks with axe and Testing Library, then a manual
+          checklist:
         </p>
         <h3>Automated Testing</h3>
         <CodeBlock
@@ -745,7 +771,7 @@ test('can navigate with keyboard', async () => {
         <div>
           <dt>Accessibility Resources</dt>
           <dd>
-            Learn more about web accessibility standards and best practices:
+            Web accessibility standards and tools:
           </dd>
           <dd>
             <ul>
@@ -780,6 +806,8 @@ test('can navigate with keyboard', async () => {
           </dd>
         </div>
       </dl>
+
+      <Faq questions={faqQuestions} />
     </div>
   );
 }

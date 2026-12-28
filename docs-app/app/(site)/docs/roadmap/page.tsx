@@ -592,13 +592,13 @@ export default function RoadmapPage() {
           </div>
           <div>
             <dt>Minor releases</dt>
-            <dd>4.5.0</dd>
+            <dd>4.x.0</dd>
             <dd>
               New features without breaking changes. The{" "}
               <Link href="/docs/changelog">
                 changelog
               </Link>{" "}
-              lists the changes in 4.5.0.
+              lists each release.
             </dd>
           </div>
           <div>
