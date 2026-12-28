@@ -119,7 +119,7 @@ picker.create();`,
         },
       },
     ],
-    why: "Each picker sets up its plugins in its constructor, so a plugin registered after `new TimepickerUI(...)` does not work in that picker. Without its plugin, the picker leaves out the range and timezone controls and shows the clock instead of the wheel. With `range.enabled` set, OK then does not close the picker.",
+    why: "Without its plugin, the picker leaves out the range and timezone controls and shows the clock instead of the wheel. With `range.enabled` set, OK then does not close the picker. A plugin registered after `new TimepickerUI(...)` takes effect the next time the picker opens. In versions before 4.8.1 it does not work in that picker, and the wheel can show with columns that do not respond.",
   },
   {
     group: "Styling",
