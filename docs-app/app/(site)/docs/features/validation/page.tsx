@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/code-block";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
+import { Faq } from "@/components/faq";
 import Link from "next/link";
 
 export const metadata = buildMetadata({
@@ -11,12 +12,30 @@ export const metadata = buildMetadata({
   path: "/docs/features/validation",
 });
 
+const faqQuestions = [
+  {
+    question: "How does timepicker-ui validate time input?",
+    answer:
+      "It checks the value against the selected 12-hour (hh:mm AM/PM) or 24-hour (HH:mm) format and keeps hours and minutes in range. Times blocked by clock.disabledTime or clock.isTimeDisabled cannot be picked.",
+  },
+  {
+    question: "How do I react to a confirmed time?",
+    answer:
+      "Use callbacks.onConfirm or picker.on('confirm', handler). Both receive hour and minutes, and type (AM or PM) in 12-hour mode.",
+  },
+  {
+    question: "Can I add my own validation rules?",
+    answer:
+      "Yes. Pass clock.isTimeDisabled, a function that returns true for times that cannot be picked, for example ({ hour }) => hour < 9 || hour >= 17. Repeat the check on your server.",
+  },
+];
+
 export default function ValidationPage() {
   return (
     <div>
       <PageHeader
         title="Validation"
-        description="Built-in validation with custom rules and error handling"
+        description="What the picker checks, how it reports errors and how to add your own rules"
       />
 
       <Section title="Built-in Validation">
@@ -557,6 +576,8 @@ picker.create();`}
           </dd>
         </div>
       </dl>
+
+      <Faq questions={faqQuestions} />
     </div>
   );
 }

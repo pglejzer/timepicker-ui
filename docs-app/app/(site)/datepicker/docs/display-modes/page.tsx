@@ -129,7 +129,7 @@ export default function DisplayModesPage() {
     <div>
       <PageHeader
         title="Date Picker Display Modes"
-        description="@pglejzer/datepicker-ui, the companion of timepicker-ui, opens as a docked popover, a modal dialog or an inline calendar. ui.displayMode picks the surface."
+        description="@pglejzer/datepicker-ui opens as a docked popover, a modal dialog or an inline calendar. ui.displayMode picks the surface."
       />
 
       <Section title="Display modes">

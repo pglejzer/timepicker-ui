@@ -87,7 +87,12 @@ interface MinuteSelectData {
   minutes: string;
 }
 
-// onSelectAM, onSelectPM
+// onSelectPeriod
+interface PeriodSelectData {
+  type: 'AM' | 'PM';
+}
+
+// onSelectAM, onSelectPM (deprecated, use onSelectPeriod)
 // No parameters - just fires when clicked`}
           language="typescript"
         />

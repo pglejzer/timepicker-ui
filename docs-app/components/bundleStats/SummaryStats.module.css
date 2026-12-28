@@ -1,26 +1,32 @@
+/* The 1px gap over a --hair ground draws only the lines between the figures. */
 .stats {
-  border-top: 1px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--hair);
 }
 
 .stat {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-1) var(--space-4);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  background: var(--paper);
 }
 
 .label {
-  font-weight: 700;
+  font-size: var(--text-body);
+  font-weight: 500;
 }
 
 .value {
-  font-family: var(--font-mono);
-  text-align: right;
+  order: -1;
+  font-size: var(--text-h1);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-heading);
 }
 
 .note {
-  grid-column: 1 / -1;
   color: var(--ink-2);
   font-size: var(--text-small);
 }
@@ -33,17 +39,12 @@
 .criteria {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--hair);
   list-style: none;
 }
 
-@media (min-width: 40rem) {
-  .stat {
-    grid-template-columns: 14rem 8rem minmax(0, 1fr);
-    align-items: baseline;
-  }
-
-  .note {
-    grid-column: auto;
+@media (min-width: 60rem) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

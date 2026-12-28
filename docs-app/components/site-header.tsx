@@ -28,7 +28,7 @@ export function SiteHeader() {
     <header className={styles.header}>
       <div className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="timepicker-ui home">
-          <Logo size={22} />
+          <Logo size={20} />
           <span>timepicker-ui</span>
         </Link>
 
@@ -69,7 +69,7 @@ export function SiteHeader() {
           </a>
           <button
             type="button"
-            className={`${styles.iconButton} ${styles.themeButton}`}
+            className={styles.iconButton}
             onClick={toggleDarkMode}
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
           >

@@ -32,7 +32,7 @@ export default function AllEventsPage() {
           All events are logged below in real-time:
         </p>
         <h3>All Callbacks</h3>
-        <p>Every interaction triggers a callback</p>
+        <p>Each callback adds a line to the log</p>
         <Figure
           code={`import { Timepicker } from "timepicker-ui-react";
 
@@ -136,12 +136,18 @@ function App() {
               description: "Minute selected on clock",
             },
             {
+              event: "onSelectPeriod",
+              description: "AM or PM selected, passed as data.type (12h mode)",
+            },
+            {
               event: "onSelectAM",
-              description: "AM button clicked (12h mode)",
+              description:
+                "AM selected (12h mode). Deprecated, use onSelectPeriod.",
             },
             {
               event: "onSelectPM",
-              description: "PM button clicked (12h mode)",
+              description:
+                "PM selected (12h mode). Deprecated, use onSelectPeriod.",
             },
           ]}
           rowKey="event"

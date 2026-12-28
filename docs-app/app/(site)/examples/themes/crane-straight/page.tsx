@@ -14,7 +14,7 @@ export default function CraneStraightPage() {
 
       <Section title="Crane Straight Theme">
         <p>
-          Modern theme with sharp, straight edges:
+          The Crane colors with square corners:
         </p>
         <TimepickerExample
           themeControl

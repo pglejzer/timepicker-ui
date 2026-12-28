@@ -1,8 +1,11 @@
 .shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  max-width: calc(var(--sidebar-w) + var(--article-max) + var(--toc-w) + 2 * var(--space-7));
-  margin: 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
 .sidebar,
@@ -12,13 +15,11 @@
 
 .main {
   min-width: 0;
-  padding: 0 var(--gutter) var(--space-8);
+  padding-bottom: var(--space-8);
 }
 
 .article {
-  max-width: var(--article-max);
   padding-top: var(--space-5);
-  counter-reset: figure;
 }
 
 @media (min-width: 60rem) {
@@ -36,11 +37,13 @@
     top: var(--header-h);
     max-height: calc(100dvh - var(--header-h));
     overflow-y: auto;
-    padding: var(--space-5) var(--space-4) var(--space-7) var(--gutter);
+    /* The pull and padding give focus rings room inside the scroll box without moving the rows. */
+    margin-left: calc(var(--space-1) * -1);
+    padding: var(--space-5) var(--space-4) var(--space-7) var(--space-1);
   }
 
   .main {
-    padding: 0 var(--space-7) var(--space-8);
+    padding-left: var(--space-7);
   }
 
   .article {
@@ -51,6 +54,10 @@
 @media (min-width: 80rem) {
   .shell {
     grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
+  }
+
+  .main {
+    padding-right: var(--space-7);
   }
 
   .toc {
@@ -69,16 +76,12 @@
 
   .article :where(h2):not(figure *) {
     margin: var(--space-8) 0 var(--space-3);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--ink);
     font-size: var(--text-h2);
   }
 
   .article :where(header + h2):not(figure *),
   .article > :where(:first-child) > :where(h2:first-child):not(figure *) {
     margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
   }
 
   .article :where(h3):not(figure *) {
@@ -104,7 +107,7 @@
   }
 
   .article :where(li):not(figure *)::marker {
-    color: var(--ink-3);
+    color: var(--ink-2);
   }
 
   .article :where(dl):not(figure *) {
@@ -121,7 +124,7 @@
   }
 
   .article :where(dt):not(figure *) {
-    font-weight: 700;
+    font-weight: 500;
   }
 
   .article :where(dd):not(figure *) {
@@ -160,7 +163,8 @@
 
   .article :where(:not(pre) > code):not(figure *) {
     padding: 0.1em 0.35em;
-    background: var(--code);
+    border-radius: var(--radius-1);
+    background: var(--raised);
     font-size: 0.88em;
   }
 
@@ -174,9 +178,5 @@
     margin: var(--space-7) 0;
     border: 0;
     border-top: 1px solid var(--hair);
-  }
-
-  .article :where(strong):not(figure *) {
-    font-weight: 700;
   }
 }

@@ -1,0 +1,124 @@
+.halves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.places {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.places li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--hair);
+  font-variant-numeric: tabular-nums;
+}
+
+.places a,
+.datesLink {
+  padding-block: var(--space-1);
+}
+
+.places span {
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--hair);
+}
+
+.datesTitle {
+  font-size: var(--text-h3);
+  font-weight: 500;
+}
+
+.datesTitle span {
+  white-space: nowrap;
+}
+
+.datesText {
+  max-width: 448px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.datesText code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-1);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+  padding: var(--space-5);
+  border-radius: var(--radius-3);
+  background: var(--scene);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+@media (min-width: 769px) {
+  .halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dates {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .datesTitle {
+    grid-column: span 4;
+  }
+
+  .datesText {
+    grid-column: span 5;
+  }
+
+  .datesLink {
+    grid-column: span 3;
+    justify-self: end;
+  }
+
+  .closing {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-8);
+  }
+}

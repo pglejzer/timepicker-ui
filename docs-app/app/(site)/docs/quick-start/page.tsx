@@ -2,27 +2,46 @@ import { CodeBlock } from "@/components/code-block";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
+import { Faq } from "@/components/faq";
 import { Callout } from "@/components/callout";
 import Link from "next/link";
 
 export const metadata = buildMetadata({
   title: "Quick Start",
   description:
-    "Quick start guide for timepicker-ui - render your first analog clock time picker in minutes. Zero-dependency, framework-agnostic, SSR-safe and fully typed.",
+    "Quick start guide for timepicker-ui - render your first analog clock time picker. Zero-dependency, framework-agnostic, SSR-safe and fully typed.",
   path: "/docs/quick-start",
 });
+
+const faqQuestions = [
+  {
+    question: "How do I create a time picker?",
+    answer:
+      "Add an input element, import timepicker-ui/main.css, then call new TimepickerUI(input) and picker.create(). That gives you a clock time picker with the default options.",
+  },
+  {
+    question: "How do I configure the picker?",
+    answer:
+      "Pass a grouped options object, for example { ui: { theme: 'dark' }, clock: { type: '24h' } }. Options are grouped under ui, clock, labels, behavior, callbacks, range, timezone, wheel and clearBehavior.",
+  },
+  {
+    question: "How do I use timepicker-ui in React, Vue or Angular?",
+    answer:
+      "Create the instance in an effect or lifecycle hook such as useEffect, onMounted or ngAfterViewInit after the input mounts, and call picker.destroy() on cleanup to avoid memory leaks.",
+  },
+];
 
 export default function QuickStartPage() {
   return (
     <div>
       <PageHeader
         title="Quick Start"
-        description="Get up and running with Timepicker-UI in minutes"
+        description="Your first picker, a few options and framework setup"
       />
 
       <Section title="Basic Usage">
         <p>
-          Create a simple time picker with default settings:
+          A picker with the default settings:
         </p>
 
         <h3>HTML</h3>
@@ -48,7 +67,7 @@ picker.create();`}
 
       <Section title="With Options">
         <p>
-          Customize the picker with options (v4.0.0 grouped structure):
+          Options are grouped, as they have been since v4.0.0:
         </p>
         <CodeBlock
           code={`const picker = new TimepickerUI(input, {
@@ -201,12 +220,12 @@ export class TimepickerComponent implements AfterViewInit, OnDestroy {
         </p>
       </Section>
 
-      <Callout title="Pro tip" tone="tip">
+      <Callout title="Cleanup" tone="tip">
         Always call <code>destroy()</code>{" "}
-        when unmounting to prevent memory leaks. In React, use{" "}
-        <code>useMemo</code>{" "}
-        for options objects to avoid re-initialization on every render.
+        when unmounting to prevent memory leaks.
       </Callout>
+
+      <Faq questions={faqQuestions} />
     </div>
   );
 }

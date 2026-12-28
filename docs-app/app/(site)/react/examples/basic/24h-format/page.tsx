@@ -51,7 +51,9 @@ function App() {
           Automatically switch to minutes after selecting hour:
         </p>
         <h3>Auto-Switch to Minutes</h3>
-        <p>Improves user experience</p>
+        <p>
+          24h clock with <code>clock.autoSwitchToMinutes</code>
+        </p>
         <Figure
           code={`import { Timepicker } from "timepicker-ui-react";
 

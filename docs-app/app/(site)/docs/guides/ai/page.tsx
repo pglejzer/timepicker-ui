@@ -95,7 +95,7 @@ const INSTALL_TABS: TabItem[] = [
     content: (
       <div className={styles.client}>
         <p>
-          Settings → Developer → Edit Config opens{" "}
+          In Settings, choose Developer, then Edit Config. It opens{" "}
           <code>claude_desktop_config.json</code>, which is in{" "}
           <code>~/Library/Application Support/Claude/</code> on macOS and{" "}
           <code>{"%APPDATA%\\Claude\\"}</code> on Windows. Add the server under{" "}

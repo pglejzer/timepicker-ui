@@ -37,8 +37,7 @@ export default function StartViewExamplePage() {
         title="Start View"
         description={
           <>
-            Open the picker on the year list, which suits a birthday field. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Open a <code>@pglejzer/datepicker-ui</code> picker on the year list, which suits a birthday field.
           </>
         }
       />

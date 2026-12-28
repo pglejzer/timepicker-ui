@@ -38,8 +38,7 @@ export default function SeveralMonthsExamplePage() {
         title="Several Months"
         description={
           <>
-            Show more than one month side by side. This page documents <code>@pglejzer/datepicker-ui</code>, the
-            companion of timepicker-ui.
+            Show more than one month side by side with <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

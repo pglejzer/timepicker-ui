@@ -83,7 +83,7 @@ export default function DatepickerGettingStartedExamplePage() {
     <div>
       <PageHeader
         title="Getting Started"
-        description="Small date picker examples built with @pglejzer/datepicker-ui, the companion of timepicker-ui."
+        description="Small date picker examples built with @pglejzer/datepicker-ui."
       />
 
       <Section title="Default picker">

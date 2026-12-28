@@ -33,6 +33,8 @@ const releasePointer = (element: HTMLElement, pointerId: number): void => {
   }
 };
 
+const supportsScrollEnd = (element: HTMLElement): boolean => 'onscrollend' in element;
+
 export class WheelDragHandler {
   private readonly renderer: WheelRenderer;
   private readonly columnStates: Map<WheelColumnType, ColumnDragState> = new Map();
@@ -71,6 +73,7 @@ export class WheelDragHandler {
       if (!col) return;
 
       const state = new ColumnDragState(col, type);
+      state.trackItems(this.renderer.getItems(type));
       this.columnStates.set(type, state);
 
       const pointerOptions = { signal: state.signal };
@@ -84,6 +87,7 @@ export class WheelDragHandler {
       col.addEventListener(
         'pointerdown',
         (e: PointerEvent): void => {
+          state.registerPointerDown();
           this.handlePointerDown(type, e);
         },
         pointerOptions,
@@ -100,6 +104,7 @@ export class WheelDragHandler {
       col.addEventListener(
         'pointerup',
         (e: PointerEvent): void => {
+          state.registerPointerUp();
           this.handlePointerUp(type, e);
         },
         pointerOptions,
@@ -115,6 +120,8 @@ export class WheelDragHandler {
         },
         { passive: false, signal: state.signal },
       );
+
+      this.attachNativeFallback(state);
     });
   }
 
@@ -127,6 +134,9 @@ export class WheelDragHandler {
     const state = this.columnStates.get(columnType);
     if (state) {
       state.stopMomentum();
+      state.trackItems(this.renderer.getItems(columnType));
+      state.writeScrollTop(offset);
+      return;
     }
 
     const col = this.renderer.getColumnElement(columnType);
@@ -163,8 +173,75 @@ export class WheelDragHandler {
     this.columnStates.clear();
   }
 
+  private attachNativeFallback(state: ColumnDragState): void {
+    const { element, signal } = state;
+
+    element.addEventListener('touchstart', (): void => state.registerTouchStart(), { passive: true, signal });
+
+    element.addEventListener(
+      'touchmove',
+      (e: TouchEvent): void => {
+        if (!state.isTouchGuarded) {
+          e.stopPropagation();
+          return;
+        }
+        if (e.cancelable) e.preventDefault();
+      },
+      { passive: false, signal },
+    );
+
+    element.addEventListener('scroll', (): void => this.handleScroll(state), { signal });
+    element.addEventListener('scrollend', (): void => this.settleNativeScroll(state), { signal });
+    element.addEventListener('click', (e: MouseEvent): void => this.handleClick(state, e), { signal });
+  }
+
+  private handleScroll(state: ColumnDragState): void {
+    const { columnType } = state;
+    if (this.renderer.getItemHeight() <= 0) return;
+    if (!state.detectNativeScroll(this.renderer.getItems(columnType))) return;
+
+    const isGestureStart = !state.isNativeScrolling;
+    state.startNativeScroll();
+    this.scheduleVisualUpdate(columnType);
+
+    if (!supportsScrollEnd(state.element)) {
+      state.scheduleSettle((): void => this.settleNativeScroll(state));
+    }
+
+    if (isGestureStart) {
+      this.onScrollStart?.(columnType);
+    }
+  }
+
+  private settleNativeScroll(state: ColumnDragState): void {
+    if (!state.isNativeScrolling || !state.element.isConnected) return;
+
+    state.endNativeScroll();
+    this.snapColumn(state.columnType);
+  }
+
+  private handleClick(state: ColumnDragState, e: MouseEvent): void {
+    if (state.consumePress()) return;
+
+    const { columnType, element, isNativeScrolling } = state;
+    const itemHeight = this.renderer.getItemHeight();
+    const items = this.renderer.getItems(columnType);
+    if (itemHeight <= 0 || !items) return;
+
+    const index = Array.from(items).findIndex((item) => item === e.target);
+    if (index < 0 || items[index].classList.contains('is-disabled')) return;
+    if (index === Math.round(element.scrollTop / itemHeight)) return;
+
+    this.animateAndSnap(state, index * itemHeight);
+
+    if (!isNativeScrolling) {
+      this.onScrollStart?.(columnType);
+    }
+  }
+
   private handlePointerDown(columnType: WheelColumnType, e: PointerEvent): void {
-    if (e.isPrimary === false || e.button !== 0) return;
+    if (e.button !== 0) return;
+    if (e.isPrimary === false && this.activeDragColumn !== null) return;
 
     const state = this.columnStates.get(columnType);
     if (!state) return;
@@ -206,7 +283,7 @@ export class WheelDragHandler {
     const maxOffset = this.getMaxOffset(state.columnType);
     const newOffset = clampValue(state.element.scrollTop + delta, 0, maxOffset);
 
-    state.element.scrollTop = newOffset;
+    state.writeScrollTop(newOffset);
     state.updateLastY(e.clientY);
 
     this.scheduleVisualUpdate(state.columnType);
@@ -262,12 +339,7 @@ export class WheelDragHandler {
       const nextIndex = currentIndex + direction;
       const targetOffset = clampValue(nextIndex * itemHeight, 0, maxOffset);
 
-      state.animateToOffset(targetOffset, (): void => {
-        this.emitVisualUpdate(columnType);
-        if (this.onSnap) {
-          this.onSnap(columnType);
-        }
-      });
+      this.animateAndSnap(state, targetOffset);
 
       this.scheduleVisualUpdate(columnType);
     }
@@ -288,7 +360,7 @@ export class WheelDragHandler {
       const currentTop = state.element.scrollTop;
       const newOffset = clampValue(currentTop + displacement, 0, maxOffset);
 
-      state.element.scrollTop = newOffset;
+      state.writeScrollTop(newOffset);
       this.emitVisualUpdate(state.columnType);
 
       if (Math.abs(velocity) < MOMENTUM_MIN_VELOCITY || newOffset <= 0 || newOffset >= maxOffset) {
@@ -314,10 +386,14 @@ export class WheelDragHandler {
     const snappedIndex = Math.round(state.element.scrollTop / itemHeight);
     const snappedOffset = clampValue(snappedIndex * itemHeight, 0, maxOffset);
 
-    state.animateToOffset(snappedOffset, (): void => {
-      this.emitVisualUpdate(columnType);
+    this.animateAndSnap(state, snappedOffset);
+  }
+
+  private animateAndSnap(state: ColumnDragState, offset: number): void {
+    state.animateToOffset(offset, (): void => {
+      this.emitVisualUpdate(state.columnType);
       if (this.onSnap) {
-        this.onSnap(columnType);
+        this.onSnap(state.columnType);
       }
     });
   }

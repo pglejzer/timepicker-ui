@@ -1,0 +1,136 @@
+.head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.cards,
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.card {
+  min-width: 0;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-3);
+}
+
+.range {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.about,
+.small {
+  padding: var(--space-5);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.name {
+  font-size: var(--text-h3);
+  font-weight: 500;
+}
+
+.size {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  margin-top: var(--space-3);
+  text-wrap: pretty;
+}
+
+.import {
+  margin-top: var(--space-4);
+}
+
+.import code {
+  padding: 0;
+  background: none;
+  font-size: var(--text-small);
+}
+
+.import span {
+  white-space: nowrap;
+}
+
+.more {
+  margin-top: var(--space-4);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: safe center;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  overflow-x: auto;
+  background: var(--scene);
+}
+
+.caption {
+  align-self: stretch;
+  padding-inline: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about {
+    padding: var(--space-6);
+  }
+
+  /* Beside the picker: what is left of the stage at its left. */
+  .caption {
+    position: absolute;
+    top: var(--space-4);
+    left: 0;
+    max-width: calc(50% - 164px - var(--space-4));
+    padding-inline: var(--space-6) 0;
+  }
+}
+
+@media (min-width: 70rem) {
+  .cards {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  /* Text beside the picker, so the two small cards stay close to the height of their text. */
+  .range {
+    flex-direction: row;
+    grid-column: span 8;
+  }
+
+  .range .about {
+    flex: 1;
+  }
+
+  .range .stage {
+    flex: 0 0 400px;
+  }
+
+  .caption {
+    position: static;
+    max-width: none;
+  }
+
+  .side {
+    grid-column: span 4;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+}

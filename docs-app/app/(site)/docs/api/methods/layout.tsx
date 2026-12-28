@@ -11,7 +11,7 @@ export default function Layout({
       <JsonLdTechArticle
         pathname="/docs/api/methods"
         headline="Methods"
-        description="Methods reference for timepicker-ui - create, open, close, getValue, setValue, update, destroy and static helpers for the zero-dependency, SSR-safe time picker."
+        description="Methods reference for timepicker-ui - create, open, close, getValue, setValue, setOptions, destroy and static helpers for the zero-dependency, SSR-safe time picker."
       />
       {children}
     </>

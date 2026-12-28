@@ -240,8 +240,8 @@ export default function DatepickerCssClassesPage() {
         title="CSS Classes"
         description={
           <>
-            The <code>dp-ui</code> classes <code>@pglejzer/datepicker-ui</code> renders, the companion of
-            timepicker-ui, and the attributes it sets.
+            The <code>dp-ui</code> classes <code>@pglejzer/datepicker-ui</code> renders and the attributes
+            it sets.
           </>
         }
       />

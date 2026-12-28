@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/code-block";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
+import { Faq } from "@/components/faq";
 import { ApiTable } from "@/components/api-table";
 import Link from "next/link";
 
@@ -11,6 +12,29 @@ export const metadata = buildMetadata({
     "Tree-shakeable plugins for timepicker-ui - range (time range picker), timezone selector and scroll wheel mode. Zero-dependency, framework-agnostic and SSR-safe.",
   path: "/docs/features/plugins",
 });
+
+const faqQuestions = [
+  {
+    question: "How do plugins work in timepicker-ui?",
+    answer:
+      "Plugins are optional, tree-shakeable features. Import the ones you need, register them once with PluginRegistry.register(), then turn them on through options. Unused plugins stay out of your bundle.",
+  },
+  {
+    question: "How do I add a time range picker?",
+    answer:
+      "Import RangePlugin from timepicker-ui/plugins/range, register it, then set range: { enabled: true } with optional minDuration and maxDuration for from-to selection.",
+  },
+  {
+    question: "How do I add a timezone selector?",
+    answer:
+      "Import TimezonePlugin from timepicker-ui/plugins/timezone, register it, then set timezone: { enabled: true } with an optional default and list. The selector is display-only and does not convert times.",
+  },
+  {
+    question: "How do I use the scroll wheel picker?",
+    answer:
+      "Import WheelPlugin from timepicker-ui/plugins/wheel, register it, then set ui.mode to 'wheel' for the full spinner or 'compact-wheel' for a headerless picker. Compact-wheel opens as a popover when wheel.placement is set, otherwise as a modal.",
+  },
+];
 
 const wheelRangeEvents = [
   {
@@ -238,10 +262,10 @@ export default function PluginsPage() {
 
       <Section title="Overview">
         <p>
-          Plugins are optional features that can be imported and registered
-          separately. Register plugins once at app startup via PluginRegistry,
-          then use features via options. If you don&apos;t need a feature,
-          don&apos;t import it - your bundle stays small.
+          Plugins are optional features you import and register separately.
+          Register them once at app startup with PluginRegistry, then turn
+          features on through options. A plugin you don&apos;t import stays out
+          of your bundle.
         </p>
         <ul>
           <li>Tree-shaking friendly - unused plugins are excluded</li>
@@ -253,8 +277,8 @@ export default function PluginsPage() {
 
       <Section title="Range Plugin">
         <p>
-          Enables time range selection with &quot;from&quot; and &quot;to&quot;
-          segments. Includes automatic validation and disabled time blocking.
+          Adds range selection with From and To tabs. It checks the duration
+          limits and, by default, disables times before From in To.
           It works in every <code>ui.mode</code>: <code>clock</code>,{" "}
           <code>wheel</code> and <code>compact-wheel</code>. The wheel modes
           need <code>WheelPlugin</code> registered too.
@@ -529,8 +553,8 @@ picker.create();`}
 
       <Section title="Timezone Plugin">
         <p>
-          Adds a timezone selector dropdown to the timepicker. Display-only -
-          does not convert times automatically.
+          Adds a timezone selector dropdown to the timepicker. It is
+          display-only and does not convert times.
         </p>
         <CodeBlock
           language="javascript"
@@ -642,8 +666,8 @@ picker.on('error', (data) => {
 
       <Section title="Wheel Plugin">
         <p>
-          Replaces the analog clock face with a touch-friendly scroll-spinner.
-          Two modes available: <code>wheel</code> (with
+          Replaces the analog clock face with a scroll wheel. It has two
+          modes: <code>wheel</code> (with
           header) and <code>compact-wheel</code>{" "}
           (headerless: a popover when <code>wheel.placement</code> is set,
           otherwise a modal). Supports all themes, 12h/24h, disabled time,
@@ -690,8 +714,9 @@ popoverPicker.create();`}
             <code>&apos;compact-wheel&apos;</code>.
           </li>
           <li>
-            A plugin registered after a picker was created is not available to
-            that picker. Create the picker again.
+            A plugin registered after a picker was created takes effect the next
+            time that picker opens. In versions before 4.8.1, create the picker
+            again.
           </li>
           <li>
             Turning a feature on without its plugin registered emits{" "}
@@ -713,8 +738,8 @@ popoverPicker.create();`}
         </p>
         <CodeBlock
           language="html"
-          code={`<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/plugins/range.umd.js"></script>
+          code={`<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.1/dist/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.1/dist/plugins/range.umd.js"></script>
 <script>
   TimepickerUI.PluginRegistry.register(TimepickerUIRange.RangePlugin);
   const picker = new TimepickerUI('#timepicker', { range: { enabled: true } });
@@ -755,6 +780,8 @@ const wheelPicker = new TimepickerUI(input2, {
 wheelPicker.create();`}
         />
       </Section>
+
+      <Faq questions={faqQuestions} />
     </div>
   );
 }

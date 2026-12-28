@@ -21,9 +21,9 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--ink-2);
   color: var(--paper);
-  font: 700 12px/22px var(--font-mono);
+  font: 600 12px/22px var(--font-mono);
   text-align: center;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -44,21 +44,23 @@
   padding: var(--space-3) 0;
   border-bottom: 1px solid var(--hair);
   color: var(--ink-2);
-  font-size: var(--text-meta);
+  font-size: var(--text-body);
 }
 
 .number {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--ink-2);
   color: var(--paper);
-  font: 700 12px/22px var(--font-mono);
+  font: 600 12px/22px var(--font-mono);
   text-align: center;
 }
 
 .noteText code {
   display: block;
+  padding: 0;
+  background: none;
   color: var(--ink);
   font-weight: 500;
 }
@@ -75,12 +77,12 @@
 
 .lines polyline {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--ink-2);
   stroke-width: 1;
 }
 
 .lines circle {
-  fill: var(--ink);
+  fill: var(--ink-2);
 }
 
 .stage[data-wide] {

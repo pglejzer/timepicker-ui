@@ -21,8 +21,8 @@ export default function DatepickerCssVariablesPage() {
         title="CSS Variables"
         description={
           <>
-            All {VARIABLE_COUNT} <code>--dp-ui-*</code> variables of <code>@pglejzer/datepicker-ui</code>, the
-            companion of timepicker-ui, with their default values.
+            All {VARIABLE_COUNT} <code>--dp-ui-*</code> variables of <code>@pglejzer/datepicker-ui</code>, with
+            their default values.
           </>
         }
       />

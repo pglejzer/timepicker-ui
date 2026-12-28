@@ -1,0 +1,50 @@
+.code {
+  position: relative;
+  border-radius: var(--radius-3);
+}
+
+.copy {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-2);
+  z-index: 1;
+}
+
+.file {
+  padding: var(--space-3) var(--space-4) 0;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+}
+
+.pane div {
+  background: none;
+}
+
+/* The whole code shows: CodeBlock's "Show all lines" folding does not apply here. */
+.pane div[data-collapsed] {
+  max-height: none;
+}
+
+.pane div:has(> [aria-expanded]) {
+  display: none;
+}
+
+.pane pre {
+  padding: var(--space-4);
+  font-size: var(--text-body);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pane:focus-visible {
+  outline-offset: -2px;
+}
+
+/* On a phone the first line starts under "Copy". */
+@media (max-width: 40rem) {
+  .copy + .pane pre {
+    padding-top: var(--space-7);
+  }
+}

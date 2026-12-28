@@ -14,7 +14,7 @@ export default function Material2Page() {
 
       <Section title="Material 2 Theme">
         <p>
-          Classic Material Design 2 theme preserving the traditional look:
+          A white background, purple accent and 4px corners, as in Material Design 2:
         </p>
         <TimepickerExample
           themeControl

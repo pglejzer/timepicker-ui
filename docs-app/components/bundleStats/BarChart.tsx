@@ -25,10 +25,7 @@ interface Palette {
   grid: string;
   core: string;
   full: string;
-  card: string;
-  border: string;
   text: string;
-  label: string;
   cursor: string;
 }
 
@@ -39,15 +36,12 @@ function cssVar(name: string): string {
 
 function readPalette(): Palette {
   return {
-    axis: cssVar("--ink-3"),
+    axis: cssVar("--ink-2"),
     grid: cssVar("--hair"),
     core: cssVar("--ink"),
-    full: cssVar("--ink-3"),
-    card: cssVar("--paper"),
-    border: cssVar("--ink"),
+    full: cssVar("--rim"),
     text: cssVar("--ink"),
-    label: cssVar("--ink"),
-    cursor: cssVar("--scene"),
+    cursor: cssVar("--raised"),
   };
 }
 
@@ -98,7 +92,7 @@ export function BarChart({ data }: { data: GroupedDatum[] }) {
             <XAxis
               type="number"
               stroke={p.axis}
-              tick={{ fill: p.axis, fontSize: 11, fontFamily: "var(--font-mono)" }}
+              tick={{ fill: p.axis, fontSize: 11 }}
               tickLine={{ stroke: p.grid }}
               axisLine={{ stroke: p.grid }}
               tickFormatter={(v: number) => formatBytes(v)}
@@ -108,22 +102,22 @@ export function BarChart({ data }: { data: GroupedDatum[] }) {
               dataKey="name"
               width={90}
               stroke={p.axis}
-              tick={{ fill: p.text, fontSize: 12, fontFamily: "var(--font-mono)" }}
+              tick={{ fill: p.text, fontSize: 12 }}
               tickLine={false}
               axisLine={{ stroke: p.grid }}
             />
             <Tooltip
               cursor={{ fill: p.cursor }}
               contentStyle={{
-                backgroundColor: p.card,
-                border: `1px solid ${p.border}`,
-                borderRadius: 0,
+                backgroundColor: "var(--pop)",
+                border: "none",
+                borderRadius: "var(--radius-2)",
+                boxShadow: "var(--shadow-pop)",
                 color: p.text,
-                fontFamily: "var(--font-mono)",
                 fontSize: "var(--text-small)",
                 fontVariantNumeric: "tabular-nums",
               }}
-              labelStyle={{ color: p.label, fontWeight: 700, marginBottom: 4 }}
+              labelStyle={{ color: p.text, fontWeight: 600, marginBottom: 4 }}
               itemStyle={{ fontVariantNumeric: "tabular-nums" }}
               formatter={(value, name) => [
                 formatBytes(typeof value === "number" ? value : 0),

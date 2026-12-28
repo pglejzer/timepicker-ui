@@ -301,6 +301,15 @@ export class Lifecycle {
     if (this.core.isDestroyed) return;
     if (!this.core.isModalRemove) return;
 
+    const listenerErrors: unknown[] = [];
+    const deferListenerError = (step: TypeFunction): void => {
+      try {
+        step();
+      } catch (error) {
+        listenerErrors.push(error);
+      }
+    };
+
     this.isRendering = true;
     this.clearUnmountTimeouts();
     this.detachOpenHandlers();
@@ -310,7 +319,7 @@ export class Lifecycle {
     this.disableOpenElements();
     this.prepareView(isRerender && this.core.isRerendering);
     this.setupModal();
-    this.setupValidation();
+    deferListenerError(() => this.setupValidation());
     this.applyExpandedState();
 
     this.managers.modal.setFlexEndToFooterIfNoKeyboardIcon();
@@ -320,10 +329,10 @@ export class Lifecycle {
       this.managers.animation.setAnimationToOpen(true);
     }
 
-    this.managers.config.getInputValueOnOpenAndSet(!isRerender);
+    deferListenerError(() => this.managers.config.getInputValueOnOpenAndSet(!isRerender));
 
     const wheelModeActive = isWheelMode(this.core.options) && PluginRegistry.has('wheel');
-    emitMissingPluginErrors(this.core, this.emitter);
+    deferListenerError(() => emitMissingPluginErrors(this.core, this.emitter));
     this.revealClockFace(wheelModeActive, isRerender);
     this.initClockOrWheel(wheelModeActive);
     this.initOptionalPlugins();
@@ -342,6 +351,8 @@ export class Lifecycle {
 
     this.isRendering = false;
     this.runPendingRerender(isRerender);
+
+    if (listenerErrors.length > 0) throw listenerErrors[0];
   }
 
   private runPendingRerender(isRerender: boolean): void {

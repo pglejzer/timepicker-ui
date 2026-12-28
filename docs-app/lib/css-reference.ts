@@ -56,12 +56,6 @@ export type CssReference = {
 
 export const cssReference = data as unknown as CssReference;
 
-const themeTokenMap = new Map((cssReference.themes ?? []).map((theme) => [theme.name, theme.tokens]));
-
-export function themeTokens(name: string): Record<string, string> {
-  return themeTokenMap.get(name) ?? {};
-}
-
 export function isColorValue(value: string | null): boolean {
   return value !== null && /^(#[0-9a-f]{3,8}|rgba?\(|hsla?\()/i.test(value);
 }

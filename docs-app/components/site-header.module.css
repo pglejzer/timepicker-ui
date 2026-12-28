@@ -3,16 +3,15 @@
   top: 0;
   z-index: 50;
   background: var(--paper);
-  border-bottom: 1px solid var(--ink);
-  transition: background-color var(--dur) var(--ease);
+  border-bottom: 1px solid var(--hair);
 }
 
 .bar {
+  composes: box from "./home/section.module.css";
   display: flex;
   align-items: center;
   gap: var(--space-4);
   height: var(--header-h);
-  padding: 0 var(--space-2) 0 var(--gutter);
 }
 
 .brand {
@@ -20,7 +19,7 @@
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -29,19 +28,25 @@
 }
 
 .navLink {
-  padding: var(--space-2) 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-1);
   color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: 500;
   text-decoration: none;
 }
 
 .navLink:hover {
+  background: var(--raised);
   color: var(--ink);
-  text-decoration: underline;
 }
 
 .navLink[aria-current="page"] {
   color: var(--ink);
-  text-decoration: underline;
+  text-decoration: underline var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.55em;
 }
@@ -49,19 +54,26 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   margin-left: auto;
 }
 
-.search {
+.search,
+.iconButton {
   display: inline-grid;
   place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-1);
   background: none;
   cursor: pointer;
+}
+
+.search:hover,
+.iconButton:hover {
+  background: var(--raised);
 }
 
 .searchLabel,
@@ -71,43 +83,33 @@
   display: none;
 }
 
-.iconButton {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
+.version,
+.textLink {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  text-decoration: none;
 }
 
-.themeButton {
-  display: none;
+.version {
+  font-family: var(--font-mono);
 }
 
+.version:hover,
+.textLink:hover {
+  color: var(--ink);
+}
+
+/* The mobile menu closes itself from 60rem, so the menu button goes there too. */
 @media (min-width: 60rem) {
-  .bar {
-    gap: var(--space-6);
-    padding: 0 var(--gutter);
-  }
-
   .nav {
     display: flex;
-    gap: var(--space-4);
+    gap: 2px;
     white-space: nowrap;
   }
 
-  .actions {
-    gap: var(--space-4);
-  }
-
   .textLink {
-    display: inline;
-  }
-
-  .themeButton {
-    display: inline-grid;
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
   }
 
   .menuButton {
@@ -115,54 +117,33 @@
   }
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 68.75rem) {
   .search {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     width: auto;
-    min-width: 15rem;
     height: var(--control-h);
-    padding: 0 var(--space-2);
-    border: 1px solid var(--ink-3);
-    border-radius: var(--radius-1);
-    color: var(--ink-3);
-  }
-
-  .search:hover {
-    border-color: var(--ink);
-    color: var(--ink);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--rim);
+    background: var(--paper);
+    font-size: var(--text-small);
+    font-weight: 500;
   }
 
   .searchLabel {
     display: inline;
-    margin-right: auto;
   }
 
   .kbd {
     display: inline;
-    padding: 0 var(--space-1);
-    border: 1px solid var(--ink-3);
-    border-radius: var(--radius-1);
-    font-size: var(--text-small);
-  }
-}
-
-@media (min-width: 80rem) {
-  .nav {
-    gap: var(--space-5);
+    margin-left: var(--space-2);
+    color: var(--ink-2);
+    font-family: var(--font-text);
   }
 
   .version {
-    display: inline;
-    color: var(--ink-2);
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    text-decoration: none;
-  }
-
-  .version:hover {
-    color: var(--ink);
-    text-decoration: underline;
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
   }
 }

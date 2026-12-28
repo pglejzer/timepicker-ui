@@ -28,8 +28,7 @@ export default function OutsideDaysExamplePage() {
         title="Outside Days"
         description={
           <>
-            Fill the first and last rows with days of the neighbouring months. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Fill the first and last rows of <code>@pglejzer/datepicker-ui</code> with days of the neighbouring months.
           </>
         }
       />

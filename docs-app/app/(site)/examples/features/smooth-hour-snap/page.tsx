@@ -37,7 +37,7 @@ picker.create();`}
 
       <Section title="With 24h Format">
         <p>
-          Works perfectly with 24-hour clock format:
+          With the 24-hour clock:
         </p>
         <TimepickerExample
           code={`const picker = new TimepickerUI(input, {
@@ -58,7 +58,7 @@ picker.create();`}
 
       <Section title="With Increments">
         <p>
-          Combine with hour increments for flexible selection:
+          Combine with hour increments:
         </p>
         <TimepickerExample
           code={`const picker = new TimepickerUI(input, {

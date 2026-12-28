@@ -31,7 +31,7 @@ export default function WhatsNewPage() {
       <PageHeader
         badge="Latest Release"
         title="What's New"
-        description="Stay up to date with the latest features and improvements"
+        description="New features and fixes in each release"
       />
 
       <Callout title="Version 4.8.0 - December 11, 2026" tone="tip">
@@ -250,7 +250,7 @@ export default function WhatsNewPage() {
             <strong>
               New <code>blueprint</code> theme
             </strong>{" "}
-            - A light precision-instrument look with a vivid cobalt-blue accent,
+            - A light theme with a cobalt-blue accent,
             white surfaces, hairline borders and subtle shadows. Enable via{" "}
             <code>ui.theme: &apos;blueprint&apos;</code>
           </li>
@@ -387,16 +387,17 @@ export default function WhatsNewPage() {
 
       <Callout title="Version 4.1.0">
         <p>
-          <strong>January 31, 2026</strong> - New features and UX improvements
+          <strong>January 31, 2026</strong> - Range and timezone plugins, and
+          smooth hour snapping
         </p>
         <p>What&apos;s new:</p>
         <ul>
           <li>
-            <strong>Range Plugin</strong> - New! Select time ranges with
+            <strong>Range Plugin</strong> - Select time ranges with
             start/end pickers, duration calculation, and validation
           </li>
           <li>
-            <strong>Timezone Plugin</strong> - New! Timezone selector with
+            <strong>Timezone Plugin</strong> - Timezone selector with
             searchable dropdown and UTC offset display
           </li>
           <li>
@@ -404,8 +405,8 @@ export default function WhatsNewPage() {
             smaller core bundle size
           </li>
           <li>
-            <strong>Smooth hour snapping</strong> - Fluid hour dragging with
-            animation (new default)
+            <strong>Smooth hour snapping</strong> - Drag the hour hand between
+            hours, and it snaps with an animation on release (new default)
           </li>
         </ul>
         <p>
@@ -415,15 +416,14 @@ export default function WhatsNewPage() {
 
       <Section title="What's New in v4.0.0">
         <p>
-          Version 4.0.0 brought major improvements in architecture, TypeScript
-          support, and developer experience.
+          Version 4.0.0 changed the options structure, the TypeScript types
+          and the internal architecture.
         </p>
       </Section>
 
       <Section title="Grouped Options Architecture">
         <p>
-          Options are now organized into logical groups for better clarity and
-          maintainability.
+          Options are now organized into groups by what they configure.
         </p>
         <h3>Old API (v3.x)</h3>
         <CodeBlock
@@ -485,13 +485,13 @@ export default function WhatsNewPage() {
 
       <Section title="Typed Options and Event Payloads">
         <p>
-          Complete type safety with strict interfaces and better IntelliSense.
+          Options and event payloads have strict interfaces.
         </p>
         <ul>
           <li>Fully typed options with detailed documentation</li>
           <li>Typed event payloads for all callbacks</li>
-          <li>Better autocomplete in modern IDEs</li>
-          <li>Strict mode compatible (no any, no unknown)</li>
+          <li>Better autocomplete in your editor</li>
+          <li>Strict mode compatible</li>
         </ul>
       </Section>
 
@@ -509,13 +509,14 @@ export default function WhatsNewPage() {
 
         <h3>Improved Accessibility</h3>
         <p>
-          Dynamic tabindex management ensures hidden elements are not
-          focusable.
+          The picker updates <code>tabindex</code>, so hidden elements are
+          not focusable.
         </p>
 
         <h3>Glassmorphic Theme</h3>
         <p>
-          New theme with backdrop-filter blur effect for modern glass UI.
+          New theme with a glass look, made with a{" "}
+          <code>backdrop-filter</code> blur.
         </p>
       </Section>
 
@@ -538,8 +539,8 @@ export default function WhatsNewPage() {
             side effects
           </li>
           <li>
-            <strong>Event-Driven:</strong> Clean event system for all
-            interactions
+            <strong>Event-Driven:</strong> Interactions are reported as
+            events
           </li>
         </ul>
       </Section>
@@ -612,8 +613,7 @@ const picker = new TimepickerUI(input, {
 
       <Callout title="Ready to upgrade?">
         <p>
-          Check out the full documentation to explore all new features and
-          options.
+          The documentation covers the new features and options.
         </p>
         <div className={styles.links}>
           <Link href="/docs/installation">Installation Guide</Link>

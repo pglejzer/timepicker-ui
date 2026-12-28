@@ -69,7 +69,6 @@ function App() {
           <li>Appointment scheduling (15 or 30-minute slots)</li>
           <li>Meeting duration selection</li>
           <li>Business hours with fixed time slots</li>
-          <li>Simplified time selection for users</li>
         </ul>
       </Section>
     </div>

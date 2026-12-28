@@ -14,8 +14,7 @@ export default function BlueprintThemePage() {
 
       <Section title="Blueprint Theme">
         <p>
-          A clean, technical aesthetic on pale blue surfaces, vivid cobalt accent
-          and crisp hairline borders that match the docs&apos; own look:
+          Pale blue surfaces, a cobalt accent and hairline borders:
         </p>
         <TimepickerExample
           themeControl

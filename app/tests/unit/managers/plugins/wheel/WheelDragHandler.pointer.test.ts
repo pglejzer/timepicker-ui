@@ -203,20 +203,52 @@ describe('WheelDragHandler pointer handling', () => {
       expect(col.scrollTop).toBe(ITEM);
     });
 
-    it('should ignore a pointerdown from a non-primary pointer', () => {
+    it('should start a drag from a non-primary pointer when no column is being dragged', () => {
       const onScrollStart = jest.fn();
       dragHandler.setScrollStartCallback(onScrollStart);
+      const second: PointerInit = { pointerId: 2, isPrimary: false };
 
-      const prevented = wasDefaultPrevented(() => press({ isPrimary: false }));
+      const prevented = wasDefaultPrevented(() => press(second));
 
-      expect(prevented).toBe(false);
+      expect(prevented).toBe(true);
+      expect(isDragging()).toBe(true);
+      expect(onScrollStart).toHaveBeenCalledTimes(1);
+      expect(setCapture).toHaveBeenCalledWith(2);
+
+      move(PRESS_Y - ITEM, second);
+      expect(col.scrollTop).toBe(ITEM);
+
+      lift(second);
       expect(isDragging()).toBe(false);
-      expect(onScrollStart).not.toHaveBeenCalled();
-      expect(setCapture).not.toHaveBeenCalled();
+    });
+
+    it('should accept a non-primary pointer again after the active drag ends', () => {
+      const second: PointerInit = { pointerId: 2, isPrimary: false };
+
+      press();
+      press(second);
+      lift();
+      expect(isDragging()).toBe(false);
+
+      press(second);
+      expect(isDragging()).toBe(true);
+    });
+
+    it('should ignore a non-primary pointer on another column during a drag', () => {
+      const onScrollStart = jest.fn();
+      dragHandler.setScrollStartCallback(onScrollStart);
+      const minutes = getColumn('minutes');
+
+      press();
+      press({ pointerId: 2, isPrimary: false }, minutes);
+      move(PRESS_Y - ITEM, { pointerId: 2 }, minutes);
+
+      expect(onScrollStart).toHaveBeenCalledTimes(1);
+      expect(minutes.classList.contains('is-dragging')).toBe(false);
+      expect(minutes.scrollTop).toBe(0);
 
       move(PRESS_Y - ITEM);
-
-      expect(col.scrollTop).toBe(0);
+      expect(col.scrollTop).toBe(ITEM);
     });
 
     it.each([1, 2])('should ignore a pointerdown with mouse button %i', (button) => {

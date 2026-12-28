@@ -885,51 +885,51 @@ new TimepickerUI(input, { ui: { cssClass: 'tp-ink' } }).create();
 
 // CSS:
 .tp-ui-wrapper.tp-ink {
-  --tp-font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --tp-font-family: 'Figtree', system-ui, sans-serif;
   --tp-shadow: none;
-  --tp-border-radius: 2px;
-  --tp-radius-sm: 2px;
-  --tp-radius-md: 2px;
-  --tp-radius-lg: 2px;
+  --tp-border-radius: 6px;
+  --tp-radius-sm: 6px;
+  --tp-radius-md: 6px;
+  --tp-radius-lg: 6px;
 
   --tp-bg: #ffffff;
-  --tp-surface: #f3f3f3;
-  --tp-surface-hover: #e2e2e2;
-  --tp-input-bg: #f6f6f6;
-  --tp-text: #0d0d0d;
-  --tp-text-secondary: #6b6b6b;
-  --tp-text-type-time: #474747;
-  --tp-primary: #0d0d0d;
+  --tp-surface: #f8eee8;
+  --tp-surface-hover: #ced0d4;
+  --tp-input-bg: #f1f2f5;
+  --tp-text: #1d2025;
+  --tp-text-secondary: #5f6570;
+  --tp-text-type-time: #5f6570;
+  --tp-primary: #1d2025;
   --tp-on-primary: #ffffff;
-  --tp-primary-container: #0d0d0d;
+  --tp-primary-container: #1d2025;
   --tp-on-primary-container: #ffffff;
-  --tp-am-pm-active: #0d0d0d;
+  --tp-am-pm-active: #1d2025;
   --tp-am-pm-text-selected: #ffffff;
-  --tp-am-pm-text-unselected: #474747;
-  --tp-border: #6b6b6b;
-  --tp-outline: #6b6b6b;
-  --tp-focus-ring: #0d0d0d;
+  --tp-am-pm-text-unselected: #5f6570;
+  --tp-border: #858a92;
+  --tp-outline: #858a92;
+  --tp-focus-ring: #1d2025;
 }
 
 @media (prefers-color-scheme: dark) {
   .tp-ui-wrapper.tp-ink {
-    --tp-bg: #111111;
-    --tp-surface: #1a1a1a;
-    --tp-surface-hover: #2b2b2b;
-    --tp-input-bg: #181818;
-    --tp-text: #ececec;
-    --tp-text-secondary: #8c8c8c;
-    --tp-text-type-time: #b8b8b8;
-    --tp-primary: #ececec;
-    --tp-on-primary: #111111;
-    --tp-primary-container: #ececec;
-    --tp-on-primary-container: #111111;
-    --tp-am-pm-active: #ececec;
-    --tp-am-pm-text-selected: #111111;
-    --tp-am-pm-text-unselected: #b8b8b8;
-    --tp-border: #8c8c8c;
-    --tp-outline: #8c8c8c;
-    --tp-focus-ring: #ececec;
+    --tp-bg: #1d1f23;
+    --tp-surface: #3f342f;
+    --tp-surface-hover: #2c2f36;
+    --tp-input-bg: #282b31;
+    --tp-text: #eef0f3;
+    --tp-text-secondary: #a6abb6;
+    --tp-text-type-time: #a6abb6;
+    --tp-primary: #eef0f3;
+    --tp-on-primary: #1d1f23;
+    --tp-primary-container: #eef0f3;
+    --tp-on-primary-container: #1d1f23;
+    --tp-am-pm-active: #eef0f3;
+    --tp-am-pm-text-selected: #1d1f23;
+    --tp-am-pm-text-unselected: #a6abb6;
+    --tp-border: #a6abb6;
+    --tp-outline: #a6abb6;
+    --tp-focus-ring: #eef0f3;
   }
 }`}
             options={{

@@ -16,13 +16,13 @@ export default function LocalizationPage() {
     <div>
       <PageHeader
         title="Localization"
-        description="Customize labels and formats for international audiences"
+        description="Translate the labels and set the clock format for your users"
       />
 
       <Section title="Custom Labels">
         <p>
-          Timepicker-UI allows you to customize all text labels to support any
-          language:
+          You can replace every text label, so the picker works in any
+          language.
         </p>
         <h3>Default Labels</h3>
         <p>
@@ -144,7 +144,7 @@ picker.create();`}
 
       <Section title="Language Configuration Object">
         <p>
-          Create reusable language configuration objects for consistency:
+          Keep each language in its own object and spread it into the options:
         </p>
         <h3>Language Config Files</h3>
         <CodeBlock
@@ -249,8 +249,8 @@ picker.create();`}
 
       <Section title="Time Format Localization">
         <p>
-          Different regions use different time formats. Configure the clock type
-          based on locale:
+          Regions write time differently. Set the clock type to match the
+          locale:
         </p>
         <h3>12-hour Format (US, UK, Canada)</h3>
         <CodeBlock
@@ -297,7 +297,7 @@ picker.create();`}
 
       <Section title="Complete Locale Examples">
         <p>
-          Ready-to-use configurations for common languages:
+          Labels for more languages, ready to copy:
         </p>
         <h3>Japanese (日本語)</h3>
         <CodeBlock
@@ -376,7 +376,7 @@ picker.create();`}
 
       <Section title="React i18n Integration">
         <p>
-          Integrate with popular i18n libraries:
+          The labels can come from your i18n library:
         </p>
         <h3>react-i18next</h3>
         <CodeBlock
@@ -499,8 +499,7 @@ picker.create();`}
           <dd>
             If you&apos;d like to contribute translations for additional
             languages to the official documentation or create a locale pack,
-            please open a pull request on GitHub. Community translations help
-            make Timepicker-UI accessible to users worldwide.
+            please open a pull request on GitHub.
           </dd>
           <dd>
             <a

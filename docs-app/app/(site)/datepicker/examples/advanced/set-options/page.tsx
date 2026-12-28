@@ -68,8 +68,7 @@ export default function SetOptionsExamplePage() {
         title="Dynamic Options"
         description={
           <>
-            Change options of a live picker with <code>setOptions()</code>. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Change options of a live <code>@pglejzer/datepicker-ui</code> picker with <code>setOptions()</code>.
           </>
         }
       />

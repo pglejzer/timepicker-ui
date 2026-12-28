@@ -16,7 +16,7 @@ export default function RangePluginPage() {
         description={
           <>
             Select time ranges with &quot;from&quot; and &quot;to&quot; segments.
-            Automatic validation blocks invalid time selections. It works in
+            Validation blocks invalid selections. It works in
             the clock, wheel and compact-wheel modes.
           </>
         }

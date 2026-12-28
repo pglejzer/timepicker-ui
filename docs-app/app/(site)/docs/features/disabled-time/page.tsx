@@ -24,10 +24,8 @@ export default function DisabledTimePage() {
         description="Add a clock.disabledTime config to block specific hours, minutes, seconds or time ranges. Blocked values are dimmed and cannot be picked on the clock face or the wheel. Arrow keys skip them, and OK stays disabled while the shown time is blocked."
       >
         <p>
-          The disabled time feature allows you to prevent users from selecting
-          certain time values. This is useful for business hours restrictions,
-          appointment scheduling, or any scenario where only specific times
-          should be selectable.
+          Use disabled times to stop people from picking certain values, for
+          example outside business hours or in booked appointment slots.
         </p>
         <ul>
           <li>Disable specific hours (e.g., after business hours)</li>
@@ -42,7 +40,7 @@ export default function DisabledTimePage() {
           <li>
             Set minute steps (e.g., 5, 10, 15 minute increments)
           </li>
-          <li>Visual indicators show disabled times</li>
+          <li>Disabled values are dimmed</li>
         </ul>
       </Section>
 
@@ -153,7 +151,7 @@ picker.create();`}
 
       <Section title="Combined Restrictions">
         <p>
-          Combine hour and minute restrictions for precise control:
+          Hour and minute rules can be combined:
         </p>
         <h3>Business Hours with Ranges</h3>
         <p>
@@ -209,8 +207,8 @@ picker.create();
 
       <Section title="Dynamic Restrictions">
         <p>
-          Change disabled times dynamically based on user actions or external
-          data:
+          Call <code>setOptions()</code> when a user action or your data
+          changes which times are allowed:
         </p>
         <CodeBlock
           code={`const input = document.querySelector('#timepicker');
@@ -402,12 +400,10 @@ isDisabled({ hour: 9, minutes: 0, seconds: 0 });  // false`}
 
       <dl>
         <div>
-          <dt>Validation Best Practices</dt>
+          <dt>Server-Side Validation</dt>
           <dd>
-            When using disabled time, make sure to also implement server-side
-            validation. Client-side restrictions can be bypassed, so always
-            validate the submitted time values on your backend to ensure they
-            meet your business rules.
+            Check submitted times on your server too. Client-side restrictions
+            can be bypassed.
           </dd>
           <dd>
             <Link href="/docs/features/validation">Learn about validation</Link>

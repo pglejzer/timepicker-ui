@@ -32,6 +32,18 @@ function coreUpdate(from: string, to: string, coreReleaseDate: string): ChangeEn
 
 const RELEASES: ReleaseNotes[] = [
   {
+    title: "Version 1.8.1 - 2026-12-28",
+    changes: {
+      Changed: [coreUpdate("4.8.0", "4.8.1", "December 28, 2026")],
+      Fixed: [
+        "A plugin registered after you create a picker now works the next time that picker opens. Before, wheel columns ignored drag, touch and keys (from core)",
+        "A picker no longer gets stuck when your `open` or `error` handler throws. It opens, and the error is thrown afterwards (from core)",
+        "Wheel columns keep working when the browser stops sending pointer events to the page. Before, they ignored your finger while OK and Cancel still worked (from core)",
+        "Wheel columns follow your finger when another finger or your palm already rests on the screen. Before, they did not move (from core)",
+      ],
+    },
+  },
+  {
     title: "Version 1.8.0 - 2026-12-11",
     changes: {
       Added: [

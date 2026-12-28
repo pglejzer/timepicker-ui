@@ -12,13 +12,13 @@
 }
 
 .card {
-  --skeleton-block: color-mix(in srgb, var(--ink) 50%, var(--paper));
-  --skeleton-tint: color-mix(in srgb, var(--ink) 12%, var(--paper));
+  --skeleton-block: var(--hair);
+  --skeleton-tint: var(--raised);
   width: 328px;
   max-width: 100%;
   margin: 0 auto;
   border-radius: 8px;
-  outline: 1px solid var(--skeleton-tint);
+  outline: 1px solid var(--hair);
   outline-offset: -1px;
   background-color: var(--paper);
 }

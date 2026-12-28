@@ -67,8 +67,8 @@ export default function FormsExamplePage() {
         title="Date Picker in a Form"
         description={
           <>
-            Submit ISO dates from a plain HTML form while the field shows a local format. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Submit ISO dates from a plain HTML form while a <code>@pglejzer/datepicker-ui</code> field shows a local
+            format.
           </>
         }
       />

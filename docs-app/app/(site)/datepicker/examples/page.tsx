@@ -4,7 +4,7 @@ import { DatepickerExample } from "@/components/datepicker-example";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
 import { datepickerNav } from "@/lib/nav";
-import styles from "./page.module.css";
+import styles from "../../examples/page.module.css";
 
 const EXAMPLES_PREFIX = "/datepicker/examples/";
 

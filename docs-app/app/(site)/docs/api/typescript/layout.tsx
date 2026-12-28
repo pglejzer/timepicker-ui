@@ -11,7 +11,7 @@ export default function Layout({
       <JsonLdTechArticle
         pathname="/docs/api/typescript"
         headline="TypeScript"
-        description="TypeScript reference for timepicker-ui - first-class types and interfaces for options, values and events in the zero-dependency, framework-agnostic time picker."
+        description="TypeScript reference for timepicker-ui - types and interfaces for options, values and events in the zero-dependency, framework-agnostic time picker."
       />
       {children}
     </>

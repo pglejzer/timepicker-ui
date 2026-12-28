@@ -13,6 +13,14 @@ export const metadata = buildMetadata({
 
 const RELEASES: ReleaseNotes[] = [
   {
+    title: "Version 2.3.1 - 2026-12-28",
+    changes: {
+      Changed: [
+        "Data for timepicker-ui 4.8.1. The troubleshooting entry on plugins says that a plugin registered after the picker was created now works from its next open.",
+      ],
+    },
+  },
+  {
     title: "Version 2.3.0 - 2026-12-11",
     changes: {
       Added: ["Data for timepicker-ui 4.8.0, with the new `--tp-color-scheme` CSS variable."],

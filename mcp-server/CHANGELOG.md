@@ -2,6 +2,12 @@
 
 Notable changes to `timepicker-ui-mcp`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.1] - 2026-12-28
+
+### Changed
+
+- Data for timepicker-ui 4.8.1. The troubleshooting entry on plugins says that a plugin registered after the picker was created now works from its next open
+
 ## [2.3.0] - 2026-12-11
 
 ### Added

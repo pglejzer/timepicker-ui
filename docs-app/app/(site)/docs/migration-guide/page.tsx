@@ -88,7 +88,7 @@ const callbackMapping = [
 const benefits = [
   {
     title: "Better Organization",
-    description: "Related options are grouped together logically",
+    description: "Related options are grouped together",
   },
   {
     title: "Improved Discoverability",
@@ -99,11 +99,11 @@ const benefits = [
     description: "Suggestions list only the options of the current group",
   },
   {
-    title: "Reduced Cognitive Load",
+    title: "Less to Scan",
     description: "Smaller, focused option groups",
   },
   {
-    title: "Future-Proof",
+    title: "Easier to Extend",
     description: "Easier to add new options without cluttering",
   },
   { title: "Cleaner API", description: "No more 40+ flat fields to navigate" },
@@ -197,8 +197,7 @@ export default function MigrationGuidePage() {
       <Section title="What Changed?">
         <p>
           The previous <strong>flat structure</strong> with 40+ fields has been
-          reorganized into <strong>5 logical groups</strong> to improve code
-          clarity, maintainability, and developer experience:
+          reorganized into <strong>5 logical groups</strong>:
         </p>
         <dl>
           {optionGroups.map((group) => (

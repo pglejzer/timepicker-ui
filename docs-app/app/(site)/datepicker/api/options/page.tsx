@@ -83,7 +83,7 @@ export default function DatepickerOptionsPage() {
         title="Options API Reference"
         description={
           <>
-            Every option of <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui, grouped by area.
+            Every option of <code>@pglejzer/datepicker-ui</code>, grouped by area.
           </>
         }
       />

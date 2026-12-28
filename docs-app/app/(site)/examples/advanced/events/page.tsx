@@ -18,8 +18,7 @@ export default function EventsPage() {
 
       <Section title="EventEmitter API (Recommended)">
         <p>
-          The new EventEmitter API provides a clean, type-safe way to handle
-          events:
+          Subscribe with <code>on()</code>. Event names and payloads are typed:
         </p>
         <CodeBlock
           code={`const picker = new TimepickerUI(input);

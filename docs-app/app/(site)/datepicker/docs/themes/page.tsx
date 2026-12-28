@@ -57,7 +57,7 @@ export default function DatepickerThemesPage() {
     <div>
       <PageHeader
         title="Date Picker Themes"
-        description="@pglejzer/datepicker-ui, the companion of timepicker-ui, ships ten themes. Set ui.theme and import index.css or a single theme file."
+        description="@pglejzer/datepicker-ui ships ten themes. Set ui.theme and import index.css or a single theme file."
       />
 
       <Section title="Ten themes">

@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/code-block";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
+import { Faq } from "@/components/faq";
 import { Callout } from "@/components/callout";
 import Link from "next/link";
 
@@ -12,12 +13,30 @@ export const metadata = buildMetadata({
   path: "/docs/installation",
 });
 
+const faqQuestions = [
+  {
+    question: "How do I install timepicker-ui?",
+    answer:
+      "Install it from npm with npm install timepicker-ui, or the yarn and pnpm equivalents. It has zero runtime dependencies, so nothing else is pulled in.",
+  },
+  {
+    question: "How do I import the timepicker-ui styles?",
+    answer:
+      "Import timepicker-ui/main.css once in your entry file. For another look, also import a theme file such as timepicker-ui/theme-dark.css and set ui.theme to 'dark'.",
+  },
+  {
+    question: "Can I use timepicker-ui from a CDN?",
+    answer:
+      "Yes. Link dist/css/main.css and the UMD bundle from jsDelivr, then use the global TimepickerUI class for quick prototypes. Plugins load as separate UMD files and register with TimepickerUI.PluginRegistry.register(...).",
+  },
+];
+
 export default function InstallationPage() {
   return (
     <div>
       <PageHeader
         title="Installation"
-        description="Get started with Timepicker-UI in your project"
+        description="Add Timepicker-UI to your project from npm or a CDN"
       />
 
       <Section title="Package Manager">
@@ -69,8 +88,8 @@ pnpm add timepicker-ui`}
           For quick prototyping, use the CDN version:
         </p>
         <CodeBlock
-          code={`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/css/main.css">
-<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
+          code={`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.1/dist/css/main.css">
+<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.1/dist/index.umd.js"></script>
 <script>
   // The UMD build exposes the class as the global TimepickerUI
   const picker = new TimepickerUI('#timepicker');
@@ -88,9 +107,9 @@ pnpm add timepicker-ui`}
           picker, then turn the feature on in the options.
         </p>
         <CodeBlock
-          code={`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/css/main.css">
-<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/plugins/range.umd.js"></script>
+          code={`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.1/dist/css/main.css">
+<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.1/dist/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.1/dist/plugins/range.umd.js"></script>
 <script>
   TimepickerUI.PluginRegistry.register(TimepickerUIRange.RangePlugin);
   const picker = new TimepickerUI('#timepicker', { range: { enabled: true } });
@@ -100,11 +119,13 @@ pnpm add timepicker-ui`}
         />
       </Section>
 
-      <Callout title="Ready for the next step?" tone="tip">
-        Check out the{" "}
+      <Callout title="Next step" tone="tip">
+        The{" "}
         <Link href="/docs/quick-start">Quick Start</Link>{" "}
-        guide to start building with Timepicker-UI
+        guide creates your first picker.
       </Callout>
+
+      <Faq questions={faqQuestions} />
     </div>
   );
 }

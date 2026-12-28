@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 
-const OG_IMAGE = "/opengraph-image";
+export const OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "timepicker-ui - zero-dependency time picker for the web",
+};
 const SITE_NAME = "timepicker-ui";
 const BRAND_SUFFIX = " - timepicker-ui";
 

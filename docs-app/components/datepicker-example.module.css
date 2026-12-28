@@ -40,28 +40,11 @@
 }
 
 .iconButton {
-  display: inline-grid;
+  composes: button from "./copy-button.module.css";
   flex: none;
-  place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--ink-3);
-  border-radius: var(--radius-1);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
-}
-
-.iconButton:hover {
-  background: var(--code);
-}
-
-.iconButton[aria-expanded="true"] {
-  border-color: var(--ink);
 }
 
 .inlineHost {
@@ -73,23 +56,4 @@
 .message {
   color: var(--ink-2);
   font-size: var(--text-small);
-}
-
-.select select {
-  min-height: var(--control-h);
-  padding: 0 var(--space-2);
-  border: 1px solid var(--ink-3);
-  border-radius: var(--radius-1);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: var(--text-small);
-}
-
-.toggle {
-  composes: button from "./copy-button.module.css";
-}
-
-.switch {
-  display: inline-flex;
-  gap: var(--space-1);
 }

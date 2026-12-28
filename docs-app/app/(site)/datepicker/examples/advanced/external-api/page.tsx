@@ -50,8 +50,7 @@ export default function ExternalApiExamplePage() {
         title="External API"
         description={
           <>
-            Drive a picker from your own buttons and code. This page documents{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Drive a <code>@pglejzer/datepicker-ui</code> picker from your own buttons and code.
           </>
         }
       />

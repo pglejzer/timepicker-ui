@@ -12,7 +12,7 @@
 
 .ringInner {
   fill: none;
-  stroke: var(--ink-3);
+  stroke: var(--rim);
 }
 
 .tickMajor {
@@ -20,7 +20,7 @@
 }
 
 .tickMinor {
-  stroke: var(--ink-3);
+  stroke: var(--rim);
 }
 
 .hand {
@@ -30,7 +30,7 @@
 }
 
 .second {
-  stroke: var(--ink-3);
+  stroke: var(--rim);
   transform-box: view-box;
   transform-origin: 100px 100px;
   animation: sweep 60s linear infinite;

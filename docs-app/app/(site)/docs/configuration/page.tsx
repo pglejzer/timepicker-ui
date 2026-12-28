@@ -394,7 +394,7 @@ export default function ConfigurationPage() {
     <div>
       <PageHeader
         title="Configuration"
-        description="Complete configuration guide for v4.0.0 (grouped options structure)"
+        description="The option groups and their defaults, as structured since v4.0.0"
       />
 
       <Callout title="v4.0.0 Breaking Change" tone="warning">
@@ -411,14 +411,14 @@ export default function ConfigurationPage() {
 
       <Section title="Clock Options">
         <p>
-          Configure clock behavior, format, and time restrictions:
+          Clock format, steps and disabled times:
         </p>
         <OptionsTable options={clockOptions} />
       </Section>
 
       <Section title="UI Options">
         <p>
-          Customize appearance, theme, and display modes:
+          Theme, views and display modes:
         </p>
         <OptionsTable options={uiOptions} />
         <p>
@@ -473,7 +473,7 @@ export default function ConfigurationPage() {
 
       <Section title="Behavior Options">
         <p>
-          Control focus, delays, and instance behavior:
+          Focus, the close delay and the instance ID:
         </p>
         <OptionsTable options={behaviorOptions} />
       </Section>

@@ -6,7 +6,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--paper);
+  background: var(--pop);
   color: var(--ink);
 }
 
@@ -38,14 +38,14 @@
   justify-content: space-between;
   height: var(--header-h);
   padding: 0 var(--space-2) 0 var(--gutter);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .iconButton {
@@ -55,14 +55,21 @@
   height: 44px;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-1);
   background: none;
   cursor: pointer;
 }
 
+.iconButton:hover {
+  background: var(--raised);
+}
+
 .areas {
   display: flex;
+  gap: var(--space-1);
   overflow-x: auto;
-  border-bottom: 1px solid var(--ink);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--hair);
 }
 
 .area {
@@ -73,18 +80,17 @@
   min-height: 48px;
   padding: 0 var(--space-3);
   white-space: nowrap;
-  border-right: 1px solid var(--hair);
-  font-weight: 500;
+  border-radius: var(--radius-1);
   text-decoration: none;
 }
 
-.area:last-child {
-  border-right: 0;
+.area:hover {
+  background: var(--raised);
 }
 
 .area[aria-current="true"] {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent-soft);
+  font-weight: 500;
 }
 
 .tree {
@@ -100,12 +106,19 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--gutter);
   border-top: 1px solid var(--hair);
-  font-size: var(--text-meta);
+}
+
+.footer a {
+  text-decoration-line: none;
+}
+
+.footer a:hover {
+  text-decoration-line: underline;
 }
 
 .version {
   color: var(--ink-2);
-  font-family: var(--font-mono);
+  font-size: var(--text-small);
 }
 
 .themeButton {

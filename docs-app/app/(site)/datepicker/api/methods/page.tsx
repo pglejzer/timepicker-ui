@@ -246,7 +246,7 @@ export default function DatepickerMethodsPage() {
         description={
           <>
             Every method, getter and static method of <code>DatepickerUI</code> from{" "}
-            <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

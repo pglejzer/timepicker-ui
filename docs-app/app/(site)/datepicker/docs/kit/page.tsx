@@ -206,7 +206,7 @@ export default function DatepickerKitPage() {
     <div>
       <PageHeader
         title="datepicker-ui Kit for Companion Packages"
-        description="The kit entry of @pglejzer/datepicker-ui, the companion of timepicker-ui, exports the building blocks the picker uses, for packages built on top of it."
+        description="The kit entry of @pglejzer/datepicker-ui exports the building blocks the picker uses, for packages built on top of it."
       />
 
       <Section title="What the kit is">

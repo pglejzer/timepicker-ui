@@ -5,7 +5,7 @@ import { JsonLdBreadcrumb } from "@/components/json-ld";
 export const metadata: Metadata = buildMetadata({
   title: "Getting Started Example",
   description:
-    "Get a working timepicker-ui in minutes - the simplest analog clock time picker setup, zero dependencies and SSR-safe, with copy-paste HTML and JavaScript.",
+    "Get a working timepicker-ui - the simplest analog clock time picker setup, zero dependencies and SSR-safe, with copy-paste HTML and JavaScript.",
   path: "/examples/basic/getting-started",
 });
 

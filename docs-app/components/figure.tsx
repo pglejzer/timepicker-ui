@@ -37,7 +37,7 @@ export function Figure({
     <figure className={styles.figure}>
       <figcaption className={styles.bar}>
         <span className={styles.caption}>
-          <span className={styles.label}>{label}</span>
+          {label && <span className={styles.label}>{label}</span>}
           {caption}
         </span>
         {status && <span className={styles.status}>{status}</span>}

@@ -867,10 +867,10 @@ const themes = [
   { name: "m3-green", description: "Material Design 3 (green variant)" },
   { name: "m2", description: "Material Design 2 classic theme" },
   { name: "dark", description: "Dark mode theme" },
-  { name: "glassmorphic", description: "Modern glass effect" },
+  { name: "glassmorphic", description: "Glass effect" },
   { name: "pastel", description: "Soft pastel colors" },
-  { name: "ai", description: "Futuristic AI-inspired theme" },
-  { name: "cyberpunk", description: "Neon cyberpunk aesthetic" },
+  { name: "ai", description: "AI-inspired theme" },
+  { name: "cyberpunk", description: "Neon cyberpunk theme" },
   {
     name: "blueprint",
     description: "Light precision-instrument look with a cobalt accent (new in v4.4.0)",
@@ -886,7 +886,7 @@ export default function OptionsPage() {
     <div>
       <PageHeader
         title="Options API Reference"
-        description="Complete v4.0.0 configuration options reference with grouped structure"
+        description="Every configuration option, in the groups introduced in v4.0.0"
       />
 
       <Callout title="Important notice" tone="tip">

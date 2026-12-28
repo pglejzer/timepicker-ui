@@ -18,10 +18,12 @@ export default function M3GreenPage() {
 
       <Section title="M3 Green Theme">
         <p>
-          Modern Material Design 3 aesthetics with green accent:
+          Material Design 3 with a green accent:
         </p>
         <h3>M3 Green</h3>
-        <p>Material Design 3 specification</p>
+        <p>
+          Import <code>theme-m3-green.css</code> and set <code>ui.theme</code>
+        </p>
         <Figure
           code={`import { Timepicker } from "timepicker-ui-react";
 import "timepicker-ui/main.css";

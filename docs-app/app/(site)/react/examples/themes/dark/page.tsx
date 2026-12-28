@@ -12,15 +12,17 @@ export default function DarkThemePage() {
     <div>
       <PageHeader
         title="Dark Theme"
-        description="Dark mode theme for reduced eye strain"
+        description="Dark surfaces with a purple accent"
       />
 
       <Section title="Dark Theme">
         <p>
-          Perfect for night-time use and dark interfaces:
+          For dark interfaces:
         </p>
         <h3>Dark Theme</h3>
-        <p>Optimized for low-light environments</p>
+        <p>
+          Import <code>theme-dark.css</code> and set <code>ui.theme</code>
+        </p>
         <Figure
           code={`import { Timepicker } from "timepicker-ui-react";
 import "timepicker-ui/main.css";

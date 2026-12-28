@@ -28,8 +28,8 @@ export default function LocalizationExamplePage() {
         title="Localization"
         description={
           <>
-            Month and weekday names, the input format and the first day of the week follow a locale. This page
-            documents <code>@pglejzer/datepicker-ui</code>, the companion of timepicker-ui.
+            Month and weekday names, the input format and the first day of the week follow a locale in{" "}
+            <code>@pglejzer/datepicker-ui</code>.
           </>
         }
       />

@@ -65,7 +65,7 @@ const ELEMENT: Record<string, string> = {
   "tp-ui-has-seconds": "On `.tp-ui-modal` when `clock.showSeconds` is on.",
   "tp-ui-header": "Row with the time fields and the AM/PM group.",
   "tp-ui-hour": "Hour field, an `<input>` with `role=\"spinbutton\"`.",
-  "tp-ui-hour-text": "Caption under the hour field (`labels.mobileHour`), shown in the keyboard view.",
+  "tp-ui-hour-text": "Caption under the hour field (`labels.hour`), shown in the keyboard view.",
   "tp-ui-hour-time-12": "Holds one hour number on the outer ring.",
   "tp-ui-hour-time-24": "Holds one hour number on the inner ring (`00` and `13` to `23`).",
   "tp-ui-input": "Added to your input by `create()`. `destroy()` removes it.",
@@ -74,8 +74,8 @@ const ELEMENT: Record<string, string> = {
   "tp-ui-invalid-format": "Added to your input when its value is not a valid time.",
   "tp-ui-invalid-text": "Error message inserted after your input (`labels.invalidTimeFormat`).",
   "tp-ui-keyboard-icon": "Button that switches between the clock view and the keyboard view.",
-  "tp-ui-keyboard-icon-wrapper": "Holds the view switch button (`ui.enableSwitchIcon`).",
-  "tp-ui-minute-text": "Caption under the minute field (`labels.mobileMinute`), shown in the keyboard view.",
+  "tp-ui-keyboard-icon-wrapper": "Holds the view switch button (`ui.viewSwitch`).",
+  "tp-ui-minute-text": "Caption under the minute field (`labels.minute`), shown in the keyboard view.",
   "tp-ui-minutes": "Minute field, an `<input>` with `role=\"spinbutton\"`.",
   "tp-ui-minutes-time": "Holds one number on the minute or second dial.",
   "tp-ui-mobile-clock-wrapper": "Holds the dial, or the wheel in the wheel modes.",
@@ -99,17 +99,17 @@ const ELEMENT: Record<string, string> = {
     "Range plugin: the `role=\"tabpanel\"` around the time fields and the dial. It uses `display: contents`, so it adds no box. A child combinator from `.tp-ui-wrapper` no longer reaches the elements inside it.",
   "tp-ui-range-tab": "One range tab, From or To.",
   "tp-ui-range-tab-caption": "Second line of a range tab, set with `setRangeCaptions()`.",
-  "tp-ui-range-tab-label": "Label of a range tab (`range.fromLabel`, `range.toLabel`).",
+  "tp-ui-range-tab-label": "Label of a range tab (`labels.rangeFrom`, `labels.rangeTo`).",
   "tp-ui-range-tab-value": "Time shown in a range tab.",
   "tp-ui-second-text": "Caption under the seconds field (`labels.second`), shown in the keyboard view.",
   "tp-ui-seconds": "Seconds field (`clock.showSeconds`), an `<input>` with `role=\"spinbutton\"`.",
-  "tp-ui-select-time": "Heading above the time fields: `labels.time`, or `labels.mobileTime` in the keyboard view.",
+  "tp-ui-select-time": "Heading above the time fields: `labels.clockTitle`, or `labels.keyboardTitle` in the keyboard view.",
   "tp-ui-timezone": "Timezone plugin: row with the label and the dropdown.",
   "tp-ui-timezone-arrow": "Arrow icon of the timezone dropdown.",
   "tp-ui-timezone-dropdown":
     "Timezone dropdown. It draws the border and the focus ring. The combobox is the `.tp-ui-timezone-selected` inside it.",
   "tp-ui-timezone-dropdown--open": "On `.tp-ui-timezone-dropdown` while the list is open.",
-  "tp-ui-timezone-label": "Label of the timezone dropdown (`timezone.label`).",
+  "tp-ui-timezone-label": "Label of the timezone dropdown (`labels.timezone`).",
   "tp-ui-timezone-menu": "List of timezones (`role=\"listbox\"`).",
   "tp-ui-timezone-option": "One timezone in the list.",
   "tp-ui-timezone-selected":
@@ -149,14 +149,14 @@ const ADDED_WHEN: Record<string, string> = {
   disabled:
     "The control cannot be used now. Set on your input and the other `.tp-ui-open-element` elements while the picker is open (not inline), on Clear while there is nothing to clear, on OK while the time is excluded by `clock.disabledTime` or was just cleared, on OK in range mode until From and To make a valid range, and on the To tab until From has a time. Clear, OK and the To tab also get `aria-disabled=\"true\"`.",
   expanded:
-    "The clock view is shown. Set on the elements of the modal when the picker opens, unless `ui.mobile` opens the keyboard view, and again when the user switches back to the clock.",
+    "The clock view is shown. Set on the elements of the modal when the picker opens, unless `ui.initialView` is `'keyboard'`, and again when the user switches back to the clock.",
   "is-center":
     "On the `.tp-ui-wheel-item` in the middle of its column, which is the selected value. It also gets `aria-selected=\"true\"`.",
   "is-disabled":
     "On a `.tp-ui-wheel-item` that `clock.disabledTime` excludes, together with `aria-disabled=\"true\"`. With `wheel.hideDisabled` these items are removed instead.",
   "is-dragging": "On a `.tp-ui-wheel-column` while it is dragged with a pointer.",
   mobile:
-    "The keyboard view is shown. With `ui.mobile` the picker opens in this view and most of its elements carry the class. The view switch in the footer adds or removes it on `.tp-ui-wrapper`, the header and the time fields.",
+    "The keyboard view is shown. With `ui.initialView: 'keyboard'` the picker opens in this view and most of its elements carry the class. The view switch in the footer adds or removes it on `.tp-ui-wrapper`, the header and the time fields.",
   none: "On `.tp-ui-tips-wrapper-24h` while minutes or seconds are on the dial. It hides the inner ring of the 24-hour clock.",
   removed: "On `.tp-ui-modal` when `ui.backdrop` is `false`. It makes the backdrop transparent. Not used in inline mode.",
   "scale-in":

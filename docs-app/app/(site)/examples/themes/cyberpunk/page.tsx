@@ -14,7 +14,7 @@ export default function CyberpunkPage() {
 
       <Section title="Cyberpunk Theme">
         <p>
-          Bold cyberpunk design with neon accents:
+          Cyan accents and borders on a dark indigo background:
         </p>
         <TimepickerExample
           themeControl

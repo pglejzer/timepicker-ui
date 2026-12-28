@@ -3,7 +3,8 @@
   width: 100%;
   height: var(--space-7);
   overflow: hidden;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-1);
   background: var(--paper);
 }
 
@@ -35,13 +36,13 @@
   color: var(--paper);
 }
 
-.ink2 {
-  background: var(--ink-2);
-  color: var(--paper);
+.rim {
+  background: var(--rim);
+  color: var(--ink);
 }
 
-.ink3 {
-  background: var(--ink-3);
+/* --rim is mid grey in light and pale in dark, so the readable text colour swaps. */
+:global(:root.dark) .rim {
   color: var(--paper);
 }
 
@@ -74,12 +75,12 @@
 
 .minor {
   height: var(--space-1);
-  background: var(--ink-3);
+  background: var(--hair);
 }
 
 .major {
   height: var(--space-2);
-  background: var(--ink);
+  background: var(--rim);
 }
 
 .legend {
@@ -107,7 +108,7 @@
   flex: none;
   width: 10px;
   height: 10px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--rim);
 }
 
 .size {
@@ -118,7 +119,7 @@
 
 .share {
   margin-left: var(--space-1);
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 @media (min-width: 40rem) {

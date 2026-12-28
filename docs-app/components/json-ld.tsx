@@ -4,7 +4,7 @@ import {
   DATEPICKER_REPO_URL,
   DATEPICKER_VERSION,
 } from "@/lib/datepicker";
-import { SITE_URL } from "@/lib/seo-routes";
+import { SITE_URL, seoRoutes } from "@/lib/seo-routes";
 import { LIBRARY_VERSION } from "@/lib/site";
 
 /**
@@ -28,7 +28,7 @@ export function SoftwareApplicationJsonLd() {
     featureList: [
       "Analog clock, scroll wheel and compact-wheel UI modes",
       "12 built-in themes",
-      "First-class TypeScript types",
+      "TypeScript types",
       "Keyboard, ARIA and focus-trap accessibility",
       "Tree-shakeable range, timezone and wheel plugins",
       "SSR-safe",
@@ -102,7 +102,7 @@ export function DatepickerSoftwareApplicationJsonLd() {
       "10 built-in themes with light and dark detection",
       "Any Intl locale and RTL",
       "Keyboard and screen reader support",
-      "First-class TypeScript types",
+      "TypeScript types",
     ],
     keywords: [
       "date picker",
@@ -251,23 +251,21 @@ function humanize(segment: string): string {
 export function JsonLdBreadcrumb({ pathname }: { pathname: string }) {
   const segments = pathname.split("/").filter(Boolean);
 
+  const crumbs = segments
+    .map((segment, index) => ({
+      name: humanize(segment),
+      href: "/" + segments.slice(0, index + 1).join("/"),
+    }))
+    .filter(({ href }) => seoRoutes.some((route) => route.path === href));
+
   const itemListElement = [
-    {
-      "@type": "ListItem" as const,
-      position: 1,
-      name: "Home",
-      item: SITE_URL,
-    },
-    ...segments.map((segment, index) => {
-      const href = "/" + segments.slice(0, index + 1).join("/");
-      return {
-        "@type": "ListItem" as const,
-        position: index + 2,
-        name: humanize(segment),
-        item: `${SITE_URL}${href}`,
-      };
-    }),
-  ];
+    { name: "Home", item: SITE_URL },
+    ...crumbs.map(({ name, href }) => ({ name, item: `${SITE_URL}${href}` })),
+  ].map((crumb, index) => ({
+    "@type": "ListItem" as const,
+    position: index + 1,
+    ...crumb,
+  }));
 
   const data = {
     "@context": "https://schema.org",

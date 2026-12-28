@@ -30,7 +30,7 @@ picker.create();`}
 
       <Section title="With Options">
         <p>
-          Add custom options to personalize your timepicker:
+          Pass options as the second argument:
         </p>
         <TimepickerExample
           display="field"
@@ -101,7 +101,7 @@ picker.create();`}
 
       <Section title="React Integration">
         <p>
-          Use timepicker in React applications with proper instance management:
+          In React, create the picker in an effect and destroy it on unmount:
         </p>
         <CodeBlock
           code={`import { useEffect, useRef, useMemo } from 'react';
@@ -144,7 +144,7 @@ function TimePickerComponent() {
 
       <Section title="Vue Integration">
         <p>
-          Use timepicker in Vue applications with proper cleanup:
+          In Vue, create the picker in onMounted and destroy it in onUnmounted:
         </p>
         <CodeBlock
           code={`<template>
