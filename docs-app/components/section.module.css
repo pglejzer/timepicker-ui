@@ -20,6 +20,7 @@ header + .section > .head,
   padding: 0;
   border: 0;
   font-size: var(--text-h2);
+  scroll-margin-top: var(--space-3);
 }
 
 .anchor {
@@ -36,7 +37,7 @@ header + .section > .head,
 }
 
 .description {
-  max-width: var(--measure);
-  margin-bottom: var(--space-4);
+  max-width: 56ch;
+  margin: 0 0 var(--space-4);
   color: var(--ink-2);
 }

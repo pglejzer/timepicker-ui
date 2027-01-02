@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ReactNode } from "react";
+import choices from "@/components/choices.module.css";
 import demo from "@/components/demo-controls.module.css";
 import { Figure } from "@/components/figure";
 import { PickerSkeleton, type PickerMode } from "@/components/picker-skeleton";
@@ -122,11 +123,12 @@ export function TimepickerExample({
           </button>
         )}
         {showSwitch && (
-          <span role="group" aria-label="Preview" className={demo.switch}>
+          <span role="group" aria-label="Preview" className={choices.track}>
             {PREVIEWS.map((item) => (
               <button
                 key={item.value}
                 type="button"
+                className={choices.choice}
                 aria-pressed={preview === item.value}
                 onClick={() => choosePreview(item.value)}
               >

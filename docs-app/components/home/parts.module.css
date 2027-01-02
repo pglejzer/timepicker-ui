@@ -1,182 +1,294 @@
-/* Under 48rem: heading, then one frame of picker, list, sentence and code. */
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.root {
+  padding-block-start: var(--space-9);
+}
+@media (min-width: 1024px) {
+  .root {
+    padding-block-start: var(--space-10);
+  }
+}
+
+.box {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
 .title {
-  margin-bottom: var(--space-5);
+  max-width: 28ch;
+  margin-block-end: var(--space-6);
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@media (min-width: 769px) {
+  .title {
+    margin-block-end: var(--space-7);
+    font-size: var(--text-h2-home);
+  }
 }
 
 .class {
-  padding-inline: 6px;
-  border-radius: var(--radius-1);
-  background: var(--raised);
+  padding: 0;
+  background: none;
   white-space: nowrap;
 }
 
-.stage {
-  display: flex;
-  justify-content: safe center;
-  padding: var(--space-4) var(--space-3);
-  overflow-x: auto;
-  border: 1px solid var(--hair);
-  border-bottom: 0;
-  border-radius: var(--radius-3) var(--radius-3) 0 0;
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-5) var(--space-4);
+  border-radius: var(--radius-3);
   background: var(--scene);
+  color: var(--ink);
+}
+@media (min-width: 769px) {
+  .panel {
+    gap: var(--space-6);
+    padding-block: var(--space-7) var(--space-6);
+  }
+}
+
+/* Under 1024 px the picker, then the pills, the chosen hint and the code that follows them. From there
+   the options and the picker lie in one cell: the options in the columns the picker leaves free. */
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  row-gap: var(--space-4);
+}
+@media (min-width: 1024px) {
+  .stage {
+    padding-inline: var(--space-4);
+  }
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-self: stretch;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--space-4);
+  border: 0;
+}
+@media (min-width: 1024px) {
+  .choice {
+    display: grid;
+    grid-area: 1/1;
+    grid-template-columns: minmax(0, 1fr) var(--tp-size-wrapper) minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    place-content: space-between stretch;
+    column-gap: var(--space-5);
+    padding: 0;
+    pointer-events: none;
+  }
+}
+
+/* One thing to press: the pill with the option's name and, from 1024 px, its hint under it. */
+.option {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  user-select: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* clock.type, the one chosen at the start, comes first. Not in the grid, where the places count. */
+@media (max-width: 1023px) {
+  .option:nth-of-type(5) {
+    order: -1;
+  }
+}
+/* Each side leans to the picker. */
+@media (min-width: 1024px) {
+  .option {
+    align-items: flex-end;
+    justify-self: end;
+    text-align: right;
+    /* clock.discreteHourJump stands 18 px up, so its line passes between the numerals 9 and 10. */
+  }
+  .option:nth-of-type(3) {
+    top: -18px;
+  }
+  .option:nth-of-type(n + 5) {
+    grid-column: 3;
+    align-items: flex-start;
+    justify-self: start;
+    text-align: left;
+  }
+}
+.option:hover .pill {
+  background: color-mix(in srgb, var(--paper) 88%, var(--ink));
+}
+.option:has(:focus-visible) .pill {
+  outline: var(--tp-outline-width-thick) solid var(--ink);
+  outline-offset: var(--tp-outline-width-thick);
+}
+.option:has(:checked) .pill {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-weight: 600;
+}
+.option:has(:checked) .note {
+  color: var(--ink);
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  min-height: var(--tp-size-button-min);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+}
+@media (min-width: 1024px) {
+  .pill {
+    padding-inline: var(--space-4);
+  }
+}
+
+.note {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .note {
+    display: block;
+    max-width: 30ch;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: var(--leading-heading);
+    text-wrap: pretty;
+  }
+}
+
+/* Two lines of room, so the code does not move from one part to another. */
+.hint {
+  justify-self: start;
+  min-height: 2lh;
+  max-width: 40ch;
+  padding-inline: var(--space-4);
+  font-size: var(--text-body);
+  line-height: var(--leading-heading);
+  text-wrap: pretty;
+}
+@media (min-width: 1024px) {
+  .hint {
+    display: none;
+  }
 }
 
 .host {
   position: relative;
-  flex: none;
+  max-width: 100%;
 }
-
+@media (min-width: 1024px) {
+  .host {
+    grid-area: 1/1;
+  }
+}
+/* Narrower than its 328 px the library's inline wrapper takes the box's width. Never zoom or scale
+   a picker: its clock measures itself unscaled. */
+.host > div {
+  max-width: 100%;
+}
 /* The style rule that the code window shows for this part. */
 .host[data-part=".tp-ui-wrapper"] :global(.tp-ui-wrapper) {
-  border-radius: 8px;
+  border-radius: var(--tp-radius-md);
 }
 
+.line {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .line {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+}
+
+/* The line and the outline have an edge in the page's ground: they cross the panel and the picker. */
+.halo {
+  stroke: var(--paper);
+  stroke-width: calc(3 * var(--tp-border-width-thick));
+  stroke-linecap: round;
+}
+
+.stroke {
+  stroke: var(--ink);
+  stroke-width: var(--tp-border-width-thick);
+  stroke-linecap: round;
+}
+
+/* A small corner: the line often ends on one. */
 .outline {
   position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  border: var(--tp-border-width-thick) solid var(--paper);
   border-radius: var(--radius-1);
-  outline: 2px solid var(--accent);
-  outline-offset: var(--space-1);
+  outline: var(--tp-outline-width) solid var(--ink);
   pointer-events: none;
-  transition-property: left, top, width, height;
-  transition-duration: var(--dur);
-  transition-timing-function: var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .outline {
+    transition-property: left, top, width, height;
+    transition-duration: var(--dur);
+    transition-timing-function: var(--ease);
+  }
 }
 
-/* Around the whole picker the line stands clear of its own rounded edge. */
-.outline[data-all] {
-  outline-offset: var(--space-2);
-}
-
-/* Side lines only on a phone: they carry the frame from the picker to the code. */
-.list,
-.sentence {
-  border-inline: 1px solid var(--hair);
-}
-
-.list {
-  display: grid;
+.source {
+  width: 100%;
+  max-width: calc(2 * var(--tp-size-wrapper));
   min-width: 0;
-  margin: 0;
-  padding: 0 var(--space-2);
-  border-block: 0;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
 }
-
-.option {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-content: center;
-  align-items: center;
-  column-gap: var(--space-2);
-  min-height: 44px;
-  padding: 10px var(--space-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-2);
-  line-height: 1.4;
-  cursor: pointer;
-}
-
-.option:hover {
-  border-color: var(--rim);
-}
-
-.option:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.option input {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  accent-color: var(--accent);
-}
-
-.name {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-/* Hidden on a phone, it still describes its radio. */
-.hint {
-  display: none;
-  grid-column: 2;
-  color: var(--ink-2);
-  text-wrap: pretty;
-}
-
-.option:has(input:checked) .hint {
-  color: var(--ink);
-}
-
-/* Two lines of room, so the code does not move from one part to another. */
-.sentence {
-  min-height: calc(2lh + var(--space-4));
-  padding: var(--space-2) var(--space-4);
-  line-height: 1.4;
+@media (min-width: 1024px) {
+  .source {
+    padding-inline: var(--space-3);
+  }
 }
 
 /* Five lines of room, whatever the part. */
-.grid .code {
-  border-radius: 0 0 var(--radius-3) var(--radius-3);
-}
-
-.grid .code pre {
+.code pre {
   min-height: calc(5lh + 2 * var(--space-4));
+}
+/* "Copy" stands at the window's edge: its ring is drawn inside, on the window's dark ground. */
+.code button:focus-visible {
+  outline-offset: calc(-1 * var(--tp-outline-width));
 }
 
 .caption {
-  margin-top: var(--space-2);
-  color: var(--ink-2);
+  margin-block-start: var(--space-2);
   font-size: var(--text-small);
-}
-
-@media (min-width: 48rem) {
-  .grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto auto auto auto 1fr;
-    column-gap: var(--space-6);
-    align-items: start;
-  }
-
-  .title {
-    grid-area: 1 / 1 / 2 / 6;
-  }
-
-  .stage {
-    grid-area: 1 / 6 / 3 / 13;
-    padding-block: var(--space-6);
-  }
-
-  .list {
-    grid-area: 2 / 1 / 6 / 6;
-    gap: var(--space-1);
-    padding: 0;
-    border: 0;
-  }
-
-  .option {
-    padding-block: 14px;
-  }
-
-  .hint {
-    display: block;
-  }
-
-  .sentence {
-    display: none;
-  }
-
-  .code {
-    grid-area: 3 / 6 / 4 / 13;
-  }
-
-  .caption {
-    grid-area: 4 / 6 / 5 / 13;
-  }
 }

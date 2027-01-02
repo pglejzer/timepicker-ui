@@ -38,8 +38,8 @@ function readPalette(): Palette {
   return {
     axis: cssVar("--ink-2"),
     grid: cssVar("--hair"),
-    core: cssVar("--ink"),
-    full: cssVar("--rim"),
+    core: cssVar("--figure-blue-wall"),
+    full: cssVar("--ink"),
     text: cssVar("--ink"),
     cursor: cssVar("--raised"),
   };
@@ -118,7 +118,7 @@ export function BarChart({ data }: { data: GroupedDatum[] }) {
                 fontVariantNumeric: "tabular-nums",
               }}
               labelStyle={{ color: p.text, fontWeight: 600, marginBottom: 4 }}
-              itemStyle={{ fontVariantNumeric: "tabular-nums" }}
+              itemStyle={{ color: p.text, fontVariantNumeric: "tabular-nums" }}
               formatter={(value, name) => [
                 formatBytes(typeof value === "number" ? value : 0),
                 name === "core" ? "Core" : "Full",
@@ -131,7 +131,7 @@ export function BarChart({ data }: { data: GroupedDatum[] }) {
               iconType="square"
               iconSize={10}
               formatter={(value: string) => (
-                <span style={{ color: p.axis, fontSize: "var(--text-small)" }}>
+                <span style={{ color: p.text, fontSize: "var(--text-small)" }}>
                   {value === "core" ? "Core" : "Full"}
                 </span>
               )}

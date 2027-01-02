@@ -1,9 +1,8 @@
-.tree {
+.root {
   display: grid;
   gap: var(--space-3);
 }
-
-.summary {
+.title {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,29 +13,27 @@
   font-weight: 600;
   list-style: none;
   cursor: pointer;
+  user-select: none;
 }
-
-.summary::-webkit-details-marker {
+.title::-webkit-details-marker {
   display: none;
 }
-
-.summary > svg {
+.title svg {
   flex-shrink: 0;
   color: var(--ink-2);
 }
-
-.group[open] > .summary > svg {
+.title:hover {
+  background: var(--canvas);
+}
+.group[open] .title svg {
   transform: rotate(90deg);
 }
-
 .list {
   margin: 0;
-  padding: 0 0 var(--space-2);
+  padding: 0;
   list-style: none;
 }
-
 .link {
-  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -45,40 +42,17 @@
   border-radius: var(--radius-1);
   color: var(--ink-2);
   text-decoration: none;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
 }
-
 .link:hover {
+  background: var(--canvas);
+  color: var(--ink);
+}
+.link[aria-current=page] {
   background: var(--raised);
   color: var(--ink);
+  font-weight: 600;
 }
-
-.link[aria-current="page"] {
-  background: var(--accent-soft);
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.link[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  top: var(--space-1);
-  bottom: var(--space-1);
-  left: 0;
-  border-left: 3px solid var(--accent);
-}
-
 .badge {
-  color: var(--ink-2);
   font-size: var(--text-small);
   font-weight: 400;
-}
-
-@media (min-width: 60rem) {
-  .summary,
-  .link {
-    min-height: 32px;
-  }
 }

@@ -1,27 +1,70 @@
-/* The 1px gap over a --hair ground draws only the lines between the figures. */
-.stats {
+.overview {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--hair);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
 }
 
-.stat {
+/* The figure stands on the panel's lower padding: its shadow falls there, the text ends above. */
+.core {
+  --figure-shade: var(--figure-green-wall);
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: var(--space-4);
-  background: var(--paper);
+  justify-content: center;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  border-radius: var(--radius-3);
+  background: var(--figure-green);
+  color: var(--figure-ink);
+}
+
+.core dl {
+  display: flex;
+  flex-direction: column;
+  padding-right: var(--space-9);
+}
+
+.coreLabel {
+  font-size: var(--text-h3);
+  font-weight: 600;
+}
+
+.size {
+  order: -1;
+  font-size: var(--text-h1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+}
+
+.lifter {
+  --figure-limb: var(--figure-ink);
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-7);
+  width: var(--space-9);
+}
+
+.others {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  padding-inline: var(--space-5);
+}
+
+.other {
+  display: flex;
+  flex-direction: column;
 }
 
 .label {
-  font-size: var(--text-body);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .value {
   order: -1;
-  font-size: var(--text-h1);
-  font-weight: 500;
+  font-size: var(--text-h2);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: var(--leading-heading);
 }
@@ -32,7 +75,7 @@
 }
 
 .heading {
-  margin: var(--space-6) 0 var(--space-3);
+  margin-bottom: var(--space-3);
   font-size: var(--text-h3);
 }
 
@@ -43,8 +86,29 @@
   list-style: none;
 }
 
-@media (min-width: 60rem) {
-  .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+@media (min-width: 769px) {
+  .core {
+    min-height: 264px;
+    padding-bottom: var(--space-8);
+  }
+
+  .core dl {
+    padding-right: 144px;
+  }
+
+  .lifter {
+    bottom: var(--space-8);
+    width: 144px;
+  }
+
+  .others {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .overview {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
   }
 }

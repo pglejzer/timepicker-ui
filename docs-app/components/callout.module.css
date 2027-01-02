@@ -1,8 +1,8 @@
 .callout {
   max-width: var(--measure);
   margin: var(--space-5) 0 var(--space-6);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-3);
 }
 
 .callout:has(pre, table, figure) {
@@ -10,8 +10,7 @@
 }
 
 .callout[data-tone="note"] {
-  border: 1px solid var(--hair);
-  background: var(--paper);
+  background: var(--raised);
 }
 
 .callout[data-tone="tip"] {
@@ -26,9 +25,15 @@
   background: var(--danger-soft);
 }
 
-.label {
-  margin-bottom: var(--space-1);
+.callout .label {
+  margin: 0 0 var(--space-1);
   font-weight: 600;
+}
+
+/* No code ground on a tinted panel: a second box on it. */
+.body :not(pre) > code {
+  padding: 0;
+  background: none;
 }
 
 .body > :last-child {

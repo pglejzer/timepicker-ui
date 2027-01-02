@@ -9,6 +9,15 @@
 .status {
   flex: none;
   min-width: 4ch;
-  color: var(--ink-2);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--figure-green);
+  color: var(--figure-ink);
   font-size: var(--text-small);
+  font-weight: 600;
+  text-align: center;
+}
+
+.failed {
+  background: var(--figure-orange);
 }

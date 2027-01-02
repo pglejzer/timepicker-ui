@@ -25,7 +25,7 @@ export function SiteHeader() {
   const isDark = useDarkMode();
 
   return (
-    <header className={styles.header}>
+    <header className={styles.root}>
       <div className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="timepicker-ui home">
           <Logo size={20} />
@@ -37,7 +37,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className={styles.navLink}
+              className={styles.link}
               aria-current={item.match(pathname) ? "page" : undefined}
             >
               {item.label}
@@ -54,22 +54,22 @@ export function SiteHeader() {
             aria-keyshortcuts="Control+K Meta+K"
           >
             <SearchIcon size={18} />
-            <span className={styles.searchLabel} aria-hidden="true">
+            <span className={styles.searchText} aria-hidden="true">
               Search the docs
             </span>
-            <kbd className={styles.kbd} aria-hidden="true">
+            <kbd className={styles.key} aria-hidden="true">
               ⌘K
             </kbd>
           </button>
-          <a href={NPM_URL} target="_blank" rel="noreferrer" className={styles.version}>
+          <a href={NPM_URL} target="_blank" rel="noreferrer" className={`${styles.link} ${styles.wide}`}>
             {LIBRARY_VERSION}
           </a>
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className={styles.textLink}>
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className={`${styles.link} ${styles.wide}`}>
             GitHub
           </a>
           <button
             type="button"
-            className={styles.iconButton}
+            className={styles.icon}
             onClick={toggleDarkMode}
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
           >
@@ -77,7 +77,7 @@ export function SiteHeader() {
           </button>
           <button
             type="button"
-            className={`${styles.iconButton} ${styles.menuButton}`}
+            className={`${styles.icon} ${styles.menu}`}
             onClick={openMenu}
             aria-label="Open navigation"
             aria-haspopup="dialog"

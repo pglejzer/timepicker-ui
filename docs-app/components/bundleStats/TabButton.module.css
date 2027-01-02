@@ -1,4 +1,12 @@
 .tab {
-  composes: tab from "../tabs.module.css";
+  composes: choice from "../choices.module.css";
+  min-height: var(--tp-size-button-min);
+  padding-inline: var(--space-5);
   white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+}
+
+.tab:focus-visible {
+  outline-offset: 2px;
 }

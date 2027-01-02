@@ -1,18 +1,51 @@
-/* The next section's top padding is the space under this one. */
-.features {
-  padding-bottom: 0;
+.root {
+  padding-top: var(--space-9);
+  color: var(--ink);
+}
+
+.box {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
 .head {
   display: grid;
-  gap: var(--space-4);
-  margin-bottom: 40px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4) var(--space-5);
+}
+
+.title {
+  grid-column: 1/-1;
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  grid-column: 1/-1;
+  max-width: 46ch;
+  margin-bottom: var(--space-6);
+  color: var(--ink-2);
+  font-size: var(--text-lede);
+}
+.lead code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-1);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+.lead a {
+  color: var(--ink);
+}
+
+.figure {
+  display: none;
 }
 
 .list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -21,46 +54,86 @@
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-content: start;
   align-items: baseline;
-  gap: var(--space-1) var(--space-4);
-  padding-block: var(--space-3);
+  column-gap: var(--space-4);
+  padding-block: var(--space-4) var(--space-2);
   border-top: 1px solid var(--hair);
 }
 
 .feature {
+  grid-column: 1/-1;
+  font-size: var(--text-h3);
   font-weight: 500;
-}
-
-.option,
-.how {
-  grid-column: 1;
-  justify-self: start;
+  line-height: var(--leading-heading);
+  text-wrap: pretty;
 }
 
 .option {
-  padding: 0;
-  background: none;
-  font-size: var(--text-body);
-}
-
-.how {
   color: var(--ink-2);
+  font-size: var(--text-small);
+}
+.option code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-1);
+  background: var(--raised);
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
-/* level with the feature, so the option falls under it */
 .docs {
-  grid-column: 2;
-  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
   justify-self: end;
-  padding-block: var(--space-1);
+  gap: var(--space-1);
+  min-height: var(--tp-size-button-min);
+  color: var(--ink);
 }
 
-/* filled down each column, so the rows of both columns share their tracks */
+@media (min-width: 600px) {
+  .lead {
+    grid-column: 1;
+  }
+  .figure {
+    display: block;
+    grid-area: 2/2;
+    align-self: end;
+    width: var(--space-10);
+    margin: 0 0 var(--space-8) var(--space-9);
+  }
+}
 @media (min-width: 769px) {
+  .title {
+    grid-column: 1;
+    align-self: end;
+    font-size: var(--text-h2-home);
+  }
+  .figure {
+    grid-row: 1/span 2;
+  }
+}
+@media (min-width: 769px) and (max-width: 1023px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 15rem 11rem;
+    column-gap: var(--space-6);
+    padding-block: var(--space-3);
+  }
+  .feature {
+    grid-column: auto;
+  }
+}
+@media (min-width: 1024px) {
+  .root {
+    padding-top: var(--space-10);
+  }
   .list {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(5, auto);
     grid-auto-flow: column;
+    column-gap: var(--space-7);
+  }
+  .row {
+    align-content: space-between;
+    padding-block: var(--space-3) var(--space-1);
   }
 }

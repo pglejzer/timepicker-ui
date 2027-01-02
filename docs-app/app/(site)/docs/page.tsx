@@ -2,7 +2,7 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
-import { Callout } from "@/components/callout";
+import styles from "./page.module.css";
 
 export const metadata = buildMetadata({
   title: "Documentation",
@@ -56,13 +56,13 @@ const browsers = [
 
 export default function DocsPage() {
   return (
-    <div>
+    <div className={styles.root}>
       <PageHeader
         title="Documentation"
         description="How to install, configure, and use timepicker-ui."
       />
 
-      <dl>
+      <dl className={styles.ways}>
         {cards.map((c) => (
           <div key={c.href}>
             <dt>
@@ -73,25 +73,32 @@ export default function DocsPage() {
         ))}
       </dl>
 
-      <Section title="Features">
-        <ul>
-          {features.map((feature) => (
-            <li key={feature}>{feature}</li>
-          ))}
-        </ul>
-      </Section>
+      <div className={styles.lists}>
+        {/* A `div` around each makes both sections first children, so the headings start on one line. */}
+        <div>
+          <Section title="Features">
+            <ul>
+              {features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+          </Section>
+        </div>
 
-      <Section title="Browser support">
-        <ul>
-          {browsers.map((browser) => (
-            <li key={browser}>{browser}</li>
-          ))}
-        </ul>
-      </Section>
+        <div>
+          <Section title="Browser support">
+            <ul>
+              {browsers.map((browser) => (
+                <li key={browser}>{browser}</li>
+              ))}
+            </ul>
+          </Section>
+        </div>
+      </div>
 
-      <Callout title="License">
-        MIT - free for personal and commercial use.
-      </Callout>
+      <p className={styles.license}>
+        <strong>License</strong> MIT - free for personal and commercial use.
+      </p>
     </div>
   );
 }

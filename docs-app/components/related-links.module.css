@@ -1,13 +1,13 @@
 .related {
   max-width: var(--measure);
-  margin: var(--space-3) 0 var(--space-4);
+  margin: var(--space-3) 0 0;
   color: var(--ink-2);
   font-size: var(--text-small);
-  line-height: 1.5;
   overflow-wrap: break-word;
 }
 
 .related a {
   color: var(--ink);
   text-decoration-line: underline;
+  text-decoration-color: var(--accent);
 }

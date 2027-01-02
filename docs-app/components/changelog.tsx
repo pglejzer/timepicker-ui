@@ -58,7 +58,7 @@ export function ChangeSection({
 }) {
   return (
     <>
-      <h3 className={styles.category}>
+      <h3 className={styles.category} data-kind={label.split(" ")[0].toLowerCase()}>
         {breaking ? (
           <strong className={styles.breaking}>{label}</strong>
         ) : (

@@ -18,3 +18,46 @@
   color: var(--ink-2);
   font-size: var(--text-small);
 }
+
+.wrap {
+  margin-top: var(--space-3);
+  overflow-x: auto;
+}
+
+/* Sizes are compared down a column, so this stays a table on a phone too. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.table :is(th, td) {
+  padding: var(--space-3) var(--space-1);
+  border-bottom: 1px solid var(--hair);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.table thead th {
+  padding-block: var(--space-2);
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.table tbody :is(th, td) {
+  font-family: var(--font-mono);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table td {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.table .total td {
+  color: var(--ink);
+  font-weight: 600;
+}

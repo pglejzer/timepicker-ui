@@ -2,7 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { findNavMeta, type NavSection } from "@/lib/nav";
+import { ChevronRightIcon } from "@/components/icons";
+import { NavTree } from "@/components/nav-tree";
+import type { NavSection } from "@/lib/nav";
 import { slugify } from "@/lib/slugify";
 import styles from "./toc.module.css";
 
@@ -99,32 +101,47 @@ export function Toc() {
   );
 }
 
-export function TocBar({ sections }: { sections: NavSection[] }) {
-  const pathname = usePathname() ?? "";
+/** The rows that unfold, on a narrow screen, what a wider one shows at the sides. */
+export function TocBar({ sections, navLabel }: { sections: NavSection[]; navLabel: string }) {
   const { headings, active } = useHeadings();
   const detailsRef = useRef<HTMLDetailsElement>(null);
-  const { section, title } = findNavMeta(sections, pathname);
-  const trail = [section, title].filter(Boolean).join(" / ");
-
-  if (!trail && headings.length < 2) return null;
 
   return (
-    <div className={styles.bar}>
-      <span className={styles.trail}>{trail}</span>
-      {headings.length >= 2 && (
-        <details ref={detailsRef} className={styles.disclosure}>
-          <summary className={styles.summary}>On this page</summary>
-          <nav aria-label="On this page" className={styles.panel}>
-            <HeadingList
-              headings={headings}
-              active={active}
-              onJump={() => {
-                if (detailsRef.current) detailsRef.current.open = false;
-              }}
-            />
+    <>
+      <div className={`${styles.fold} ${styles.foldNav}`}>
+        <details
+          onClick={(event) => {
+            if ((event.target as Element).closest("a")) event.currentTarget.open = false;
+          }}
+        >
+          <summary className={styles.summary}>
+            {navLabel}
+            <ChevronRightIcon size={16} />
+          </summary>
+          <nav aria-label={navLabel} className={styles.panel}>
+            <NavTree sections={sections} />
           </nav>
         </details>
+      </div>
+      {headings.length >= 2 && (
+        <div className={`${styles.fold} ${styles.foldToc}`}>
+          <details ref={detailsRef}>
+            <summary className={styles.summary}>
+              On this page
+              <ChevronRightIcon size={16} />
+            </summary>
+            <nav aria-label="On this page" className={styles.panel}>
+              <HeadingList
+                headings={headings}
+                active={active}
+                onJump={() => {
+                  if (detailsRef.current) detailsRef.current.open = false;
+                }}
+              />
+            </nav>
+          </details>
+        </div>
       )}
-    </div>
+    </>
   );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CodeBlock } from "@/components/code-block";
 import { JsonLdBreadcrumb } from "@/components/json-ld";
 import { ChangeSection, ChangelogSwitcher, Release } from "@/components/changelog";
+import styles from "./page.module.css";
 
 export const metadata = buildMetadata({
   title: "Changelog",
@@ -1439,9 +1440,9 @@ export default function ChangelogPage() {
 
       <ChangelogSwitcher current="library" />
 
-      <Callout title="Current Version">
-        <strong>v4.8.1</strong> - Released December 28, 2026
-      </Callout>
+      <p className={styles.current}>
+        Current Version <strong>v4.8.1</strong> - Released December 28, 2026
+      </p>
 
       <Release title="Version 4.8.1 - December 28, 2026">
         <ChangeSection label="Fixed" items={CHANGELOG_481.fixed} />
@@ -1454,7 +1455,7 @@ export default function ChangelogPage() {
       </Release>
 
       <Release title="Version 4.7.0 - November 11, 2026">
-        <Callout title="Check before upgrading" tone="danger">
+        <Callout title="Check before upgrading" tone="warning">
           <p>
             These changes can affect an existing setup. Each one is described
             under Changed or Fixed.
@@ -1521,7 +1522,7 @@ export default function ChangelogPage() {
       </Release>
 
       <Release title="Version 4.5.0 - October 14, 2026">
-        <Callout title="Check before upgrading" tone="danger">
+        <Callout title="Check before upgrading" tone="warning">
           <p>
             These changes can affect an existing setup. Each one is described
             under Changed.

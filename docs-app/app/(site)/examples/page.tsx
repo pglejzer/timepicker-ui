@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
 import { Callout } from "@/components/callout";
 import { TimepickerExample } from "@/components/examples/timepicker-example";
-import { examplesNav } from "@/lib/nav";
+import { examplesNav, type NavSection } from "@/lib/nav";
 import styles from "./page.module.css";
 
 // Page folders whose name differs from the theme name.
@@ -14,12 +14,26 @@ const THEME_OF_SLUG: Record<string, string> = { "material-2": "m2", "material-3"
 
 function thumbOf(href: string): string {
   const slug = href.slice(href.lastIndexOf("/") + 1);
-  return `/pickers/thumb-${THEME_OF_SLUG[slug] ?? slug}.webp`;
+  return `/pickers/theme-${THEME_OF_SLUG[slug] ?? slug}.webp`;
+}
+
+function headingOf({ title, links }: NavSection) {
+  return (
+    <h2>
+      {title} <span className={styles.count}>{links.length}</span>
+    </h2>
+  );
 }
 
 export default function ExamplesPage() {
+  // The lists of examples come first, the themes after them.
+  const themes = examplesNav.find((group) => group.title === "Themes")!;
+  const lists = examplesNav
+    .filter((group) => group !== themes)
+    .map((group) => ({ ...group, links: group.links.filter((link) => link.href !== "/examples") }));
+
   return (
-    <div>
+    <div className={styles.root}>
       <PageHeader
         title="Examples"
         description="Working configurations you can copy into your project."
@@ -31,36 +45,40 @@ export default function ExamplesPage() {
         see that.
       </p>
 
-      <nav aria-label="All examples" className={styles.catalog}>
-        {examplesNav.map((group) => {
-          const themes = group.title === "Themes";
-          const links = group.links.filter((link) => link.href !== "/examples");
-          return (
-            <section key={group.title} className={themes ? `${styles.group} ${styles.themes}` : styles.group}>
-              <h2 className={styles.groupTitle}>
-                {group.title} <span className={styles.count}>{links.length}</span>
-              </h2>
-              <ul className={themes ? styles.gallery : styles.links}>
-                {links.map((link) => (
+      <nav aria-label="All examples">
+        <div className={styles.groups}>
+          {lists.map((group) => (
+            <section key={group.title}>
+              {headingOf(group)}
+              <ul>
+                {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className={themes ? styles.tile : undefined}>
-                      {themes && (
-                        <Image
-                          src={thumbOf(link.href)}
-                          alt=""
-                          width={200}
-                          height={267}
-                          sizes="(min-width: 40rem) 200px, 45vw"
-                        />
-                      )}
-                      {link.title}
-                    </Link>
+                    <Link href={link.href}>{link.title}</Link>
                   </li>
                 ))}
               </ul>
             </section>
-          );
-        })}
+          ))}
+        </div>
+        <section className={styles.themes}>
+          {headingOf(themes)}
+          <ul>
+            {themes.links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>
+                  <Image
+                    src={thumbOf(link.href)}
+                    alt=""
+                    width={328}
+                    height={532}
+                    sizes="(min-width: 60rem) 120px, 33vw"
+                  />
+                  {link.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </nav>
 
       <Callout title="React examples">

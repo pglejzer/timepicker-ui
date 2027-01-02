@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { fontText } from "./fonts";
+import { fontHead, fontText } from "./fonts";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "timepicker-ui/index.css";
@@ -11,7 +11,7 @@ import { OG_IMAGE } from "@/lib/metadata";
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#1d1f23" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b2440" },
   ],
 };
 
@@ -76,7 +76,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={fontText.variable}
+      className={`${fontText.variable} ${fontHead.variable}`}
     >
       <head>
         <script

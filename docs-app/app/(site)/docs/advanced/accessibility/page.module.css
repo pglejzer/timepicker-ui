@@ -1,6 +1,7 @@
 .keys kbd {
   padding: 0 var(--space-1);
-  border: 1px solid var(--hair);
+  border-radius: var(--radius-1);
+  background: var(--raised);
   font-size: var(--text-small);
 }
 

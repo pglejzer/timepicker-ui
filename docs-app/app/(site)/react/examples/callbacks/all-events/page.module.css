@@ -22,7 +22,7 @@
   max-height: 16rem;
   padding: var(--space-3);
   overflow-y: auto;
-  border: 1px solid var(--hair);
-  background: var(--paper);
+  border-radius: var(--radius-2);
+  background: var(--raised);
   overflow-wrap: anywhere;
 }

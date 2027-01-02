@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
+import { ChevronRightIcon, ExternalIcon } from "@/components/icons";
+import linkRows from "@/components/link-rows.module.css";
+import styles from "./page.module.css";
 
 export const metadata = buildMetadata({
   title: "React Time Picker",
@@ -18,7 +21,7 @@ export default function ReactPage() {
         description="A thin, SSR-safe React wrapper around timepicker-ui with TypeScript types."
       />
 
-      <dl>
+      <dl className={linkRows.pills}>
         <div>
           <dt>
             <a
@@ -27,6 +30,7 @@ export default function ReactPage() {
               rel="noopener noreferrer"
             >
               npm Package
+              <ExternalIcon size={16} />
             </a>
           </dt>
           <dd>View on npm registry</dd>
@@ -39,6 +43,7 @@ export default function ReactPage() {
               rel="noopener noreferrer"
             >
               GitHub Repository
+              <ExternalIcon size={16} />
             </a>
           </dt>
           <dd>Source code & issues</dd>
@@ -52,7 +57,7 @@ export default function ReactPage() {
       </dl>
 
       <h2>Features</h2>
-      <dl>
+      <dl className={styles.features}>
         {[
           {
             title: "Full TypeScript Support",
@@ -90,22 +95,31 @@ export default function ReactPage() {
       </dl>
 
       <h2>Next Steps</h2>
-      <dl>
+      <dl className={linkRows.rows}>
         <div>
           <dt>
-            <Link href="/react/installation">Installation</Link>
+            <Link href="/react/installation">
+              Installation
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Install timepicker-ui-react in your project</dd>
         </div>
         <div>
           <dt>
-            <Link href="/react/quick-start">Quick Start</Link>
+            <Link href="/react/quick-start">
+              Quick Start
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Get started with your first timepicker</dd>
         </div>
         <div>
           <dt>
-            <Link href="/react/examples">View Live Examples</Link>
+            <Link href="/react/examples">
+              View Live Examples
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Interactive demos with code samples</dd>
         </div>
@@ -116,14 +130,18 @@ export default function ReactPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Full Documentation
+              Full Documentation <ExternalIcon size={16} />
+              <ChevronRightIcon />
             </a>
           </dt>
           <dd>API reference, props, and advanced usage</dd>
         </div>
         <div>
           <dt>
-            <Link href="/docs">Core Library Documentation</Link>
+            <Link href="/docs">
+              Core Library Documentation
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Learn about timepicker-ui options and features</dd>
         </div>
@@ -131,4 +149,3 @@ export default function ReactPage() {
     </div>
   );
 }
-

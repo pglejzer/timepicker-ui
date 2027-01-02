@@ -18,6 +18,7 @@ import {
   type BundleData,
 } from "@/components/bundleStats";
 import bundleData from "@/public/bundle-data.json";
+import choices from "@/components/choices.module.css";
 import styles from "./page.module.css";
 
 const BUNDLE_DATA: BundleData = bundleData as BundleData;
@@ -92,12 +93,12 @@ export default function BundleStatsPage() {
 
   // Composition for the measuring-tape bar: Core + each plugin = Full.
   const compositionSegments = [
-    { label: "Core", bytes: rollupCore, tone: "ink" as const },
-    { label: "Range plugin", bytes: pluginRangeSize, tone: "rim" as const },
+    { label: "Core", bytes: rollupCore, tone: "blue" as const },
+    { label: "Range plugin", bytes: pluginRangeSize, tone: "yellow" as const },
     {
       label: "Timezone plugin",
       bytes: pluginTimezoneSize,
-      tone: "hair" as const,
+      tone: "red" as const,
     },
   ];
 
@@ -146,8 +147,8 @@ export default function BundleStatsPage() {
   };
 
   return (
-    <main id="main-content">
-      <div className={styles.inner}>
+    <main id="main-content" className={styles.page}>
+      <div className={styles.intro}>
         <PageHeader
           title="Bundle analysis"
           description="Sizes of the published core, full and lazy-loaded bundles in four bundlers, with gzip and brotli."
@@ -182,7 +183,9 @@ export default function BundleStatsPage() {
             },
           ]}
         />
+      </div>
 
+      <div className={styles.block}>
         <Section
           title="What makes up the full bundle"
           description="Core plus each lazy plugin, drawn to scale."
@@ -192,7 +195,9 @@ export default function BundleStatsPage() {
             total={rollupCore + pluginRangeSize + pluginTimezoneSize}
           />
         </Section>
+      </div>
 
+      <div className={styles.block}>
         <Section
           title="Core vs full, by bundler"
           description="Gzipped size of the minified core and full bundles."
@@ -204,8 +209,14 @@ export default function BundleStatsPage() {
             </p>
           )}
         </Section>
+      </div>
 
-        <div role="tablist" aria-label="Bundler results" className={styles.tablist}>
+      <div className={styles.bundlers}>
+        <div
+          role="tablist"
+          aria-label="Bundler results"
+          className={`${choices.track} ${styles.tablist}`}
+        >
           {tabs.map((t, i) => (
             <TabButton
               key={t.id}
@@ -230,7 +241,6 @@ export default function BundleStatsPage() {
             id="panel-rollup"
             aria-labelledby="tab-rollup"
             tabIndex={0}
-            className={styles.panel}
           >
             <BundleCards results={data.results.rollup} />
           </div>
@@ -242,7 +252,6 @@ export default function BundleStatsPage() {
             id="panel-vite"
             aria-labelledby="tab-vite"
             tabIndex={0}
-            className={styles.panel}
           >
             <BundleCards results={data.results.vite} />
           </div>
@@ -254,7 +263,6 @@ export default function BundleStatsPage() {
             id="panel-webpack"
             aria-labelledby="tab-webpack"
             tabIndex={0}
-            className={styles.panel}
           >
             {webpackCore > 0 ? (
               <BundleCards results={data.results.webpack} />
@@ -273,7 +281,6 @@ export default function BundleStatsPage() {
             id="panel-esbuild"
             aria-labelledby="tab-esbuild"
             tabIndex={0}
-            className={styles.panel}
           >
             {esbuildCore > 0 ? (
               <BundleCards results={data.results.esbuild} />
@@ -292,7 +299,7 @@ export default function BundleStatsPage() {
             id="panel-comparison"
             aria-labelledby="tab-comparison"
             tabIndex={0}
-            className={`${styles.panel} ${styles.comparison}`}
+            className={styles.comparison}
           >
             <ComparisonSection
               title="Base bundle sizes"
@@ -409,8 +416,8 @@ function BundleCards({ results }: { results: BundlerResults }) {
 function EmptyState({ label, command }: { label: string; command: string }) {
   return (
     <div className={styles.empty}>
-      <h3 className={styles.emptyTitle}>{label} results not generated</h3>
-      <p className={styles.emptyText}>
+      <h3>{label} results not generated</h3>
+      <p>
         Run the following in consumer-test to generate {label} bundle data:
       </p>
       <CodeBlock code={command} language="bash" />

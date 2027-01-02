@@ -4,8 +4,8 @@ import styles from "./CompositionBar.module.css";
 export interface CompositionSegment {
   label: string;
   bytes: number;
-  /** Segment fill, from the darkest to the lightest ink token. */
-  tone: "ink" | "rim" | "hair";
+  /** Segment fill, one of the figure colours. */
+  tone: "blue" | "yellow" | "red";
 }
 
 const TICKS = Array.from({ length: 21 }, (_, index) => index);

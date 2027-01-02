@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import type { DatepickerOptions } from "@pglejzer/datepicker-ui";
+import choices from "@/components/choices.module.css";
 import demo from "@/components/demo-controls.module.css";
 import { Figure } from "@/components/figure";
 import { CalendarIcon } from "@/components/icons";
@@ -101,11 +102,12 @@ export function DatepickerExample({
           </label>
         )}
         {switchable && (
-          <span role="group" aria-label="Preview" className={demo.switch}>
+          <span role="group" aria-label="Preview" className={choices.track}>
             {PREVIEWS.map((item) => (
               <button
                 key={item.value}
                 type="button"
+                className={choices.choice}
                 aria-pressed={preview === item.value}
                 onClick={() => setPreview(item.value)}
               >

@@ -12,21 +12,17 @@ export function Pager() {
 
   return (
     <nav aria-label="Previous and next page" className={styles.pager}>
-      {prev ? (
-        <Link href={prev.href} className={styles.link}>
-          <span className={styles.label}>Previous</span>
-          <span className={styles.title}>{prev.title}</span>
+      {prev && (
+        <Link href={prev.href} className={styles.turn}>
+          <span className={styles.turnLabel}>Previous</span>
+          <span className={styles.turnTitle}>{prev.title}</span>
         </Link>
-      ) : (
-        <span />
       )}
-      {next ? (
-        <Link href={next.href} className={`${styles.link} ${styles.next}`}>
-          <span className={styles.label}>Next</span>
-          <span className={styles.title}>{next.title}</span>
+      {next && (
+        <Link href={next.href} className={`${styles.turn} ${styles.turnNext}`}>
+          <span className={styles.turnLabel}>Next</span>
+          <span className={styles.turnTitle}>{next.title}</span>
         </Link>
-      ) : (
-        <span />
       )}
     </nav>
   );

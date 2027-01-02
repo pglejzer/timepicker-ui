@@ -1,110 +1,76 @@
-.catalog {
-  display: grid;
-  gap: var(--space-5);
-  margin-bottom: var(--space-7);
-  border: 0;
-}
-
-/* The React index is a dl: its groups drop the two columns and the line that prose gives a row. */
-.group {
-  display: block;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-}
-
-.groupTitle {
-  max-width: none;
-  margin: 0 0 var(--space-2);
-  padding: 0;
-  border: 0;
-  font-size: var(--text-h3);
-  font-weight: 600;
-}
-
-.count {
+.root .count {
   color: var(--ink-2);
   font-size: var(--text-small);
+  font-family: var(--font-text);
+  font-variant-numeric: tabular-nums;
   font-weight: 400;
+  letter-spacing: normal;
 }
-
-.themes {
-  grid-column: 1 / -1;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+.root ul {
   max-width: none;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
-.gallery li {
-  display: grid;
+.root li {
   margin: 0;
 }
-
-.tile {
+.root nav h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-h3);
+}
+/* The column's own width picks 3 or 6 pictures in a row, so the twelve end on a full row. */
+.root .themes {
+  container-type: inline-size;
+}
+.root .themes ul {
   display: grid;
-  align-content: start;
-  justify-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+}
+@container (min-width: 560px) {
+  .root .themes ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.root .themes a {
+  display: grid;
   gap: var(--space-2);
-  padding: var(--space-3);
-  border: 1px solid var(--hair);
-  border-radius: var(--radius-3);
+  padding: var(--space-1);
+  border-radius: var(--radius-2);
+  color: var(--ink);
+  font-size: var(--text-small);
   font-weight: 500;
   text-align: center;
+  text-wrap: balance;
   text-decoration: none;
 }
-
-.tile:hover {
+.root .themes a:hover {
   background: var(--raised);
 }
-
-.tile img {
+/* White and dark pictures would fade into the page in one theme or the other. */
+.root .themes img {
   width: 100%;
-  max-width: 200px;
   height: auto;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-1);
 }
-
-.links {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  columns: 2 12rem;
-  list-style: none;
+.root .groups {
+  columns: 4 10rem;
+  column-gap: var(--space-5);
+  margin: var(--space-6) 0;
 }
-
-dd > .links {
-  margin-top: var(--space-2);
-}
-
-.links li {
-  margin: 0 0 var(--space-1);
+.root .groups section {
   break-inside: avoid;
+  padding-bottom: var(--space-5);
 }
-
-@media (min-width: 40rem) {
-  .gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.root .groups a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
-
-@media (min-width: 60rem) {
-  .catalog {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gallery {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 80rem) {
-  .catalog {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (min-width: 769px) {
+  .root .groups a {
+    min-height: var(--space-6);
   }
 }

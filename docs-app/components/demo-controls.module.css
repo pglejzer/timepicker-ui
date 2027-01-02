@@ -53,47 +53,6 @@
   border-color: var(--ink);
 }
 
-.switch {
-  display: inline-flex;
-  gap: var(--space-1);
-  padding: 2px;
-  border: 1px solid var(--rim);
-  border-radius: 8px;
-}
-
-.switch button {
-  min-height: calc(var(--control-h) - 6px);
-  padding: 0 var(--space-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-1);
-  background: none;
-  color: var(--ink-2);
-  font-size: var(--text-small);
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
-}
-
-.switch button:hover {
-  background: var(--raised);
-  color: var(--ink);
-}
-
-.switch button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--ink);
-}
-
-@media (pointer: coarse) {
-  .switch button {
-    min-height: var(--control-h);
-  }
-}
-
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -103,12 +62,12 @@
 
 .button {
   min-height: 44px;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-5);
   border: 1px solid transparent;
-  border-radius: var(--radius-1);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 500;
+  border-radius: var(--radius-pill);
+  background: var(--main);
+  color: var(--on-main);
+  font-weight: 600;
   cursor: pointer;
   transition:
     background-color var(--dur-fast) var(--ease),
@@ -116,7 +75,8 @@
 }
 
 .button:hover {
-  border-color: var(--on-accent);
+  border-color: var(--on-main);
+  box-shadow: 0 0 0 2px var(--main);
 }
 
 .button:disabled {
@@ -132,8 +92,9 @@
 }
 
 .buttonSecondary:hover {
-  border-color: var(--rim);
-  background: var(--raised);
+  border-color: var(--ink);
+  background: var(--paper);
+  box-shadow: none;
 }
 
 .output {

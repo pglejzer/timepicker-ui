@@ -1,0 +1,18 @@
+p.current {
+  max-width: none;
+  margin: var(--space-6) 0 var(--space-7);
+  font-size: var(--text-h3);
+  line-height: var(--leading-heading);
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+
+.current strong {
+  font-weight: 600;
+}
+
+@media (min-width: 769px) {
+  p.current {
+    font-size: var(--text-h2);
+  }
+}

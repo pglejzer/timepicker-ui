@@ -1,83 +1,104 @@
-.frameworks {
-  background: var(--canvas);
+.root {
+  padding-top: var(--space-9);
+  color: var(--ink);
 }
 
-.columns {
+.box {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
   gap: var(--space-6);
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-.head {
-  display: grid;
-  gap: var(--space-3);
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  max-width: 10em;
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 46ch;
+  color: var(--ink-2);
+  font-size: var(--text-lede);
 }
 
 .window {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--hair);
   border-radius: var(--radius-3);
 }
-
-/* The window is the frame: the tabs inside it draw none of their own. */
 .window > div {
   margin: 0;
   border: 0;
   border-radius: 0;
 }
-
-/* "Copy" stands at the end of the tabs' row. */
-.window [role="tablist"] {
-  margin-right: var(--space-8);
-  border-bottom: 0;
+.window > div > [role=tablist] {
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  overflow: visible;
+  padding-block: var(--space-2);
+  background: none;
 }
-
-.window [role="tabpanel"] {
-  border-top: 1px solid var(--hair);
-}
-
-.window [role="tab"] {
+.window [role=tab] {
+  min-width: var(--tp-size-button-min);
   padding-inline: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: var(--ink-2);
   font-size: var(--text-small);
 }
-
-.window [role="tabpanel"] > div {
-  position: static;
+.window [role=tab]:hover {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.window [role=tab]:focus-visible {
+  outline-offset: var(--tp-outline-offset);
+}
+.window [role=tab][aria-selected=true] {
+  background: var(--scene-dark-ink);
+  color: var(--window);
+  box-shadow: none;
+}
+.window [role=region] pre {
+  font-size: var(--text-code);
 }
 
-/* 17 or 13 lines, whatever the code, so a change of tab moves nothing. */
-.window [role="region"] {
-  height: calc(17 * 1.4 * var(--text-body) + var(--space-4));
-  overflow: auto;
-}
-
-.window [role="region"] pre {
-  padding-block: var(--space-2);
-}
-
-@media (min-width: 48rem) {
-  .window [role="region"] {
-    height: calc(13 * 1.4 * var(--text-small) + var(--space-4));
+@media (min-width: 769px) {
+  .title {
+    font-size: var(--text-h2-home);
   }
-
-  .window [role="region"] pre {
-    font-size: var(--text-small);
+  .window > div > [role=tablist] {
+    margin-right: var(--space-8);
+  }
+  .window [role=tab] {
+    padding-inline: var(--space-3);
+  }
+  .window [role=tabpanel] > div {
+    position: static;
+  }
+  .window [role=tabpanel] > div > div:first-child {
+    top: var(--space-2);
   }
 }
-
-@media (min-width: 64rem) {
-  .columns {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+@media (min-width: 1024px) {
+  .root {
+    padding-top: var(--space-10);
   }
-
-  .head {
-    grid-column: span 5;
+  .box {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-7);
   }
-
   .window {
-    grid-column: span 7;
+    align-self: start;
   }
 }

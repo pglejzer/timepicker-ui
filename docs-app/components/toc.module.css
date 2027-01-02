@@ -2,149 +2,131 @@
   position: sticky;
   top: var(--header-h);
   max-height: calc(100dvh - var(--header-h));
+  margin-inline: calc(-1 * var(--space-1));
+  padding: var(--space-3) var(--space-1) var(--space-7);
   overflow-y: auto;
-  margin-inline: calc(var(--space-1) * -1);
-  padding: var(--space-6) var(--space-1) var(--space-7);
-  font-size: var(--text-small);
+  overscroll-behavior: contain;
 }
 
 .title {
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-2);
+  padding-inline: var(--space-2);
+  font-size: var(--text-small);
   font-weight: 600;
 }
 
 .list {
+  display: grid;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
-  border-left: 1px solid var(--hair);
   list-style: none;
 }
 
 .item {
-  position: relative;
-  display: block;
   width: 100%;
-  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  min-height: var(--control-h);
+  padding: var(--space-1) var(--space-2);
   border: 0;
-  background: none;
+  border-radius: var(--radius-1);
+  background: transparent;
   color: var(--ink-2);
+  font: inherit;
   font-size: var(--text-small);
-  line-height: 1.4;
+  line-height: var(--leading-body);
   text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
-  transition: color var(--dur-fast) var(--ease);
+  user-select: none;
 }
 
 .item[data-level="3"] {
-  padding-left: calc(var(--space-4) + var(--space-3));
+  padding-left: var(--space-5);
 }
 
 .item:hover {
+  background: var(--canvas);
   color: var(--ink);
 }
 
 .item[aria-current="true"] {
+  background: var(--raised);
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.item[aria-current="true"]::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -1px;
-  border-left: 2px solid var(--accent);
+.fold {
+  padding-top: var(--space-2);
 }
 
-.bar {
+.foldToc {
   position: sticky;
   top: var(--header-h);
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 48px;
-  margin: 0 calc(var(--gutter) * -1);
-  padding: 0 var(--gutter);
-  border-bottom: 1px solid var(--hair);
+  z-index: 5;
+  padding-bottom: var(--space-2);
   background: var(--paper);
-  font-size: var(--text-small);
 }
 
-.trail {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--ink-2);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.disclosure {
-  position: relative;
-  flex-shrink: 0;
-  margin-left: auto;
+.fold details[open] > summary svg {
+  transform: rotate(90deg);
 }
 
 .summary {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: var(--control-h);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--rim);
-  border-radius: var(--radius-1);
-  font-weight: 500;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  font-size: var(--text-small);
+  font-weight: 600;
   list-style: none;
   cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
-}
-
-.summary:hover {
-  background: var(--raised);
+  user-select: none;
 }
 
 .summary::-webkit-details-marker {
   display: none;
 }
 
-.disclosure[open] > .summary {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+.summary:hover {
+  background: var(--hair);
 }
 
 .panel {
-  position: absolute;
-  top: calc(100% + var(--space-2));
-  right: 0;
-  width: min(22rem, calc(100vw - 2 * var(--gutter)));
   max-height: 60dvh;
+  padding: var(--space-2) var(--space-1);
   overflow-y: auto;
-  padding: var(--space-3);
-  border-radius: var(--radius-3);
-  background: var(--pop);
-  box-shadow: var(--shadow-pop);
+  overscroll-behavior: contain;
 }
 
 .panel .item {
-  min-height: var(--control-h);
+  min-height: 44px;
 }
 
-@media (min-width: 60rem) {
-  .bar {
-    margin: 0;
-    padding: 0;
-  }
-
-  .trail {
+@media (min-width: 960px) {
+  .foldNav {
     display: none;
   }
 }
 
-@media (min-width: 80rem) {
-  .bar {
+@media (min-width: 1280px) {
+  .foldToc {
     display: none;
+  }
+}
+
+@media (max-height: 500px) {
+  .foldToc {
+    position: static;
+  }
+}
+
+/* A jump lands below the header and the folded row that stays with it. */
+@media (max-width: 1279px) and (min-height: 501px) {
+  html:has(.foldToc) {
+    scroll-padding-top: calc(var(--space-9) + var(--space-7));
   }
 }

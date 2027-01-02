@@ -41,6 +41,12 @@
     text-wrap: balance;
   }
 
+  /* A picker's own headings keep their face. */
+  :where(h1, h2):not([class*="tp-"], [class*="dp-"]) {
+    font-family: var(--font-head);
+    letter-spacing: -0.02em;
+  }
+
   :where(p) {
     text-wrap: pretty;
   }
@@ -105,18 +111,13 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 var(--space-4);
-  border: 1px solid transparent;
-  border-radius: var(--radius-1);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 500;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--main);
+  color: var(--on-main);
+  font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);
-}
-
-.skip-link:hover {
-  border-color: var(--on-accent);
 }
 
 .skip-link:focus-visible {

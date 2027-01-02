@@ -1,149 +1,132 @@
-.header {
+.root {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 20;
   background: var(--paper);
-  border-bottom: 1px solid var(--hair);
+  color: var(--ink);
+  font-family: var(--font-text);
 }
-
 .bar {
-  composes: box from "./home/section.module.css";
   display: flex;
   align-items: center;
   gap: var(--space-4);
+  max-width: var(--content-max);
   height: var(--header-h);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
-
 .brand {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  font-weight: 500;
+  font-size: var(--text-body);
+  font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
-
 .nav {
   display: none;
+  gap: var(--space-1);
 }
-
-.navLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--control-h);
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-1);
-  color: var(--ink-2);
-  font-size: var(--text-small);
-  font-weight: 500;
-  text-decoration: none;
+@media (min-width: 960px) {
+  .nav {
+    display: flex;
+  }
 }
-
-.navLink:hover {
-  background: var(--raised);
-  color: var(--ink);
-}
-
-.navLink[aria-current="page"] {
-  color: var(--ink);
-  text-decoration: underline var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.55em;
-}
-
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   margin-left: auto;
 }
-
-.search,
-.iconButton {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (min-width: 1280px) {
+  .link {
+    padding: 0 var(--space-3);
+    font-size: var(--text-body);
+  }
+}
+.link:hover {
+  background: var(--raised);
+}
+.link[aria-current=page] {
+  background: var(--raised);
+  font-weight: 600;
+}
+.link[aria-current=page]:hover {
+  background: var(--hair);
+}
+.wide {
+  display: none;
+}
+@media (min-width: 960px) {
+  .wide {
+    display: inline-flex;
+  }
+}
+.search, .icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-1);
-  background: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-small);
+  white-space: nowrap;
   cursor: pointer;
+  user-select: none;
 }
-
-.search:hover,
-.iconButton:hover {
+.search:hover, .icon:hover {
   background: var(--raised);
 }
-
-.searchLabel,
-.kbd,
-.version,
-.textLink {
+.key {
   display: none;
-}
-
-.version,
-.textLink {
   color: var(--ink-2);
+  font-family: var(--font-text);
   font-size: var(--text-small);
-  text-decoration: none;
 }
-
-.version {
-  font-family: var(--font-mono);
-}
-
-.version:hover,
-.textLink:hover {
-  color: var(--ink);
-}
-
-/* The mobile menu closes itself from 60rem, so the menu button goes there too. */
-@media (min-width: 60rem) {
-  .nav {
-    display: flex;
-    gap: 2px;
-    white-space: nowrap;
-  }
-
-  .textLink {
-    display: inline-block;
-    padding: var(--space-1) var(--space-2);
-  }
-
-  .menuButton {
-    display: none;
+@media (max-width: 1279px) {
+  .searchText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
-
-@media (min-width: 68.75rem) {
+@media (min-width: 1280px) {
   .search {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    width: auto;
-    height: var(--control-h);
-    padding: 0 var(--space-3);
-    border: 1px solid var(--rim);
-    background: var(--paper);
-    font-size: var(--text-small);
-    font-weight: 500;
+    padding: 0 var(--space-4);
+    background: var(--raised);
   }
-
-  .searchLabel {
+  .search:hover {
+    background: var(--hair);
+  }
+  .key {
     display: inline;
   }
-
-  .kbd {
-    display: inline;
-    margin-left: var(--space-2);
-    color: var(--ink-2);
-    font-family: var(--font-text);
-  }
-
-  .version {
-    display: inline-block;
-    padding: var(--space-1) var(--space-2);
+}
+@media (min-width: 960px) {
+  .menu {
+    display: none;
   }
 }

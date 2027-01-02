@@ -53,22 +53,15 @@
   font-weight: 500;
 }
 
-.pressed[aria-pressed="true"],
-.pressed[aria-pressed="true"]:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--ink);
+.option {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  cursor: pointer;
 }
 
-.pressed[aria-pressed="false"],
-.pressed[aria-pressed="false"]:hover {
-  border-color: var(--rim);
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.pressed[aria-pressed="false"]:hover {
-  background: var(--raised);
+.option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .select {

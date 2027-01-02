@@ -5,24 +5,22 @@
   gap: var(--space-2);
   min-height: 44px;
   padding: 0 var(--space-5);
-  border: 1px solid var(--rim);
-  border-radius: var(--radius-1);
-  background: var(--paper);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
   color: var(--ink);
   font-weight: 500;
   cursor: pointer;
+  user-select: none;
   transition: background-color var(--dur-fast) var(--ease);
 }
 
 .button:hover {
-  background: var(--raised);
+  background: var(--hair);
 }
 
 .kbd {
   display: none;
-  padding: 0 var(--space-1);
-  border: 1px solid var(--rim);
-  border-radius: var(--radius-1);
   color: var(--ink-2);
   font-size: var(--text-small);
 }

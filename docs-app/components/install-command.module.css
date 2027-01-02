@@ -1,22 +1,33 @@
 .install {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   max-width: 100%;
-  border-radius: var(--radius-1);
+  min-height: var(--space-7);
+  padding-inline: var(--space-4) var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
 }
 
+/* The command wraps when the text is spaced wider, instead of running under "Copy". */
 .command {
-  display: flex;
-  align-items: center;
   min-width: 0;
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  overflow-x: auto;
-  font-size: var(--text-body);
-  white-space: nowrap;
+  margin-right: var(--space-4);
+  font-size: var(--text-code);
 }
 
 .install > button {
   flex: none;
-  margin-right: var(--space-1);
+  align-self: stretch;
+  margin-block: var(--space-1);
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.install > button:hover {
+  background: var(--canvas);
 }

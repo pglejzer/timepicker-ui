@@ -1,5 +1,8 @@
+/* A row is the name and its short values on one line and the text under them, on a wide table as two
+   columns. The header cells stay for screen readers. */
 .wrap {
   margin: var(--space-4) 0 var(--space-6);
+  container-type: inline-size;
 }
 
 .table {
@@ -10,7 +13,6 @@
 
 .table,
 .table tbody,
-.table tr,
 .table td {
   display: block;
 }
@@ -20,46 +22,58 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
 }
 
 .caption {
   display: block;
-  padding-top: var(--space-2);
   color: var(--ink-2);
   font-size: var(--text-small);
   text-align: left;
-  caption-side: bottom;
 }
 
-.table tr {
-  padding: var(--space-3) 0;
+.table tbody tr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-4) var(--space-2);
   border-bottom: 1px solid var(--hair);
 }
 
-.table tbody tr:first-child {
-  border-top: 1px solid var(--hair);
+.table td {
+  min-width: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
 }
 
-.table td + td {
-  margin-top: var(--space-1);
-}
-
-.table td + td::before {
+.table td + td:not([data-label="Type"], [data-label="Description"], [data-label="Note"], [data-label="Meaning"])::before {
   content: attr(data-label) ": ";
   color: var(--ink-2);
+  font-family: var(--font-text);
   font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.table td:not(:last-child) code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.table td:last-child {
+  flex-basis: 100%;
+  line-height: var(--leading-body);
 }
 
 .first {
   font-family: var(--font-mono);
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.first code {
-  padding: 0;
-  background: none;
-  font-weight: 500;
+.table .first code {
+  font-weight: 600;
 }
 
 .mono {
@@ -68,66 +82,25 @@
   font-size: var(--text-small);
 }
 
-@media (min-width: 40rem) {
-  .wrap {
-    overflow-x: auto;
+.mono[data-label="New name"] {
+  color: var(--ink);
+}
+
+@container (min-width: 560px) {
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-6);
+    align-items: start;
   }
 
-  .table {
-    display: table;
-  }
-
-  .table thead {
-    position: static;
-    display: table-header-group;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip: auto;
-  }
-
-  .caption {
-    display: table-caption;
-  }
-
-  .table tbody {
-    display: table-row-group;
-  }
-
-  .table tr {
-    display: table-row;
-    padding: 0;
-  }
-
-  .table th,
   .table td {
-    display: table-cell;
-    padding: var(--space-3) var(--space-2);
-    border-bottom: 1px solid var(--hair);
-    text-align: left;
-    vertical-align: top;
+    grid-column: 1;
   }
 
-  .table th {
-    padding-block: var(--space-2);
-    color: var(--ink-2);
-    font-size: var(--text-small);
-    font-weight: 500;
-  }
-
-  .table tbody tr:first-child {
-    border-top: 0;
-  }
-
-  .table tbody tr:hover {
-    background: var(--raised);
-  }
-
-  .table td + td {
-    margin-top: 0;
-  }
-
-  .table td + td::before {
-    content: none;
+  .table td:last-child {
+    grid-column: 2;
+    grid-row: 1 / -1;
   }
 }

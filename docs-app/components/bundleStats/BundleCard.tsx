@@ -1,40 +1,41 @@
-import type { ReactNode } from "react";
-import { ApiTable, type ApiColumn } from "@/components/api-table";
 import { BundleResult, formatBytes } from "./types";
 import styles from "./BundleCard.module.css";
 
-const COLUMNS: ApiColumn[] = [
-  { key: "file", label: "File" },
-  { key: "raw", label: "Raw", mono: true },
-  { key: "gzip", label: "Gzip", mono: true },
-  { key: "brotli", label: "Brotli", mono: true },
-];
-
 export function BundleCard({ title, result }: { title: string; result: BundleResult }) {
-  const rows: Array<Record<string, ReactNode>> = [
-    ...result.files.map((file) => ({
-      id: file.name,
-      file: file.displayName || file.name,
-      raw: formatBytes(file.raw),
-      gzip: formatBytes(file.gzip),
-      brotli: formatBytes(file.brotli),
-    })),
-    {
-      id: "total",
-      file: "TOTAL",
-      raw: <strong>{formatBytes(result.total.raw)}</strong>,
-      gzip: <strong>{formatBytes(result.total.gzip)}</strong>,
-      brotli: <strong>{formatBytes(result.total.brotli)}</strong>,
-    },
-  ];
-
   return (
     <div className={styles.bundle}>
       <div className={styles.head}>
         <h3 className={styles.title}>{title}</h3>
         <span className={styles.count}>{result.files.length} files</span>
       </div>
-      <ApiTable columns={COLUMNS} rows={rows} rowKey="id" />
+      <div className={styles.wrap}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th scope="col">File</th>
+              <th scope="col">Raw</th>
+              <th scope="col">Gzip</th>
+              <th scope="col">Brotli</th>
+            </tr>
+          </thead>
+          <tbody>
+            {result.files.map((file) => (
+              <tr key={file.name}>
+                <th scope="row">{file.displayName || file.name}</th>
+                <td>{formatBytes(file.raw)}</td>
+                <td>{formatBytes(file.gzip)}</td>
+                <td>{formatBytes(file.brotli)}</td>
+              </tr>
+            ))}
+            <tr className={styles.total}>
+              <th scope="row">TOTAL</th>
+              <td>{formatBytes(result.total.raw)}</td>
+              <td>{formatBytes(result.total.gzip)}</td>
+              <td>{formatBytes(result.total.brotli)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

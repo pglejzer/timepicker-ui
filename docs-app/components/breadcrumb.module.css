@@ -1,33 +1,17 @@
-.breadcrumb {
-  display: none;
-}
-
-.list {
+.crumbs ol {
   display: flex;
   flex-wrap: wrap;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  padding: 0 var(--space-1);
   color: var(--ink-2);
   font-size: var(--text-small);
+  list-style: none;
 }
 
-.list li + li::before {
-  content: "/";
-  margin: 0 var(--space-2);
-}
-
-.list a {
-  text-decoration-line: none;
-}
-
-.list a:hover {
-  text-decoration-line: underline;
-}
-
-@media (min-width: 60rem) {
-  .breadcrumb {
-    display: block;
-    padding-top: var(--space-6);
-  }
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExternalIcon } from "@/components/icons";
 import { Logo } from "@/components/logo";
 import { ISSUES_URL, LIBRARY_VERSION, NPM_URL, REPO_URL } from "@/lib/site";
 import styles from "./site-footer.module.css";
@@ -43,15 +44,17 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
-      <div className={styles.box}>
+    <footer className={styles.root}>
+      <div className={styles.panel}>
         <div className={styles.grid}>
           <div className={styles.about}>
             <Link href="/" className={styles.brand}>
               <Logo size={20} />
               timepicker-ui
             </Link>
-            <p>A time picker for the web with an analog clock, a scroll wheel and a compact wheel.</p>
+            <p className={styles.line}>
+              A time picker for the web with an analog clock, a scroll wheel and a compact wheel.
+            </p>
           </div>
           {COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title}>
@@ -60,11 +63,14 @@ export function SiteFooter() {
                 {column.links.map((link) => (
                   <li key={link.href}>
                     {link.external ? (
-                      <a href={link.href} target="_blank" rel="noreferrer">
+                      <a href={link.href} target="_blank" rel="noreferrer" className={styles.link}>
                         {link.label}
+                        <ExternalIcon size={16} />
                       </a>
                     ) : (
-                      <Link href={link.href}>{link.label}</Link>
+                      <Link href={link.href} className={styles.link}>
+                        {link.label}
+                      </Link>
                     )}
                   </li>
                 ))}
@@ -80,6 +86,7 @@ export function SiteFooter() {
             This site was made with{" "}
             <a href="https://kitvas.com" target="_blank" rel="noreferrer">
               kitvas.com
+              <ExternalIcon size={16} />
             </a>
           </span>
         </div>

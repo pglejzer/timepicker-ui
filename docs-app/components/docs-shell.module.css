@@ -1,182 +1,193 @@
-.shell {
+.root {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  box-sizing: border-box;
-  width: 100%;
+  column-gap: var(--space-7);
   max-width: var(--content-max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding: 0 var(--gutter) var(--space-9);
 }
 
-.sidebar,
-.toc {
+.side,
+.rail {
   display: none;
 }
 
 .main {
   min-width: 0;
-  padding-bottom: var(--space-8);
 }
 
-.article {
-  padding-top: var(--space-5);
+.sticky {
+  position: sticky;
+  top: var(--header-h);
+  max-height: calc(100dvh - var(--header-h));
+  margin-inline: calc(-1 * var(--space-1));
+  padding: var(--space-3) var(--space-1) var(--space-7);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-@media (min-width: 60rem) {
-  .shell {
+.sticky :is(summary, a) {
+  min-height: var(--control-h);
+}
+
+.content {
+  line-height: var(--leading-body);
+}
+
+@media (min-width: 960px) {
+  .root {
     grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   }
 
-  .sidebar {
+  .side {
     display: block;
-    border-right: 1px solid var(--hair);
-  }
-
-  .sidebarInner {
-    position: sticky;
-    top: var(--header-h);
-    max-height: calc(100dvh - var(--header-h));
-    overflow-y: auto;
-    /* The pull and padding give focus rings room inside the scroll box without moving the rows. */
-    margin-left: calc(var(--space-1) * -1);
-    padding: var(--space-5) var(--space-4) var(--space-7) var(--space-1);
-  }
-
-  .main {
-    padding-left: var(--space-7);
-  }
-
-  .article {
-    padding-top: var(--space-3);
   }
 }
 
-@media (min-width: 80rem) {
-  .shell {
+@media (min-width: 1280px) {
+  .root {
     grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
   }
 
-  .main {
-    padding-right: var(--space-7);
-  }
-
-  .toc {
+  .rail {
     display: block;
   }
 }
 
 @layer prose {
-  .article :where(h2, h3, h4, p, li, dt, dd, blockquote):not(figure *) {
+  .content :where(h2, h3, h4, p, li, dt, dd, blockquote):not(figure *) {
     overflow-wrap: break-word;
   }
 
-  .article :where(h3, h4, p, ul, ol, dl, dd, blockquote):not(figure *) {
+  .content :where(h2, h3):not(figure *) {
+    scroll-margin-top: var(--space-3);
+  }
+
+  .content :where(h3, h4, ul, ol, dl, dd, blockquote):not(figure *) {
     max-width: var(--measure);
   }
 
-  .article :where(h2):not(figure *) {
+  .content :where(p, li):not(figure *) {
+    max-width: 56ch;
+  }
+
+  .content :where(h2):not(figure *) {
     margin: var(--space-8) 0 var(--space-3);
     font-size: var(--text-h2);
   }
 
-  .article :where(header + h2):not(figure *),
-  .article > :where(:first-child) > :where(h2:first-child):not(figure *) {
+  .content :where(header + h2):not(figure *),
+  .content > :where(:first-child) > :where(h2:first-child):not(figure *) {
     margin-top: 0;
   }
 
-  .article :where(h3):not(figure *) {
+  .content :where(h3):not(figure *) {
     margin: var(--space-6) 0 var(--space-2);
     font-size: var(--text-h3);
   }
 
-  .article :where(h4):not(figure *) {
+  .content :where(h4):not(figure *) {
     margin: var(--space-5) 0 var(--space-2);
     font-size: var(--text-body);
   }
 
-  .article :where(p, ul, ol, dl, blockquote):not(figure *) {
+  .content :where(p, ul, ol, dl, blockquote):not(figure *) {
     margin: 0 0 var(--space-4);
   }
 
-  .article :where(ul, ol):not(figure *) {
+  .content :where(ul, ol):not(figure *) {
     padding-left: 1.25em;
   }
 
-  .article :where(li):not(figure *) {
+  .content :where(li):not(figure *) {
     margin-bottom: var(--space-1);
   }
 
-  .article :where(li):not(figure *)::marker {
+  .content :where(li):not(figure *)::marker {
     color: var(--ink-2);
   }
 
-  .article :where(dl):not(figure *) {
+  .content :where(dl):not(figure *) {
     border-top: 1px solid var(--hair);
   }
 
-  .article :where(header + dl, h2 + dl, :has(> h2) + dl):not(figure *) {
+  .content :where(header + dl, h2 + dl, :has(> h2) + dl):not(figure *) {
     border-top: 0;
   }
 
-  .article :where(dl > div):not(figure *) {
+  .content :where(dl > div):not(figure *) {
     padding: var(--space-3) 0;
     border-bottom: 1px solid var(--hair);
   }
 
-  .article :where(dt):not(figure *) {
-    font-weight: 500;
+  .content :where(dt):not(figure *) {
+    font-weight: 600;
   }
 
-  .article :where(dd):not(figure *) {
+  .content :where(dd):not(figure *) {
     margin: var(--space-1) 0 0;
     color: var(--ink-2);
   }
 
-  .article :where(dd > :last-child):not(figure *) {
+  .content :where(dd > :last-child):not(figure *) {
     margin-bottom: 0;
   }
 
-  @media (min-width: 40rem) {
-    .article :where(dl):not(figure *) {
+  @media (min-width: 769px) {
+    .content :where(dl):not(figure *) {
       max-width: none;
     }
 
-    .article :where(dl > div):not(figure *) {
+    .content :where(dl > div):not(figure *) {
       display: grid;
       grid-template-columns: 14rem minmax(0, 1fr);
       column-gap: var(--space-5);
       align-items: baseline;
     }
 
-    .article :where(dd):not(figure *) {
+    .content :where(dd):not(figure *) {
       grid-column: 2;
     }
 
-    .article :where(dt + dd):not(figure *) {
+    .content :where(dt + dd):not(figure *) {
       margin-top: 0;
     }
   }
 
-  .article :where(a):not(figure *) {
+  .content :where(a):not(figure *) {
     text-decoration-line: underline;
   }
 
-  .article :where(:not(pre) > code):not(figure *) {
+  .content :where(:not(pre) > code):not(figure *) {
     padding: 0.1em 0.35em;
     border-radius: var(--radius-1);
     background: var(--raised);
     font-size: 0.88em;
   }
 
-  .article :where(blockquote):not(figure *) {
+  .content :where(blockquote):not(figure *) {
     padding-left: var(--space-4);
     color: var(--ink-2);
-    font-style: italic;
   }
 
-  .article :where(hr):not(figure *) {
+  .content :where(hr):not(figure *) {
     margin: var(--space-7) 0;
     border: 0;
     border-top: 1px solid var(--hair);
+  }
+
+  /* Code wraps on docs pages; a wrapped line hangs past its number. */
+  .content :where(pre) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .content :where(pre > div:has(> span[aria-hidden])) {
+    padding-left: calc(2ch + var(--space-4));
+    text-indent: calc(-2ch - var(--space-4));
+  }
+
+  .content :where(pre span[aria-hidden]) {
+    text-indent: 0;
   }
 }

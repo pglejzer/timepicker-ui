@@ -1,136 +1,182 @@
+.root {
+  padding-top: var(--space-9);
+  color: var(--ink);
+}
+
+.box {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
 .head {
   display: grid;
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
 
+.title {
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 46ch;
+  color: var(--ink-2);
+  font-size: var(--text-lede);
+}
+.lead a {
+  color: var(--ink);
+}
+
 .cards,
 .side {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
-.card {
+.panel {
   min-width: 0;
-  border: 1px solid var(--hair);
+  padding: var(--space-5);
   border-radius: var(--radius-3);
+  background: var(--raised);
 }
 
 .range {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  --figure-shade: var(--figure-orange-wall);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-5) 0 var(--space-4);
+  background: var(--figure-orange);
+  color: var(--figure-ink);
+}
+
+.riders {
+  display: none;
+  position: absolute;
 }
 
 .about,
-.small {
-  padding: var(--space-5);
+.caption {
+  padding-inline: var(--space-5);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  gap: var(--space-3);
+  overflow-x: auto;
+}
+
+.caption {
+  align-self: stretch;
+  font-size: var(--text-small);
 }
 
 .row {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-4);
+  gap: var(--space-1) var(--space-3);
 }
 
 .name {
-  font-size: var(--text-h3);
-  font-weight: 500;
+  font-size: var(--text-h2);
+  letter-spacing: -0.02em;
 }
 
 .size {
-  color: var(--ink-2);
+  font-size: var(--text-lede);
   font-variant-numeric: tabular-nums;
 }
 
 .text {
   margin-top: var(--space-3);
-  text-wrap: pretty;
+  font-size: var(--text-lede);
 }
 
 .import {
   margin-top: var(--space-4);
 }
-
 .import code {
-  padding: 0;
-  background: none;
-  font-size: var(--text-small);
+  font-size: var(--text-code);
 }
-
 .import span {
   white-space: nowrap;
 }
 
 .more {
-  margin-top: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tp-size-button-min);
+  margin-top: var(--space-2);
+  color: var(--ink);
 }
 
-.stage {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: safe center;
-  gap: var(--space-4);
-  padding-block: var(--space-4);
-  overflow-x: auto;
-  background: var(--scene);
+@media (min-width: 600px) {
+  .riders {
+    display: block;
+  }
 }
-
-.caption {
-  align-self: stretch;
-  padding-inline: var(--space-5);
+@media (min-width: 600px) and (max-width: 768px) {
+  .head {
+    margin-bottom: var(--space-7);
+  }
+  .lead {
+    min-height: 7.5rem;
+    margin-right: calc(var(--space-10) + var(--space-9));
+  }
+  .riders {
+    right: 0;
+    bottom: calc(100% + var(--space-7));
+    width: var(--space-10);
+  }
 }
-
-@media (min-width: 48rem) {
+@media (min-width: 769px) {
+  .title {
+    font-size: var(--text-h2-home);
+  }
+  .head {
+    margin-bottom: var(--space-6);
+  }
+  .riders {
+    bottom: var(--space-8);
+    left: var(--space-10);
+    width: 11rem;
+  }
   .side {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .about {
+  .panel {
     padding: var(--space-6);
   }
-
-  /* Beside the picker: what is left of the stage at its left. */
+  .range {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .about,
   .caption {
-    position: absolute;
-    top: var(--space-4);
-    left: 0;
-    max-width: calc(50% - 164px - var(--space-4));
-    padding-inline: var(--space-6) 0;
+    padding-inline: 0;
   }
 }
-
-@media (min-width: 70rem) {
+@media (min-width: 1024px) {
+  .root {
+    padding-top: var(--space-10);
+  }
+}
+@media (min-width: 1280px) {
   .cards {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-
-  /* Text beside the picker, so the two small cards stay close to the height of their text. */
   .range {
-    flex-direction: row;
     grid-column: span 8;
   }
-
-  .range .about {
-    flex: 1;
-  }
-
-  .range .stage {
-    flex: 0 0 400px;
-  }
-
-  .caption {
-    position: static;
-    max-width: none;
-  }
-
   .side {
     grid-column: span 4;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(2, 1fr);
   }
 }

@@ -1,3 +1,4 @@
+import { Figurine } from "@/components/figures/figurine";
 import { formatBytes } from "./types";
 import { CriteriaItem } from "./CriteriaItem";
 import styles from "./SummaryStats.module.css";
@@ -13,12 +14,7 @@ export function SummaryStats({
   pluginOverhead: number;
   criteria?: Array<{ passed: boolean; text: string }>;
 }) {
-  const stats = [
-    {
-      value: formatBytes(rollupCore),
-      label: "Core bundle",
-      note: "Minimum production size",
-    },
+  const others = [
     {
       value: formatBytes(rollupFull),
       label: "Full bundle",
@@ -37,26 +33,39 @@ export function SummaryStats({
   ];
 
   return (
-    <section aria-label="Bundle overview">
-      <dl className={styles.stats}>
-        {stats.map((s) => (
-          <div key={s.label} className={styles.stat}>
-            <dt className={styles.label}>{s.label}</dt>
-            <dd className={styles.value}>{s.value}</dd>
-            <dd className={styles.note}>{s.note}</dd>
+    <section aria-label="Bundle overview" className={styles.overview}>
+      <div>
+        <div className={styles.core}>
+          <dl>
+            <dt className={styles.coreLabel}>Core bundle</dt>
+            <dd className={styles.size}>{formatBytes(rollupCore)}</dd>
+            <dd>Minimum production size</dd>
+          </dl>
+          <div className={styles.lifter}>
+            <Figurine name="lifter" />
           </div>
-        ))}
-      </dl>
+        </div>
+
+        <dl className={styles.others}>
+          {others.map((s) => (
+            <div key={s.label} className={styles.other}>
+              <dt className={styles.label}>{s.label}</dt>
+              <dd className={styles.value}>{s.value}</dd>
+              <dd className={styles.note}>{s.note}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
 
       {criteria && criteria.length > 0 && (
-        <>
+        <div>
           <h2 className={styles.heading}>Success criteria</h2>
           <ul className={styles.criteria}>
             {criteria.map((item, index) => (
               <CriteriaItem key={index} passed={item.passed} text={item.text} />
             ))}
           </ul>
-        </>
+        </div>
       )}
     </section>
   );

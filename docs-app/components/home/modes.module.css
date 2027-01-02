@@ -1,117 +1,153 @@
-.modes {
-  background: var(--canvas);
+.root {
+  padding-block-start: var(--space-9);
+}
+@media (min-width: 1024px) {
+  .root {
+    padding-block-start: var(--space-10);
+  }
+}
+
+.box {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
 .head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-block-end: var(--space-7);
+}
+
+.intro {
   display: grid;
-  justify-items: start;
-  gap: var(--space-3);
-  margin-bottom: var(--space-7);
+  gap: var(--space-4);
 }
 
-.switch {
-  display: inline-flex;
-  margin-top: var(--space-3);
-  padding: 2px;
-  border: 1px solid var(--rim);
-  border-radius: 8px;
-  background: var(--paper);
+.title {
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@media (min-width: 769px) {
+  .title {
+    font-size: var(--text-h2-home);
+  }
 }
 
-.switch button {
-  min-height: var(--control-h);
-  padding: 0 var(--space-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-1);
-  background: none;
+.lead {
+  max-width: 60ch;
   color: var(--ink-2);
-  font-size: var(--text-small);
-  font-weight: 500;
+  font-size: var(--text-body);
+  text-wrap: pretty;
+}
+@media (min-width: 769px) {
+  .lead {
+    font-size: var(--text-lede);
+  }
+}
+
+.view {
+  min-height: var(--tp-size-button-min);
+  padding: 0 var(--space-5);
+  user-select: none;
   cursor: pointer;
 }
 
-.switch button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--ink);
-}
-
-/* One row that scrolls in its own box until three live pickers fit side by side. */
+/* The sky stage. Under 1024 px one row passed sideways, the next one showing at the edge. From there
+   the pickers keep their natural width and wrap: three in a row where they fit, else two and the third
+   under them. */
 .list {
-  display: grid;
-  grid-auto-columns: min(85vw, 380px);
-  grid-auto-flow: column;
-  gap: var(--space-5);
+  display: flex;
+  gap: var(--space-3);
   margin: 0;
-  padding: 0;
-  overflow-x: auto;
+  padding: var(--space-5) var(--space-2);
+  border-radius: var(--radius-3);
+  background: var(--scene);
   list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-2);
+}
+@media (min-width: 1024px) {
+  .list {
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: var(--space-7) var(--space-4);
+    padding: var(--space-7) var(--space-5);
+    overflow-x: visible;
+  }
 }
 
+/* The items of a row are of one height, so their names stand on one line. */
 .item {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: 1fr auto auto;
   justify-items: start;
   gap: var(--space-2);
+  flex: none;
+  width: min(var(--tp-size-wrapper), 100% - var(--space-5));
   scroll-snap-align: start;
 }
-
-.name {
-  font-size: var(--text-h3);
-  font-weight: 500;
+@media (min-width: 1024px) {
+  .item {
+    width: var(--tp-size-wrapper);
+  }
 }
 
-.code {
-  padding: 2px 6px;
-  border-radius: var(--radius-1);
-  background: var(--raised);
-  font-size: var(--text-small);
-  white-space: nowrap;
-}
-
-/* One height for both views, so a switch moves nothing under the stages. */
+/* Shown above the name and code, which come first in the markup. Narrower than its 328 px the
+   library's inline wrapper takes the box's width. Never zoom or scale a picker: its clock and wheel
+   measure themselves unscaled. */
 .stage {
+  order: -1;
   display: flex;
   flex-direction: column;
-  align-items: safe center;
   justify-content: center;
-  box-sizing: border-box;
   width: 100%;
-  min-height: 567px;
-  margin-top: var(--space-2);
-  padding-block: var(--space-4);
-  overflow-x: auto;
-  border-radius: var(--radius-3);
-  background: var(--paper);
+  margin-block-end: var(--space-3);
 }
-
-.stage[data-view="modal"] {
-  justify-content: flex-start;
+.stage > div {
+  max-width: 100%;
 }
 
 .field {
   box-sizing: border-box;
   width: 240px;
-  max-width: calc(100% - 2 * var(--space-4));
-  height: var(--control-h);
-  padding-inline: var(--space-3);
+  max-width: 100%;
+  min-height: var(--tp-size-button-min);
+  padding-inline: var(--space-4);
   border: 1px solid var(--rim);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-pill);
   background: var(--paper);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-
 .field:hover,
 .field:focus {
   border-color: var(--ink);
 }
 
-@media (min-width: 70rem) {
-  .list {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: visible;
-  }
+.name {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+}
+
+.code {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
 }

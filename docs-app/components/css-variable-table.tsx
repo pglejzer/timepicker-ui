@@ -190,7 +190,7 @@ export function CssVariableTable() {
         return (
           <section key={name} hidden={rows.length === 0}>
             <h2 id={headingId}>{name}</h2>
-            <div className={styles.scroll}>
+            <div className={styles.wrap}>
               <table className={styles.table} role="table" aria-labelledby={headingId}>
                 <thead role="rowgroup">
                   <tr role="row">

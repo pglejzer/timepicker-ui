@@ -1,47 +1,22 @@
 .tabs {
-  overflow: clip;
-  border: 1px solid var(--hair);
-  border-radius: var(--radius-3);
+  min-width: 0;
 }
 
 .list {
-  display: flex;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--hair);
-}
-
-.tabs > .list {
-  padding: 0 var(--space-2);
+  composes: track from "./choices.module.css";
 }
 
 .tab {
-  flex-shrink: 0;
-  min-height: 44px;
-  padding: 0 var(--space-3);
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--ink-2);
-  font-weight: 500;
+  composes: choice from "./choices.module.css";
+  min-height: 40px;
+  padding: 0 var(--space-4);
   cursor: pointer;
 }
 
-.tab:hover {
-  color: var(--ink);
-}
-
-.tab:focus-visible {
-  outline-offset: -2px;
-}
-
-.tab[aria-selected="true"],
-.tab[aria-current="page"] {
-  border-bottom-color: var(--accent);
-  color: var(--ink);
+.panel {
+  margin-top: var(--space-3);
 }
 
 .panel > div {
   margin: 0;
-  border: 0;
-  border-radius: 0;
 }

@@ -1,0 +1,50 @@
+@property --sun-x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.658;
+}
+@property --sun-y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: -0.38;
+}
+.root {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-text);
+}
+
+.fall {
+  transform: matrix(1, 0, var(--sun-x), var(--sun-y), 0, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the hero sets both on the root; `:has` keeps the selector local */
+  :root:has(.root) {
+    transition:--sun-x var(--dur) var(--ease), --sun-y var(--dur) var(--ease);
+  }
+  .dialHand,
+  .dialHour {
+    transition: rotate var(--dur) var(--ease);
+  }
+}
+.dial {
+  fill: var(--dial-ink, var(--figure-ink));
+  stroke-linecap: round;
+}
+
+.dialHand path {
+  stroke: var(--dial-ink, var(--figure-ink));
+}
+
+.dial .dialHour {
+  fill: var(--scene-light);
+  font-weight: 700;
+}
+
+.shade {
+  flood-color: var(--figure-shade, var(--sun-shadow));
+}

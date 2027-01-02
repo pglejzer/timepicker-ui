@@ -1,0 +1,118 @@
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+  margin: 0;
+  border: 0;
+}
+.pills dt,
+.pills dd {
+  margin: 0;
+  padding: 0;
+}
+.pills dd {
+  padding: 0 var(--space-5);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+.pills > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pills a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pills a:hover {
+  background: var(--hair);
+}
+.pills a:focus-visible {
+  outline: var(--tp-outline-width-thick) solid var(--accent);
+  outline-offset: var(--tp-outline-width);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.rows dt,
+.rows dd {
+  margin: 0;
+  padding: 0;
+}
+.rows dt {
+  font-size: var(--text-h3);
+  font-weight: 600;
+}
+.rows dd {
+  /* The docs list puts every dd in a second column from 40rem; rows have one until 769px. */
+  grid-column: auto;
+  color: var(--ink-2);
+}
+.rows a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+.rows svg {
+  vertical-align: middle;
+}
+.rows a > svg:last-child {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  translate: 0 -50%;
+}
+.rows > div {
+  display: grid;
+  align-content: center;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-5);
+  min-height: var(--space-8);
+  margin: 0;
+  padding: var(--space-4) var(--space-8) var(--space-4) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-1);
+  background: var(--raised);
+  position: relative;
+}
+.rows > div a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.rows > div a:focus-visible {
+  outline: none;
+}
+.rows > div:has(a:focus-visible) {
+  outline: var(--tp-outline-width-thick) solid var(--accent);
+  outline-offset: var(--tp-outline-width);
+}
+@media (min-width: 769px) {
+  .rows > div {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+}
+.rows > div:hover {
+  background: var(--hair);
+}
+.rows > div:hover a {
+  text-decoration-thickness: 2px;
+}
+.rows > div:hover dd {
+  color: var(--ink);
+}

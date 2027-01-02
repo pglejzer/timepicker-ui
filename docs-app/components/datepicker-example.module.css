@@ -41,10 +41,14 @@
 
 .iconButton {
   composes: button from "./copy-button.module.css";
+}
+
+.row .iconButton {
   flex: none;
   width: 44px;
   height: 44px;
   padding: 0;
+  border-radius: var(--radius-pill);
 }
 
 .inlineHost {

@@ -54,17 +54,15 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 var(--space-5);
-  border: 1px solid transparent;
-  border-radius: var(--radius-1);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 500;
+  border-radius: var(--radius-pill);
+  background: var(--main);
+  color: var(--on-main);
+  font-weight: 600;
   text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease);
 }
 
 .primary:hover {
-  border-color: var(--on-accent);
+  text-decoration: underline;
 }
 
 .quick {
@@ -109,6 +107,10 @@
 }
 
 @media (min-width: 40rem) {
+  .title {
+    font-size: var(--text-h1);
+  }
+
   .clock {
     width: 16rem;
     height: 16rem;

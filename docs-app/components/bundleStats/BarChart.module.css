@@ -4,6 +4,11 @@
   font-family: var(--font-text);
 }
 
+/* The last axis label would be cut at the drawing's edge. */
+.chart svg {
+  overflow: visible;
+}
+
 @media (min-width: 40rem) {
   .chart {
     height: 22.5rem;

@@ -1,0 +1,126 @@
+.root .ways {
+  display: grid;
+  gap: var(--space-4);
+  max-width: none;
+  margin: 0;
+  border: 0;
+}
+
+.root .ways dt,
+.root .ways dd {
+  margin: 0;
+  padding: 0;
+  color: var(--figure-ink);
+}
+
+.root .ways dt {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+}
+
+.root .ways dd {
+  text-wrap: pretty;
+}
+
+.root .ways a {
+  color: var(--figure-ink);
+  text-decoration: none;
+}
+
+.root .ways > div {
+  --ground: var(--figure-yellow);
+  --wall: var(--figure-yellow-wall);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-3);
+  background: var(--ground);
+}
+
+.root .ways > div a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.root .ways > div a:focus-visible {
+  outline: none;
+}
+
+.root .ways > div:has(a:focus-visible) {
+  outline: var(--tp-outline-width-thick) solid var(--accent);
+  outline-offset: var(--tp-outline-width);
+}
+
+.root .ways > div:nth-child(2) {
+  --ground: var(--figure-sky);
+  --wall: var(--figure-sky-wall);
+}
+
+.root .ways > div:nth-child(3) {
+  --ground: var(--figure-green);
+  --wall: var(--figure-green-wall);
+}
+
+.root .ways > div:nth-child(4) {
+  --ground: var(--figure-orange);
+  --wall: var(--figure-orange-wall);
+}
+
+.root .ways > div:hover {
+  background: color-mix(in srgb, var(--ground), var(--wall));
+}
+
+.root .ways > div:hover a {
+  text-decoration: underline;
+}
+
+.root .lists {
+  display: grid;
+  column-gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.root .lists ul {
+  margin: 0;
+  padding-left: 1.25em;
+  list-style: disc;
+  font-size: var(--text-body);
+}
+
+.root .lists li {
+  margin: 0;
+  padding: var(--space-1) 0;
+}
+
+.root .license {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.root .license strong {
+  margin-right: var(--space-2);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (min-width: 769px) {
+  .root .ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .root .ways > div {
+    min-height: 120px;
+  }
+
+  .root .lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

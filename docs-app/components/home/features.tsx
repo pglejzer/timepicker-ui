@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Figurine } from "@/components/figures/figurine";
+import { ChevronRightIcon } from "@/components/icons";
 import styles from "./features.module.css";
-import section from "./section.module.css";
 
 // feature, option, docs page name, docs page path
 const FEATURES = [
@@ -21,30 +22,30 @@ const NOT_OPTIONS = ["built in", "included"];
 
 export function Features() {
   return (
-    <section className={`${section.section} ${styles.features}`} aria-labelledby="features-title">
-      <div className={section.box}>
+    <section className={styles.root} aria-labelledby="features-title">
+      <div className={styles.box}>
         <div className={styles.head}>
-          <h2 id="features-title" className={section.h2}>
+          <h2 id="features-title" className={styles.title}>
             What the picker does
           </h2>
-          <p className={section.lead}>
+          <p className={styles.lead}>
             Every feature has an option and a page in the docs. Options are grouped by what they change:{" "}
             <code>clock</code>, <code>ui</code>, <code>labels</code>, <code>behavior</code>,{" "}
             <code>callbacks</code>. <Link href="/docs/api/options">All options</Link> are listed in the API
             reference.
           </p>
+          <div className={styles.figure}>
+            <Figurine name="hugger" />
+          </div>
         </div>
         <ul className={styles.list}>
           {FEATURES.map(([feature, option, page, href]) => (
             <li key={href} className={styles.row}>
               <span className={styles.feature}>{feature}</span>
-              {NOT_OPTIONS.includes(option) ? (
-                <span className={styles.how}>{option}</span>
-              ) : (
-                <code className={styles.option}>{option}</code>
-              )}
-              <Link href={href} className={styles.docs}>
+              <span className={styles.option}>{NOT_OPTIONS.includes(option) ? option : <code>{option}</code>}</span>
+              <Link className={styles.docs} href={href}>
                 {page}
+                <ChevronRightIcon size={16} />
               </Link>
             </li>
           ))}

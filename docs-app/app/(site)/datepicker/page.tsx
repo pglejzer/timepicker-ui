@@ -5,6 +5,9 @@ import { DATEPICKER_NPM_URL, DATEPICKER_REPO_URL, DATEPICKER_VERSION } from "@/l
 import { DatepickerSoftwareApplicationJsonLd, JsonLdBreadcrumb } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { DatepickerExample } from "@/components/datepicker-example";
+import { ChevronRightIcon, ExternalIcon } from "@/components/icons";
+import linkRows from "@/components/link-rows.module.css";
+import styles from "./page.module.css";
 
 export const metadata = buildMetadata({
   title: "JavaScript Date Picker (datepicker-ui)",
@@ -62,13 +65,6 @@ export default function DatepickerPage() {
         pages document version {DATEPICKER_VERSION}.
       </p>
 
-      <h2>Features</h2>
-      <ul>
-        {FEATURES.map((feature) => (
-          <li key={feature}>{feature}</li>
-        ))}
-      </ul>
-
       <h2>Try it</h2>
       <p>
         The demo uses the quick start options with the <code>m3-green</code> theme. Pick another theme from the
@@ -76,12 +72,20 @@ export default function DatepickerPage() {
       </p>
       <DatepickerExample label="Quick start" options={QUICK_START} code={QUICK_START_CODE} themeControl />
 
+      <h2>Features</h2>
+      <ul className={styles.features}>
+        {FEATURES.map((feature) => (
+          <li key={feature}>{feature}</li>
+        ))}
+      </ul>
+
       <h2>Links</h2>
-      <dl>
+      <dl className={linkRows.pills}>
         <div>
           <dt>
             <a href={DATEPICKER_NPM_URL} target="_blank" rel="noopener noreferrer">
               npm package
+              <ExternalIcon size={16} />
             </a>
           </dt>
           <dd>
@@ -92,6 +96,7 @@ export default function DatepickerPage() {
           <dt>
             <a href={DATEPICKER_REPO_URL} target="_blank" rel="noopener noreferrer">
               GitHub repository
+              <ExternalIcon size={16} />
             </a>
           </dt>
           <dd>Source code and issues</dd>
@@ -105,40 +110,58 @@ export default function DatepickerPage() {
       </dl>
 
       <h2>Next steps</h2>
-      <dl>
+      <dl className={linkRows.rows}>
         <div>
           <dt>
-            <Link href="/datepicker/installation">Installation</Link>
+            <Link href="/datepicker/installation">
+              Installation
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Install the package from npm or load it from a CDN</dd>
         </div>
         <div>
           <dt>
-            <Link href="/datepicker/quick-start">Quick Start</Link>
+            <Link href="/datepicker/quick-start">
+              Quick Start
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Create your first picker and learn the five option groups</dd>
         </div>
         <div>
           <dt>
-            <Link href="/datepicker/docs/display-modes">Guides</Link>
+            <Link href="/datepicker/docs/display-modes">
+              Guides
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Display modes, selection modes, typed input, themes and localization</dd>
         </div>
         <div>
           <dt>
-            <Link href="/datepicker/api/options">API reference</Link>
+            <Link href="/datepicker/api/options">
+              API reference
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Every option, method, event, CSS class and CSS variable</dd>
         </div>
         <div>
           <dt>
-            <Link href="/datepicker/examples">Examples</Link>
+            <Link href="/datepicker/examples">
+              Examples
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Ranges, constraints, month and year pickers, themes and more</dd>
         </div>
         <div>
           <dt>
-            <Link href="/datepicker/docs/with-timepicker">Date and Time</Link>
+            <Link href="/datepicker/docs/with-timepicker">
+              Date and Time
+              <ChevronRightIcon />
+            </Link>
           </dt>
           <dd>Use datepicker-ui and timepicker-ui together for a date and a time</dd>
         </div>

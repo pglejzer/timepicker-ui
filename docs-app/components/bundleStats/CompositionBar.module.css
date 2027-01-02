@@ -1,13 +1,13 @@
 .bar {
   display: flex;
   width: 100%;
-  height: var(--space-7);
+  height: var(--space-8);
   overflow: hidden;
-  border: 1px solid var(--hair);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-2);
   background: var(--paper);
 }
 
+/* The light fills are under 3:1 on white: the ink edge draws their shape. */
 .seg {
   display: flex;
   flex: none;
@@ -15,6 +15,9 @@
   min-width: 2px;
   height: 100%;
   padding-inline: var(--space-2);
+  box-shadow: inset 0 0 0 1px var(--figure-ink);
+  color: var(--figure-ink);
+  font-weight: 600;
   transform-origin: left center;
   animation: grow var(--dur) var(--ease) both;
 }
@@ -31,24 +34,21 @@
   text-overflow: ellipsis;
 }
 
-.ink {
-  background: var(--ink);
-  color: var(--paper);
+.blue {
+  background: var(--figure-blue-wall);
 }
 
-.rim {
-  background: var(--rim);
-  color: var(--ink);
+/* White reads on this blue at 4.5:1, ink does not. */
+.seg.blue {
+  color: var(--scene-dark-ink);
 }
 
-/* --rim is mid grey in light and pale in dark, so the readable text colour swaps. */
-:global(:root.dark) .rim {
-  color: var(--paper);
+.yellow {
+  background: var(--figure-yellow);
 }
 
-.hair {
-  background: var(--hair);
-  color: var(--ink);
+.red {
+  background: var(--figure-red);
 }
 
 @keyframes grow {
@@ -106,9 +106,10 @@
 
 .swatch {
   flex: none;
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--rim);
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--figure-ink);
 }
 
 .size {

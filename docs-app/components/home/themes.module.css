@@ -1,42 +1,88 @@
-/* The band is a dark block that stands on `raised`, apart from the canvas of its neighbours. */
-section.themes {
-  background: var(--raised);
+/* A band from edge to edge that stays dark in both themes: its text is the dark scene's ink. */
+.root {
+  margin-block-start: var(--space-9);
+  background: var(--window);
+  color: var(--scene-dark-ink);
+}
+@media (min-width: 1024px) {
+  .root {
+    margin-block-start: var(--space-10);
+  }
 }
 
-.head {
-  display: grid;
-  gap: var(--space-3);
+.box {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-9) var(--gutter);
+}
+@media (min-width: 1024px) {
+  .box {
+    padding-block: var(--space-10);
+  }
 }
 
-.head p code {
-  background: var(--paper);
+.title {
+  font-family: var(--font-head);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@media (min-width: 769px) {
+  .title {
+    font-size: var(--text-h2-home);
+  }
+}
+
+.lead {
+  max-width: 60ch;
+  margin-block: var(--space-4) var(--space-7);
+  font-size: var(--text-body);
+  text-wrap: pretty;
+}
+@media (min-width: 769px) {
+  .lead {
+    font-size: var(--text-lede);
+  }
+}
+
+.file {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--space-3);
-  margin-top: var(--space-6);
+  align-items: start;
+  gap: var(--space-6);
 }
-
-.stage,
-.code {
-  border: 1px solid var(--hair);
+@media (min-width: 1024px) {
+  .body {
+    grid-template-columns: var(--tp-size-wrapper) minmax(0, 1fr);
+  }
+}
+@media (min-width: 1280px) {
+  .body {
+    gap: var(--space-7);
+  }
 }
 
 .stage {
   display: flex;
-  align-items: center;
-  justify-content: safe center;
-  padding-block: var(--space-4);
-  overflow-x: auto;
-  border-radius: var(--radius-3);
-  background: var(--paper);
+  justify-content: center;
+  /* Narrower than its 328 px the library's inline wrapper takes the box's width. Never zoom or scale
+     a picker: its clock measures itself unscaled. */
+}
+.stage > div {
+  max-width: 100%;
 }
 
-.choose {
-  display: flex;
-  flex-direction: column;
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   min-width: 0;
 }
@@ -44,99 +90,87 @@ section.themes {
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-4) var(--space-2);
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
+}
+@media (min-width: 768px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .tiles {
+    column-gap: var(--space-3);
+  }
 }
 
 .tile {
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--hair);
-  border-radius: var(--radius-2);
-  background: var(--paper);
+  gap: var(--space-2);
+  border-radius: var(--radius-1);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+  user-select: none;
   cursor: pointer;
 }
-
-.tile:has(:checked) {
-  border-color: var(--accent);
-}
-
-.tile:has(:focus-visible) {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-/* On a phone the picture is cut to its top, so the picker and all the tiles stay close. */
-.thumb {
+.tile img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
+  border-radius: var(--radius-1);
 }
-
-.name {
-  flex: 1;
-  padding: var(--space-1) 6px;
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  overflow-wrap: anywhere;
+@media (max-width: 767px) {
+  .tile img {
+    aspect-ratio: 328/300;
+    object-fit: cover;
+    object-position: top;
+  }
 }
-
-.tile:has(:checked) .name {
-  background: var(--accent);
-  color: var(--on-accent);
+.tile input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  /* Unseen under the tile's ring, and a colour that shows on the band all the same. */
+}
+.tile input:focus-visible {
+  outline-color: var(--figure-orange);
+}
+.tile:hover img {
+  outline: var(--tp-outline-width) solid var(--rim);
+  outline-offset: var(--tp-outline-width);
+}
+.tile:has(:focus-visible) {
+  outline: var(--tp-outline-width) solid var(--figure-orange);
+  outline-offset: var(--space-2);
+}
+.tile:has(:checked) {
+  font-weight: 600;
+}
+.tile:has(:checked) img {
+  outline: var(--tp-outline-width-thick) solid var(--scene-dark-ink);
+  outline-offset: var(--tp-outline-width);
 }
 
 .caption {
-  color: var(--ink-2);
   font-size: var(--text-small);
 }
 
-@media (min-width: 769px) {
-  .tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .thumb {
-    aspect-ratio: 400 / 533;
-  }
-
-  .name {
-    padding: var(--space-2);
-  }
-}
-
-/* The tiles stand beside the picker and its code, which join into one frame. */
-@media (min-width: 75rem) {
-  .body {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 1fr auto;
-    column-gap: var(--space-6);
-    row-gap: 0;
-  }
-
-  .stage {
-    grid-column: 8 / span 5;
-    grid-row: 1;
-    border-bottom: 0;
-    border-radius: var(--radius-3) var(--radius-3) 0 0;
-  }
-
-  .choose {
-    grid-column: 1 / span 7;
-    grid-row: 1 / span 2;
-  }
-
-  .body .code {
-    grid-column: 8 / span 5;
-    grid-row: 2;
-    border-radius: 0 0 var(--radius-3) var(--radius-3);
-  }
+/* The code window has the band's own ground, so it stands one step lighter. Two classes, to win over
+   the site's `.window` rule. */
+.root .code {
+  background-color: color-mix(in srgb, var(--scene-dark-ink) 8%, var(--window));
 }

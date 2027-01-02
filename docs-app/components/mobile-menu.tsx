@@ -55,40 +55,42 @@ export function MobileMenu() {
   const close = () => dialogRef.current?.close();
 
   return (
-    <dialog ref={dialogRef} className={styles.dialog} aria-label="Navigation">
-      <div className={styles.top}>
-        <span className={styles.brand}>
-          <Logo size={20} />
-          timepicker-ui
-        </span>
-        <button type="button" className={styles.iconButton} onClick={close} aria-label="Close navigation">
-          <CloseIcon />
-        </button>
-      </div>
-      <nav aria-label="Sections" className={styles.areas}>
-        {AREAS.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={styles.area}
-            aria-current={item.match(pathname) ? "true" : undefined}
-            onClick={close}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-      <nav aria-label="Pages" className={styles.tree}>
-        <NavTree sections={navByArea[area]} onNavigate={close} collapseInactive />
-      </nav>
-      <div className={styles.footer}>
-        <a href={REPO_URL} target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-        <span className={styles.version}>{LIBRARY_VERSION}</span>
-        <button type="button" className={styles.themeButton} onClick={toggleDarkMode}>
-          {isDark ? "Light" : "Dark"}
-        </button>
+    <dialog ref={dialogRef} className={styles.root} aria-label="Navigation">
+      <div className={styles.panel}>
+        <div className={styles.head}>
+          <span className={styles.brand}>
+            <Logo size={20} />
+            timepicker-ui
+          </span>
+          <button type="button" className={styles.close} onClick={close} aria-label="Close navigation">
+            <CloseIcon />
+          </button>
+        </div>
+        <nav aria-label="Sections" className={styles.sections}>
+          {AREAS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={styles.section}
+              aria-current={item.match(pathname) ? "true" : undefined}
+              onClick={close}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <nav aria-label="Pages" className={styles.tree}>
+          <NavTree sections={navByArea[area]} onNavigate={close} collapseInactive />
+        </nav>
+        <div className={styles.foot}>
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className={styles.repo}>
+            GitHub
+          </a>
+          <span className={styles.version}>{LIBRARY_VERSION}</span>
+          <button type="button" className={styles.theme} onClick={toggleDarkMode}>
+            {isDark ? "Light" : "Dark"}
+          </button>
+        </div>
       </div>
     </dialog>
   );

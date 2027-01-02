@@ -3,28 +3,27 @@
   align-items: center;
   justify-content: center;
   min-height: var(--control-h);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--rim);
-  border-radius: var(--radius-1);
-  background: var(--paper);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
   color: var(--ink);
   font-size: var(--text-small);
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
+  user-select: none;
   transition:
     background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
     color var(--dur-fast) var(--ease);
 }
 
 .button:hover,
 .button[aria-expanded="true"] {
-  background: var(--raised);
+  background: var(--hair);
 }
 
 :global(.window) .button {
-  border-color: transparent;
   background: transparent;
   color: var(--ink-2);
 }
@@ -34,9 +33,12 @@
   color: var(--ink);
 }
 
+:global(.window) .button:focus-visible {
+  outline-offset: -2px;
+}
+
 .button[data-copied],
 .button[aria-pressed="true"] {
-  border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--ink);
 }

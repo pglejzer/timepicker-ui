@@ -97,7 +97,7 @@ export function CommandMenu() {
   return (
     <dialog
       ref={dialogRef}
-      className={styles.dialog}
+      className={styles.root}
       aria-label="Search documentation"
       onClose={() => {
         setQuery("");
@@ -108,27 +108,33 @@ export function CommandMenu() {
       }}
     >
       <div className={styles.panel}>
-        <div className={styles.searchRow}>
-          <SearchIcon size={18} />
-          <input
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setActive(0);
-            }}
-            onKeyDown={onKeyDown}
-            placeholder="Search the docs"
-            aria-label="Search"
-            role="combobox"
-            aria-expanded="true"
-            aria-controls="command-results"
-            aria-activedescendant={activeId}
-            aria-autocomplete="list"
-            autoComplete="off"
-            spellCheck={false}
-            className={styles.input}
-          />
-          <kbd className={styles.kbd}>Esc</kbd>
+        <label className={styles.label} htmlFor="command-query">
+          Search the docs
+        </label>
+        <div className={styles.row}>
+          <div className={styles.field}>
+            <SearchIcon size={18} />
+            <input
+              id="command-query"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setActive(0);
+              }}
+              onKeyDown={onKeyDown}
+              role="combobox"
+              aria-expanded="true"
+              aria-controls="command-results"
+              aria-activedescendant={activeId}
+              aria-autocomplete="list"
+              autoComplete="off"
+              spellCheck={false}
+              className={styles.input}
+            />
+          </div>
+          <button type="button" className={styles.esc} aria-label="Esc, close search" onClick={close}>
+            Esc
+          </button>
         </div>
         <div ref={listRef} id="command-results" role="listbox" aria-label="Results" className={styles.list}>
           {results.length === 0 ? (
@@ -159,7 +165,7 @@ export function CommandMenu() {
             ))
           )}
         </div>
-        <div className={styles.footer} aria-hidden="true">
+        <div className={styles.hints} aria-hidden="true">
           <span>Arrow keys to move</span>
           <span>Enter to open</span>
           <span>Esc to close</span>

@@ -16,7 +16,7 @@ export function NavTree({ sections, onNavigate, collapseInactive = false }: NavT
   const pathname = usePathname();
 
   return (
-    <div className={styles.tree}>
+    <div className={styles.root}>
       {sections.map((section) => {
         const containsCurrent = section.links.some((link) => link.href === pathname);
         return (
@@ -25,7 +25,7 @@ export function NavTree({ sections, onNavigate, collapseInactive = false }: NavT
             className={styles.group}
             open={!collapseInactive || containsCurrent}
           >
-            <summary className={styles.summary}>
+            <summary className={styles.title}>
               {section.title}
               <ChevronRightIcon size={16} />
             </summary>
@@ -40,9 +40,7 @@ export function NavTree({ sections, onNavigate, collapseInactive = false }: NavT
                       className={styles.link}
                     >
                       {link.title}
-                      <span className={styles.badge}>
-                        <ExternalIcon size={14} />
-                      </span>
+                      <ExternalIcon size={14} />
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : (

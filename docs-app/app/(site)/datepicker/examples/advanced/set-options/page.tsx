@@ -3,6 +3,7 @@
 import { useCallback, useId, useRef, useState } from "react";
 import type { DatepickerUI } from "@pglejzer/datepicker-ui";
 import { Callout } from "@/components/callout";
+import choices from "@/components/choices.module.css";
 import demo from "@/components/demo-controls.module.css";
 import { Figure } from "@/components/figure";
 import { PageHeader } from "@/components/page-header";
@@ -97,12 +98,12 @@ export default function SetOptionsExamplePage() {
               <span className={styles.groupLabel} id={`${inputId}-theme`}>
                 Theme
               </span>
-              <div className={styles.group} role="group" aria-labelledby={`${inputId}-theme`}>
+              <div className={choices.track} role="group" aria-labelledby={`${inputId}-theme`}>
                 {THEMES.map((name) => (
                   <button
                     key={name}
                     type="button"
-                    className={`${demo.button} ${styles.pressed}`}
+                    className={`${choices.choice} ${styles.option}`}
                     aria-pressed={theme === name}
                     disabled={!ready}
                     onClick={() => chooseTheme(name)}
@@ -116,12 +117,12 @@ export default function SetOptionsExamplePage() {
               <span className={styles.groupLabel} id={`${inputId}-mode`}>
                 Mode
               </span>
-              <div className={styles.group} role="group" aria-labelledby={`${inputId}-mode`}>
+              <div className={choices.track} role="group" aria-labelledby={`${inputId}-mode`}>
                 {MODES.map((name) => (
                   <button
                     key={name}
                     type="button"
-                    className={`${demo.button} ${styles.pressed}`}
+                    className={`${choices.choice} ${styles.option}`}
                     aria-pressed={mode === name}
                     disabled={!ready}
                     onClick={() => chooseMode(name)}
@@ -135,12 +136,12 @@ export default function SetOptionsExamplePage() {
               <span className={styles.groupLabel} id={`${inputId}-months`}>
                 Months
               </span>
-              <div className={styles.group} role="group" aria-labelledby={`${inputId}-months`}>
+              <div className={choices.track} role="group" aria-labelledby={`${inputId}-months`}>
                 {MONTHS.map((count) => (
                   <button
                     key={count}
                     type="button"
-                    className={`${demo.button} ${styles.pressed}`}
+                    className={`${choices.choice} ${styles.option}`}
                     aria-pressed={months === count}
                     disabled={!ready}
                     onClick={() => chooseMonths(count)}
